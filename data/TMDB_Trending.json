@@ -1,15 +1,15 @@
 {
-  "last_updated": "2026-12-03 06:08:22",
+  "last_updated": "2026-12-04 05:52:17",
   "today_global": [
     {
       "id": 1137888,
       "title": "丢失的圣诞礼物",
       "type": "movie",
       "genreTitle": "家庭•喜剧•动作",
-      "rating": 6.4,
+      "rating": 5.8,
       "release_date": "2026-12-02",
-      "overview": "",
-      "poster_url": "https://image.tmdb.org/t/p/original/kXr7WFZjA1KImyVvff6B2l1pnOm.jpg",
+      "overview": "圣诞老人的标志性红色礼物袋遭一名心怀怨恨的精灵盗走，圣诞节岌岌可危。为了追回礼物袋，圣诞老人找来一名身处淘气名单上的窃贼，后者集结一群身怀绝技的罪犯，在精灵和驯鹿的帮助下，策划一场意想不到的劫案。",
+      "poster_url": "https://image.tmdb.org/t/p/original/f3NfaHrYoLlPpMMIoI5DkPdtkhY.jpg",
       "title_backdrop": "https://image.tmdb.org/t/p/original/ksLdAseYPB2QJqWDP2BljHaf3SZ.jpg"
     },
     {
@@ -24,48 +24,37 @@
       "title_backdrop": "https://image.tmdb.org/t/p/original/m2tRchG8dof0MFOnFgJ8MAi38wK.jpg"
     },
     {
-      "id": 1255833,
-      "title": "鲸口脱险",
-      "type": "movie",
-      "genreTitle": "惊悚",
-      "rating": 7.0,
-      "release_date": "2026-10-14",
-      "overview": "一场突如其来的意外，让他被巨鲸吞入腹中。受困于漆黑鲸腹之中，他仅剩 一小时氧气。在与时间赛跑、与恐惧正面交锋的同时，父亲留给他的技能，或许正是他逃出生天的唯一希望。",
-      "poster_url": "https://image.tmdb.org/t/p/original/yWHIxYJII7fRpbgZZVEUk7uxDZs.jpg",
-      "title_backdrop": "https://image.tmdb.org/t/p/original/qEYD1j2QfpJDjNjZdTfRwPgQoGp.jpg"
-    },
-    {
-      "id": 1588626,
-      "title": "重返心动圣诞",
-      "type": "movie",
-      "genreTitle": "爱情•喜剧•奇幻",
-      "rating": 7.1,
-      "release_date": "2026-12-02",
-      "overview": "梅被困在圣诞节时间循环中，不断重复与家人的假期。为了找到自己真正想要的未来，她必须鼓起勇气向暗恋多年的对象表白。",
-      "poster_url": "https://image.tmdb.org/t/p/original/rnOnho1ldVZCl2SOw4AyMk9ELLn.jpg",
-      "title_backdrop": "https://image.tmdb.org/t/p/original/eOuBbnMDdYHSh6aClP4DwWtKbku.jpg"
-    },
-    {
-      "id": 294607,
-      "title": "三位一体：核灭边缘",
-      "type": "tv",
-      "genreTitle": "War & Politics•剧情•犯罪",
-      "rating": 5.9,
-      "release_date": "2026-12-01",
-      "overview": "一位英勇的女海军军官与外表魅力十足的国防部长产生了感情，却渐渐发现他可能是一场危险阴谋的核心人物。",
-      "poster_url": "https://image.tmdb.org/t/p/original/oCCzMm751ux7Gqiqy904OLPit5T.jpg",
-      "title_backdrop": "https://image.tmdb.org/t/p/original/siNoW8QsO3yxiIw0waCejorzYzW.jpg"
-    },
-    {
       "id": 1170608,
       "title": "沙丘3",
       "type": "movie",
       "genreTitle": "科幻•冒险",
       "rating": 0.0,
       "release_date": "2026-12-15",
-      "overview": "改编自弗兰克·赫伯特的科幻小说《沙丘2：沙丘救世主》。保罗·厄崔迪夺取帝国统治权近二十年后，成为冷酷的皇帝。面对旧盟友回归、新威胁浮现与暗中背叛，保罗深陷一场阴谋，并必须直面权力的代价与所爱之人的命运。",
+      "overview": "保罗·厄崔迪夺取帝国统治权近二十年后，成为冷酷的皇帝。面对旧盟友回归、新威胁浮现与暗中背叛，保罗深陷一场阴谋，并必须直面权力的代价与所爱之人的命运。",
       "poster_url": "https://image.tmdb.org/t/p/original/KDlLzHTTE7vjplaXT5SfRZahwZ.jpg",
       "title_backdrop": "https://image.tmdb.org/t/p/original/8uo444mNbbeCxRRM0wjbc6QDeHy.jpg"
+    },
+    {
+      "id": 1588626,
+      "title": "重返心动圣诞",
+      "type": "movie",
+      "genreTitle": "爱情•喜剧•奇幻",
+      "rating": 7.0,
+      "release_date": "2026-12-02",
+      "overview": "梅被困在圣诞节时间循环中，不断重复与家人的假期。为了找到自己真正想要的未来，她必须鼓起勇气向暗恋多年的对象表白。",
+      "poster_url": "https://image.tmdb.org/t/p/original/tUlyr4AKewH4TCW9afjeYgJXpZl.jpg",
+      "title_backdrop": "https://image.tmdb.org/t/p/original/h70BqO9hEID6RoTZmZBs7uv2ZFa.jpg"
+    },
+    {
+      "id": 288672,
+      "title": "傲慢与偏见",
+      "type": "tv",
+      "genreTitle": "剧情",
+      "rating": 6.1,
+      "release_date": "2026-12-03",
+      "overview": "改编自简·奥斯汀的同名小说。富有的宾利先生来到庄园，贝内特家的五姐妹必须在爱情与世俗期待中抉择。简与宾利渐生好感，伊丽莎白则和傲慢的达西先生冲突不断。接连的变故，让伊丽莎白重新认清心意，读懂爱情。",
+      "poster_url": "https://image.tmdb.org/t/p/original/se3FW6VUExkmwEYInBdC3Cf880B.jpg",
+      "title_backdrop": "https://image.tmdb.org/t/p/original/4HTcKNDdXUhZHlwquvSZAFxbGgG.jpg"
     },
     {
       "id": 969681,
@@ -79,37 +68,48 @@
       "title_backdrop": "https://image.tmdb.org/t/p/original/j7Dm9UGXVIg4IAcWt94M3t1pa1R.jpg"
     },
     {
-      "id": 130853,
-      "title": "坏猴子",
+      "id": 1255833,
+      "title": "鲸口脱险",
+      "type": "movie",
+      "genreTitle": "惊悚",
+      "rating": 7.1,
+      "release_date": "2026-10-14",
+      "overview": "一场突如其来的意外，让他被巨鲸吞入腹中。受困于漆黑鲸腹之中，他仅剩 一小时氧气。在与时间赛跑、与恐惧正面交锋的同时，父亲留给他的技能，或许正是他逃出生天的唯一希望。",
+      "poster_url": "https://image.tmdb.org/t/p/original/yWHIxYJII7fRpbgZZVEUk7uxDZs.jpg",
+      "title_backdrop": "https://image.tmdb.org/t/p/original/qEYD1j2QfpJDjNjZdTfRwPgQoGp.jpg"
+    },
+    {
+      "id": 1078446,
+      "title": "暴力之夜2",
+      "type": "movie",
+      "genreTitle": "动作•喜剧",
+      "rating": 6.7,
+      "release_date": "2026-12-02",
+      "overview": "圣诞老人再次出手，对抗侵扰银铃购物中心商户的残暴黑帮头目。然而，当他逐渐失去魔力，必须重新找回圣诞的真正意义，并与克劳斯夫人联手，守护深陷危机的购物中心。",
+      "poster_url": "https://image.tmdb.org/t/p/original/sjcfwR731f5dqeeIqOt60xO1Ukz.jpg",
+      "title_backdrop": "https://image.tmdb.org/t/p/original/cUX27U1QYEFDL6ONwGZl7gAY3E6.jpg"
+    },
+    {
+      "id": 1591961,
+      "title": "疯了！我的女友是女性主义者",
+      "type": "movie",
+      "genreTitle": "爱情•喜剧",
+      "rating": 8.0,
+      "release_date": "2026-12-03",
+      "overview": "改编自韩国畅销小说，讲述一名男子深爱的前女友成了毫不妥协的女性主义者，两人就爱情与权利议题爆发正面冲突。",
+      "poster_url": "https://image.tmdb.org/t/p/original/2CBs9ogKsYLArlDqdUqveVM0DVL.jpg",
+      "title_backdrop": "https://image.tmdb.org/t/p/original/7k3bwArupn0jdEpWETdJexxs21H.jpg"
+    },
+    {
+      "id": 294607,
+      "title": "三位一体：核灭边缘",
       "type": "tv",
-      "genreTitle": "喜剧•犯罪",
-      "rating": 7.2,
-      "release_date": "2024-08-13",
-      "overview": "在佛罗里达州南部，一位游客钓鱼时发现一只断胳膊后，一名前警探转职的餐馆稽查员被卷入了一个贪婪和腐败的世界。是的，还有一只猴子。",
-      "poster_url": "https://image.tmdb.org/t/p/original/AcCd7uJ6UwAILQZNnnWCz89BtD4.jpg",
-      "title_backdrop": "https://image.tmdb.org/t/p/original/gRnb96G5AJNFPyUZpHyjAgU0bUA.jpg"
-    },
-    {
-      "id": 1153576,
-      "title": "街头霸王",
-      "type": "movie",
-      "genreTitle": "动作•奇幻",
-      "rating": 6.4,
-      "release_date": "2026-10-13",
-      "overview": "改编自卡普空同名系列格斗游戏。1993年，昔日形同兄弟的街头格斗家隆与肯因春丽的邀请重返赛场，参加世界格斗王大赛。然而，一场致命阴谋潜伏其中，迫使两人再次面对彼此与各自的过去。",
-      "poster_url": "https://image.tmdb.org/t/p/original/B7id5YjOBmyvlzIRrlhqA051EW.jpg",
-      "title_backdrop": "https://image.tmdb.org/t/p/original/cci5nnznmsHg8FtYveWwaaQTFsK.jpg"
-    },
-    {
-      "id": 1300968,
-      "title": "饥饿游戏：收获日出",
-      "type": "movie",
-      "genreTitle": "科幻•动作•冒险",
-      "rating": 7.7,
-      "release_date": "2026-11-18",
-      "overview": "改编自苏珊·柯林斯的同名小说。故事发生在《饥饿游戏》事件发生前24年，讲述第50届饥饿游戏（第二次四分区叛乱纪念赛）抽签日当天，年轻的黑密斯·阿伯纳西被选中参赛的故事。",
-      "poster_url": "https://image.tmdb.org/t/p/original/r47dh8cGfgJ7yCq07oBY7bS1sKs.jpg",
-      "title_backdrop": "https://image.tmdb.org/t/p/original/11Xur5nj09Lsz5sVCGThbPAUTac.jpg"
+      "genreTitle": "War & Politics•剧情•犯罪",
+      "rating": 5.7,
+      "release_date": "2026-12-01",
+      "overview": "一位英勇的女海军军官与外表魅力十足的国防部长产生了感情，却渐渐发现他可能是一场危险阴谋的核心人物。",
+      "poster_url": "https://image.tmdb.org/t/p/original/RpTtrk34ilDtu5kYKlcJACfl0k.jpg",
+      "title_backdrop": "https://image.tmdb.org/t/p/original/siNoW8QsO3yxiIw0waCejorzYzW.jpg"
     },
     {
       "id": 1368337,
@@ -123,37 +123,59 @@
       "title_backdrop": "https://image.tmdb.org/t/p/original/aoQKU6jioGgUr81R8GqWXA7BDt3.jpg"
     },
     {
+      "id": 1300968,
+      "title": "饥饿游戏：收获日出",
+      "type": "movie",
+      "genreTitle": "科幻•动作•冒险",
+      "rating": 7.7,
+      "release_date": "2026-11-18",
+      "overview": "改编自苏珊·柯林斯的同名小说。故事发生在《饥饿游戏》事件发生前24年，讲述第50届饥饿游戏（第二次四分区叛乱纪念赛）抽签日当天，年轻的黑密斯·阿伯纳西被选中参赛的故事。",
+      "poster_url": "https://image.tmdb.org/t/p/original/r47dh8cGfgJ7yCq07oBY7bS1sKs.jpg",
+      "title_backdrop": "https://image.tmdb.org/t/p/original/11Xur5nj09Lsz5sVCGThbPAUTac.jpg"
+    },
+    {
+      "id": 334379,
+      "title": "火焰女皇",
+      "type": "tv",
+      "genreTitle": "剧情",
+      "rating": 7.0,
+      "release_date": "2026-12-03",
+      "overview": "提帕亚王室血脉夺走她的父亲与王国。如今阿南蒂公主誓言复仇，不惜一切代价夺回王位。",
+      "poster_url": "https://image.tmdb.org/t/p/original/fGfQ4icGbx0cKijv3R5N2YrZsfP.jpg",
+      "title_backdrop": "https://image.tmdb.org/t/p/original/q0O8WwrHBWB6qvM4KpIDvgk6CJC.jpg"
+    },
+    {
+      "id": 130853,
+      "title": "坏猴子",
+      "type": "tv",
+      "genreTitle": "喜剧•犯罪",
+      "rating": 7.2,
+      "release_date": "2024-08-13",
+      "overview": "佛罗里达州前警探安德鲁·扬西因一条被游客发现的人类断臂，意外卷入一桩谋杀案。随着调查深入，他逐渐揭开当地贪腐、贪婪与环境破坏交织的黑暗秘密。",
+      "poster_url": "https://image.tmdb.org/t/p/original/hE0F8gAafaNWadntvcnkWFt6SFj.jpg",
+      "title_backdrop": "https://image.tmdb.org/t/p/original/gRnb96G5AJNFPyUZpHyjAgU0bUA.jpg"
+    },
+    {
       "id": 1400940,
       "title": "泥面人",
       "type": "movie",
       "genreTitle": "恐怖•惊悚•科幻",
-      "rating": 7.4,
+      "rating": 7.5,
       "release_date": "2026-10-19",
       "overview": "好莱坞新星马特·哈根遭犯罪头目毁容后，为恢复容貌接受先进治疗，却意外陷入疯狂，走上复仇之路。",
       "poster_url": "https://image.tmdb.org/t/p/original/8AKvV4bJsfUBUZ7cgW41iv3EYaG.jpg",
       "title_backdrop": "https://image.tmdb.org/t/p/original/1maUuFiGGmCATYaSMJTL4MbDXma.jpg"
     },
     {
-      "id": 1078446,
-      "title": "暴力之夜2",
+      "id": 1153576,
+      "title": "街头霸王",
       "type": "movie",
-      "genreTitle": "动作•喜剧",
-      "rating": 6.6,
-      "release_date": "2026-12-02",
-      "overview": "　　因杀戮过重，圣诞老人被剥夺神力并困于新泽西州一座废弃商场，与北极彻底失联。此时，犯罪头目正率领武装爪牙及叛变的邪恶精灵企图摧毁小镇的圣诞氛围。失去超能力的他只能依靠凡人肉体，将彩灯、姜饼模具等圣诞装饰化为致命武器，在迷宫般的商场内与匪帮展开血腥巷战。就在他陷入劣势之际，武力值爆表的“战斗型”圣诞老婆婆持剑杀入战场驰援。夫妻二人并肩作战，誓要将整座商场变成给坏蛋们的最终礼物盒。",
-      "poster_url": "https://image.tmdb.org/t/p/original/p1AjuGor48im2ZAtcxI6RkrZNBD.jpg",
-      "title_backdrop": "https://image.tmdb.org/t/p/original/cUX27U1QYEFDL6ONwGZl7gAY3E6.jpg"
-    },
-    {
-      "id": 171802,
-      "title": "Blade Runner 2099",
-      "type": "tv",
-      "genreTitle": "Sci-Fi & Fantasy•剧情",
-      "rating": 6.2,
-      "release_date": "2026-11-24",
-      "overview": "科拉曾是一名逃亡者，后成为\"银翼杀手\"；她与命不久矣的复制人奥尔文联手，在重获新生的洛杉矶城中追捕一名逃亡者。在此过程中，她们揭开了一个足以摧毁这座脆弱城市的真相。",
-      "poster_url": "https://image.tmdb.org/t/p/original/q3n6nEjq433I1OE64ZYkAvCqlKO.jpg",
-      "title_backdrop": "https://image.tmdb.org/t/p/original/yswruppB4vKVI0eYkomrv4RNWhd.jpg"
+      "genreTitle": "动作•奇幻",
+      "rating": 6.4,
+      "release_date": "2026-10-13",
+      "overview": "改编自卡普空同名系列格斗游戏。1993年，昔日形同兄弟的街头格斗家隆与肯因春丽的邀请重返赛场，参加世界格斗王大赛。然而，一场致命阴谋潜伏其中，迫使两人再次面对彼此与各自的过去。",
+      "poster_url": "https://image.tmdb.org/t/p/original/B7id5YjOBmyvlzIRrlhqA051EW.jpg",
+      "title_backdrop": "https://image.tmdb.org/t/p/original/cci5nnznmsHg8FtYveWwaaQTFsK.jpg"
     },
     {
       "id": 291507,
@@ -167,6 +189,17 @@
       "title_backdrop": "https://image.tmdb.org/t/p/original/nlmZnWtJwn5FnedWF52nHmdkNy.jpg"
     },
     {
+      "id": 101352,
+      "title": "村委会",
+      "type": "tv",
+      "genreTitle": "喜剧•剧情",
+      "rating": 8.2,
+      "release_date": "2020-03-05",
+      "overview": "工程院毕业生阿比舍克因找不到更好的工作，前往印度北方邦偏远村庄普莱拉，担任五人长老会办公室秘书。在陌生的乡村环境中，他逐渐适应当地生活，与村民建立起各种联系。",
+      "poster_url": "https://image.tmdb.org/t/p/original/pfBNkWd2N0FtA6OImK2W58ntTTo.jpg",
+      "title_backdrop": "https://image.tmdb.org/t/p/original/nbUL7IsDoqFzer3hUfhFQWnxs1s.jpg"
+    },
+    {
       "id": 1765072,
       "title": "一切如你所见",
       "type": "movie",
@@ -178,48 +211,15 @@
       "title_backdrop": "https://image.tmdb.org/t/p/original/mNdZiEZ5jJp3zhFavSwFPwvUUdR.jpg"
     },
     {
-      "id": 1547905,
-      "title": "夜行司机",
-      "type": "movie",
-      "genreTitle": "动作•惊悚•恐怖",
-      "rating": 7.8,
-      "release_date": "2026-10-06",
-      "overview": "推销员赫迪斯深夜驾车撞伤一名陌生人，答应送他去医院，却遭对方袭击。几天后，妻子求助侦探寻找失踪的丈夫，侦探却发现赫迪斯疑似连环杀手。与此同时，赫迪斯正遭陌生人一路追杀。",
-      "poster_url": "https://image.tmdb.org/t/p/original/56zHwAljfyon2gQk2q1Ha3p8LsT.jpg",
-      "title_backdrop": "https://image.tmdb.org/t/p/original/xgZ2CZkHgUyN8wfZYjjmXogsg50.jpg"
-    },
-    {
-      "id": 101352,
-      "title": "五人长老会",
+      "id": 171802,
+      "title": "Blade Runner 2099",
       "type": "tv",
-      "genreTitle": "喜剧•剧情",
-      "rating": 8.2,
-      "release_date": "2020-03-05",
-      "overview": "五人长老会是一部喜剧剧情片，介绍了工程院毕业生阿比舍克的故事，阿比舍克因缺乏更好的工作而前往北方邦的一个偏远村庄担任五人长老会的办公室秘书。",
-      "poster_url": "https://image.tmdb.org/t/p/original/cPPhduQk1eX0MAE2JDaQRh3UZB5.jpg",
-      "title_backdrop": "https://image.tmdb.org/t/p/original/cNKoTIHRBFAMr7epq1aJEtTCF5p.jpg"
-    },
-    {
-      "id": 343798,
-      "title": "第二次世界大战：敌后战线",
-      "type": "tv",
-      "genreTitle": "纪录•War & Politics",
-      "rating": 7.4,
-      "release_date": "2026-12-02",
-      "overview": "　　该系列运用彩色修复及此前从未公开的珍贵历史影像，讲述美国第101空降师自诺曼底登陆日（D-Day）至欧洲对德战争胜利日（V-E Day）的欧洲战场征程。",
-      "poster_url": "https://image.tmdb.org/t/p/original/9aMa0URlRS5HvYflGvPPxTBGCfs.jpg",
-      "title_backdrop": "https://image.tmdb.org/t/p/original/eVRhqeZmZwcauTfCKjjISp2ziKw.jpg"
-    },
-    {
-      "id": 1538497,
-      "title": "魔法秘境",
-      "type": "movie",
-      "genreTitle": "动画•冒险•奇幻",
-      "rating": 6.5,
-      "release_date": "2026-11-25",
-      "overview": "一名冲动、不拘一格的少女比莉意外发现自己拥有隐藏的魔法能力，由此进入广阔的女巫王国赫克塞。她与谨慎的母亲艾丽丝联手，揭开可能改变女巫世界的家族秘密。",
-      "poster_url": "https://image.tmdb.org/t/p/original/jsAhBolI6Rn9Iva635bNf27rJc2.jpg",
-      "title_backdrop": "https://image.tmdb.org/t/p/original/a755TQVi349L4YBHJkZMW3vdOsQ.jpg"
+      "genreTitle": "Sci-Fi & Fantasy•剧情",
+      "rating": 6.2,
+      "release_date": "2026-11-24",
+      "overview": "科拉曾是一名逃亡者，后成为\"银翼杀手\"；她与命不久矣的复制人奥尔文联手，在重获新生的洛杉矶城中追捕一名逃亡者。在此过程中，她们揭开了一个足以摧毁这座脆弱城市的真相。",
+      "poster_url": "https://image.tmdb.org/t/p/original/q3n6nEjq433I1OE64ZYkAvCqlKO.jpg",
+      "title_backdrop": "https://image.tmdb.org/t/p/original/yswruppB4vKVI0eYkomrv4RNWhd.jpg"
     }
   ],
   "week_global_all": [
@@ -239,22 +239,33 @@
       "title": "丢失的圣诞礼物",
       "type": "movie",
       "genreTitle": "家庭•喜剧•动作",
-      "rating": 6.4,
+      "rating": 5.8,
       "release_date": "2026-12-02",
-      "overview": "",
-      "poster_url": "https://image.tmdb.org/t/p/original/kXr7WFZjA1KImyVvff6B2l1pnOm.jpg",
+      "overview": "圣诞老人的标志性红色礼物袋遭一名心怀怨恨的精灵盗走，圣诞节岌岌可危。为了追回礼物袋，圣诞老人找来一名身处淘气名单上的窃贼，后者集结一群身怀绝技的罪犯，在精灵和驯鹿的帮助下，策划一场意想不到的劫案。",
+      "poster_url": "https://image.tmdb.org/t/p/original/f3NfaHrYoLlPpMMIoI5DkPdtkhY.jpg",
       "title_backdrop": "https://image.tmdb.org/t/p/original/ksLdAseYPB2QJqWDP2BljHaf3SZ.jpg"
     },
     {
-      "id": 1153576,
-      "title": "街头霸王",
+      "id": 1170608,
+      "title": "沙丘3",
       "type": "movie",
-      "genreTitle": "动作•奇幻",
-      "rating": 6.4,
-      "release_date": "2026-10-13",
-      "overview": "改编自卡普空同名系列格斗游戏。1993年，昔日形同兄弟的街头格斗家隆与肯因春丽的邀请重返赛场，参加世界格斗王大赛。然而，一场致命阴谋潜伏其中，迫使两人再次面对彼此与各自的过去。",
-      "poster_url": "https://image.tmdb.org/t/p/original/B7id5YjOBmyvlzIRrlhqA051EW.jpg",
-      "title_backdrop": "https://image.tmdb.org/t/p/original/cci5nnznmsHg8FtYveWwaaQTFsK.jpg"
+      "genreTitle": "科幻•冒险",
+      "rating": 0.0,
+      "release_date": "2026-12-15",
+      "overview": "保罗·厄崔迪夺取帝国统治权近二十年后，成为冷酷的皇帝。面对旧盟友回归、新威胁浮现与暗中背叛，保罗深陷一场阴谋，并必须直面权力的代价与所爱之人的命运。",
+      "poster_url": "https://image.tmdb.org/t/p/original/KDlLzHTTE7vjplaXT5SfRZahwZ.jpg",
+      "title_backdrop": "https://image.tmdb.org/t/p/original/8uo444mNbbeCxRRM0wjbc6QDeHy.jpg"
+    },
+    {
+      "id": 1255833,
+      "title": "鲸口脱险",
+      "type": "movie",
+      "genreTitle": "惊悚",
+      "rating": 7.1,
+      "release_date": "2026-10-14",
+      "overview": "一场突如其来的意外，让他被巨鲸吞入腹中。受困于漆黑鲸腹之中，他仅剩 一小时氧气。在与时间赛跑、与恐惧正面交锋的同时，父亲留给他的技能，或许正是他逃出生天的唯一希望。",
+      "poster_url": "https://image.tmdb.org/t/p/original/yWHIxYJII7fRpbgZZVEUk7uxDZs.jpg",
+      "title_backdrop": "https://image.tmdb.org/t/p/original/qEYD1j2QfpJDjNjZdTfRwPgQoGp.jpg"
     },
     {
       "id": 171802,
@@ -268,6 +279,17 @@
       "title_backdrop": "https://image.tmdb.org/t/p/original/yswruppB4vKVI0eYkomrv4RNWhd.jpg"
     },
     {
+      "id": 1153576,
+      "title": "街头霸王",
+      "type": "movie",
+      "genreTitle": "动作•奇幻",
+      "rating": 6.4,
+      "release_date": "2026-10-13",
+      "overview": "改编自卡普空同名系列格斗游戏。1993年，昔日形同兄弟的街头格斗家隆与肯因春丽的邀请重返赛场，参加世界格斗王大赛。然而，一场致命阴谋潜伏其中，迫使两人再次面对彼此与各自的过去。",
+      "poster_url": "https://image.tmdb.org/t/p/original/B7id5YjOBmyvlzIRrlhqA051EW.jpg",
+      "title_backdrop": "https://image.tmdb.org/t/p/original/cci5nnznmsHg8FtYveWwaaQTFsK.jpg"
+    },
+    {
       "id": 969681,
       "title": "蜘蛛侠：崭新之日",
       "type": "movie",
@@ -279,33 +301,11 @@
       "title_backdrop": "https://image.tmdb.org/t/p/original/j7Dm9UGXVIg4IAcWt94M3t1pa1R.jpg"
     },
     {
-      "id": 1255833,
-      "title": "鲸口脱险",
-      "type": "movie",
-      "genreTitle": "惊悚",
-      "rating": 7.0,
-      "release_date": "2026-10-14",
-      "overview": "一场突如其来的意外，让他被巨鲸吞入腹中。受困于漆黑鲸腹之中，他仅剩 一小时氧气。在与时间赛跑、与恐惧正面交锋的同时，父亲留给他的技能，或许正是他逃出生天的唯一希望。",
-      "poster_url": "https://image.tmdb.org/t/p/original/yWHIxYJII7fRpbgZZVEUk7uxDZs.jpg",
-      "title_backdrop": "https://image.tmdb.org/t/p/original/qEYD1j2QfpJDjNjZdTfRwPgQoGp.jpg"
-    },
-    {
-      "id": 1170608,
-      "title": "沙丘3",
-      "type": "movie",
-      "genreTitle": "科幻•冒险",
-      "rating": 0.0,
-      "release_date": "2026-12-15",
-      "overview": "改编自弗兰克·赫伯特的科幻小说《沙丘2：沙丘救世主》。保罗·厄崔迪夺取帝国统治权近二十年后，成为冷酷的皇帝。面对旧盟友回归、新威胁浮现与暗中背叛，保罗深陷一场阴谋，并必须直面权力的代价与所爱之人的命运。",
-      "poster_url": "https://image.tmdb.org/t/p/original/KDlLzHTTE7vjplaXT5SfRZahwZ.jpg",
-      "title_backdrop": "https://image.tmdb.org/t/p/original/8uo444mNbbeCxRRM0wjbc6QDeHy.jpg"
-    },
-    {
       "id": 1300968,
       "title": "饥饿游戏：收获日出",
       "type": "movie",
       "genreTitle": "科幻•动作•冒险",
-      "rating": 7.7,
+      "rating": 7.6,
       "release_date": "2026-11-18",
       "overview": "改编自苏珊·柯林斯的同名小说。故事发生在《饥饿游戏》事件发生前24年，讲述第50届饥饿游戏（第二次四分区叛乱纪念赛）抽签日当天，年轻的黑密斯·阿伯纳西被选中参赛的故事。",
       "poster_url": "https://image.tmdb.org/t/p/original/r47dh8cGfgJ7yCq07oBY7bS1sKs.jpg",
@@ -323,22 +323,11 @@
       "title_backdrop": "https://image.tmdb.org/t/p/original/aoQKU6jioGgUr81R8GqWXA7BDt3.jpg"
     },
     {
-      "id": 1588626,
-      "title": "重返心动圣诞",
-      "type": "movie",
-      "genreTitle": "爱情•喜剧•奇幻",
-      "rating": 7.1,
-      "release_date": "2026-12-02",
-      "overview": "梅被困在圣诞节时间循环中，不断重复与家人的假期。为了找到自己真正想要的未来，她必须鼓起勇气向暗恋多年的对象表白。",
-      "poster_url": "https://image.tmdb.org/t/p/original/rnOnho1ldVZCl2SOw4AyMk9ELLn.jpg",
-      "title_backdrop": "https://image.tmdb.org/t/p/original/eOuBbnMDdYHSh6aClP4DwWtKbku.jpg"
-    },
-    {
       "id": 1400940,
       "title": "泥面人",
       "type": "movie",
       "genreTitle": "恐怖•惊悚•科幻",
-      "rating": 7.4,
+      "rating": 7.5,
       "release_date": "2026-10-19",
       "overview": "好莱坞新星马特·哈根遭犯罪头目毁容后，为恢复容貌接受先进治疗，却意外陷入疯狂，走上复仇之路。",
       "poster_url": "https://image.tmdb.org/t/p/original/8AKvV4bJsfUBUZ7cgW41iv3EYaG.jpg",
@@ -356,48 +345,26 @@
       "title_backdrop": "https://image.tmdb.org/t/p/original/a755TQVi349L4YBHJkZMW3vdOsQ.jpg"
     },
     {
-      "id": 1458300,
-      "title": "蚊子杯：最后一役",
+      "id": 1078446,
+      "title": "暴力之夜2",
       "type": "movie",
-      "genreTitle": "战争•剧情",
-      "rating": 7.5,
-      "release_date": "2026-10-29",
-      "overview": "根据巴兹·贝辛格的同名非虚构作品改编。珍珠港事件后，四位大学生橄榄球明星加入了海军陆战队，体会到了兄弟情谊的力量和战争的代价。",
-      "poster_url": "https://image.tmdb.org/t/p/original/kfZDwTHtUkJ4J7nlGZkXl2HZejA.jpg",
-      "title_backdrop": "https://image.tmdb.org/t/p/original/6UqvqNJXHVKRM4oorsbEmTAvbKx.jpg"
-    },
-    {
-      "id": 84773,
-      "title": "指环王：力量之戒",
-      "type": "tv",
-      "genreTitle": "动作冒险•Sci-Fi & Fantasy",
-      "rating": 7.2,
-      "release_date": "2022-09-01",
-      "overview": "强大的力量锻造成型，王国辉煌崛起又陨落成尘，让人意想不到的英雄遭受考验，而强大的反派势要让整个世界蒙上黑暗。\n\n一组为人熟悉的人物和全新的角色，他们必须对抗邪恶势力在中土世界再度崛起。从迷雾山脉的最深处、林顿壮丽的森林、努曼诺尔的海岛王国到地图的最边缘，这些领土和角色将联手创造传奇，即使他们不在人世后仍流芳百世。\n\n本剧设定在托尔金的《霍比特人》和《指环王》事件前的数千年，将带领观众回到那个年代。",
-      "poster_url": "https://image.tmdb.org/t/p/original/x4puqjv2DJL5JnicLzEl8YmEkNc.jpg",
-      "title_backdrop": "https://image.tmdb.org/t/p/original/gQ8RTP2BZNJ8CyaMs4P52jsGqq6.jpg"
+      "genreTitle": "动作•喜剧",
+      "rating": 6.7,
+      "release_date": "2026-12-02",
+      "overview": "圣诞老人再次出手，对抗侵扰银铃购物中心商户的残暴黑帮头目。然而，当他逐渐失去魔力，必须重新找回圣诞的真正意义，并与克劳斯夫人联手，守护深陷危机的购物中心。",
+      "poster_url": "https://image.tmdb.org/t/p/original/sjcfwR731f5dqeeIqOt60xO1Ukz.jpg",
+      "title_backdrop": "https://image.tmdb.org/t/p/original/cUX27U1QYEFDL6ONwGZl7gAY3E6.jpg"
     },
     {
       "id": 294607,
       "title": "三位一体：核灭边缘",
       "type": "tv",
       "genreTitle": "War & Politics•剧情•犯罪",
-      "rating": 5.9,
+      "rating": 5.7,
       "release_date": "2026-12-01",
       "overview": "一位英勇的女海军军官与外表魅力十足的国防部长产生了感情，却渐渐发现他可能是一场危险阴谋的核心人物。",
-      "poster_url": "https://image.tmdb.org/t/p/original/oCCzMm751ux7Gqiqy904OLPit5T.jpg",
+      "poster_url": "https://image.tmdb.org/t/p/original/RpTtrk34ilDtu5kYKlcJACfl0k.jpg",
       "title_backdrop": "https://image.tmdb.org/t/p/original/siNoW8QsO3yxiIw0waCejorzYzW.jpg"
-    },
-    {
-      "id": 1280115,
-      "title": "海豹小子",
-      "type": "movie",
-      "genreTitle": "剧情",
-      "rating": 8.0,
-      "release_date": "2026-11-24",
-      "overview": "杰克是一名受伤的海军海豹突击队员，他成为了自己害羞且处境艰难的侄子马克的导师。利用军事训练的原则，杰克在马克进入高中时教导他如何成为名“战士少年”。",
-      "poster_url": "https://image.tmdb.org/t/p/original/iy5lFaWU4IPpMDQ0RXi1Ala1oXK.jpg",
-      "title_backdrop": "https://image.tmdb.org/t/p/original/aTjtp8yoGYg4iopCkJDpqxfvMPE.jpg"
     },
     {
       "id": 1480665,
@@ -411,6 +378,17 @@
       "title_backdrop": "https://image.tmdb.org/t/p/original/kY4YKQMPM65XvaeTF4VKpjeaY36.jpg"
     },
     {
+      "id": 84773,
+      "title": "指环王：力量之戒",
+      "type": "tv",
+      "genreTitle": "动作冒险•Sci-Fi & Fantasy",
+      "rating": 7.2,
+      "release_date": "2022-09-01",
+      "overview": "强大的力量锻造成型，王国辉煌崛起又陨落成尘，让人意想不到的英雄遭受考验，而强大的反派势要让整个世界蒙上黑暗。\n\n一组为人熟悉的人物和全新的角色，他们必须对抗邪恶势力在中土世界再度崛起。从迷雾山脉的最深处、林顿壮丽的森林、努曼诺尔的海岛王国到地图的最边缘，这些领土和角色将联手创造传奇，即使他们不在人世后仍流芳百世。\n\n本剧设定在托尔金的《霍比特人》和《指环王》事件前的数千年，将带领观众回到那个年代。",
+      "poster_url": "https://image.tmdb.org/t/p/original/x4puqjv2DJL5JnicLzEl8YmEkNc.jpg",
+      "title_backdrop": "https://image.tmdb.org/t/p/original/gQ8RTP2BZNJ8CyaMs4P52jsGqq6.jpg"
+    },
+    {
       "id": 1765072,
       "title": "一切如你所见",
       "type": "movie",
@@ -422,15 +400,37 @@
       "title_backdrop": "https://image.tmdb.org/t/p/original/mNdZiEZ5jJp3zhFavSwFPwvUUdR.jpg"
     },
     {
-      "id": 1078446,
-      "title": "暴力之夜2",
+      "id": 1458300,
+      "title": "蚊子杯：最后一役",
       "type": "movie",
-      "genreTitle": "动作•喜剧",
-      "rating": 6.6,
-      "release_date": "2026-12-02",
-      "overview": "　　因杀戮过重，圣诞老人被剥夺神力并困于新泽西州一座废弃商场，与北极彻底失联。此时，犯罪头目正率领武装爪牙及叛变的邪恶精灵企图摧毁小镇的圣诞氛围。失去超能力的他只能依靠凡人肉体，将彩灯、姜饼模具等圣诞装饰化为致命武器，在迷宫般的商场内与匪帮展开血腥巷战。就在他陷入劣势之际，武力值爆表的“战斗型”圣诞老婆婆持剑杀入战场驰援。夫妻二人并肩作战，誓要将整座商场变成给坏蛋们的最终礼物盒。",
-      "poster_url": "https://image.tmdb.org/t/p/original/p1AjuGor48im2ZAtcxI6RkrZNBD.jpg",
-      "title_backdrop": "https://image.tmdb.org/t/p/original/cUX27U1QYEFDL6ONwGZl7gAY3E6.jpg"
+      "genreTitle": "战争•剧情",
+      "rating": 7.5,
+      "release_date": "2026-10-29",
+      "overview": "根据巴兹·贝辛格的同名非虚构作品改编。珍珠港事件后，四位大学生橄榄球明星加入了海军陆战队，体会到了兄弟情谊的力量和战争的代价。",
+      "poster_url": "https://image.tmdb.org/t/p/original/4FHPhPmtaYNoaUZ10kbrUuZzwzV.jpg",
+      "title_backdrop": "https://image.tmdb.org/t/p/original/6UqvqNJXHVKRM4oorsbEmTAvbKx.jpg"
+    },
+    {
+      "id": 288672,
+      "title": "傲慢与偏见",
+      "type": "tv",
+      "genreTitle": "剧情",
+      "rating": 6.1,
+      "release_date": "2026-12-03",
+      "overview": "改编自简·奥斯汀的同名小说。富有的宾利先生来到庄园，贝内特家的五姐妹必须在爱情与世俗期待中抉择。简与宾利渐生好感，伊丽莎白则和傲慢的达西先生冲突不断。接连的变故，让伊丽莎白重新认清心意，读懂爱情。",
+      "poster_url": "https://image.tmdb.org/t/p/original/se3FW6VUExkmwEYInBdC3Cf880B.jpg",
+      "title_backdrop": "https://image.tmdb.org/t/p/original/4HTcKNDdXUhZHlwquvSZAFxbGgG.jpg"
+    },
+    {
+      "id": 1280115,
+      "title": "海豹小子",
+      "type": "movie",
+      "genreTitle": "剧情",
+      "rating": 7.9,
+      "release_date": "2026-11-24",
+      "overview": "杰克是一名受伤的海军海豹突击队员，他成为了自己害羞且处境艰难的侄子马克的导师。利用军事训练的原则，杰克在马克进入高中时教导他如何成为名“战士少年”。",
+      "poster_url": "https://image.tmdb.org/t/p/original/iy5lFaWU4IPpMDQ0RXi1Ala1oXK.jpg",
+      "title_backdrop": "https://image.tmdb.org/t/p/original/aTjtp8yoGYg4iopCkJDpqxfvMPE.jpg"
     },
     {
       "id": 291507,
@@ -483,7 +483,7 @@
       "title": "街头霸王",
       "type": "movie",
       "genreTitle": "动作•奇幻",
-      "rating": 6.4,
+      "rating": 6.5,
       "release_date": "2026-10-13",
       "overview": "改编自卡普空同名系列格斗游戏。1993年，昔日形同兄弟的街头格斗家隆与肯因春丽的邀请重返赛场，参加世界格斗王大赛。然而，一场致命阴谋潜伏其中，迫使两人再次面对彼此与各自的过去。",
       "poster_url": "https://image.tmdb.org/t/p/original/B7id5YjOBmyvlzIRrlhqA051EW.jpg",
@@ -501,15 +501,15 @@
       "title_backdrop": "https://image.tmdb.org/t/p/original/aoQKU6jioGgUr81R8GqWXA7BDt3.jpg"
     },
     {
-      "id": 1263337,
-      "title": "野兽之心",
+      "id": 1255833,
+      "title": "鲸口脱险",
       "type": "movie",
-      "genreTitle": "冒险•惊悚",
-      "rating": 7.9,
-      "release_date": "2026-09-30",
-      "overview": "一名前陆军特种部队士兵与他退役战犬在阿拉斯加深处遭遇坠机事故后，这对老搭档必须在环境严酷的极地荒野中相互扶持，为生存而战。",
-      "poster_url": "https://image.tmdb.org/t/p/original/k1nznc9xTRkRq0BNu7qOXE3NSlU.jpg",
-      "title_backdrop": "https://image.tmdb.org/t/p/original/ih9Te9HnC6gTLpMItg3ZV5iPQK.jpg"
+      "genreTitle": "惊悚",
+      "rating": 7.1,
+      "release_date": "2026-10-16",
+      "overview": "一场突如其来的意外，让他被巨鲸吞入腹中。受困于漆黑鲸腹之中，他仅剩 一小时氧气。在与时间赛跑、与恐惧正面交锋的同时，父亲留给他的技能，或许正是他逃出生天的唯一希望。",
+      "poster_url": "https://image.tmdb.org/t/p/original/yWHIxYJII7fRpbgZZVEUk7uxDZs.jpg",
+      "title_backdrop": "https://image.tmdb.org/t/p/original/qEYD1j2QfpJDjNjZdTfRwPgQoGp.jpg"
     },
     {
       "id": 1741617,
@@ -523,15 +523,37 @@
       "title_backdrop": "https://image.tmdb.org/t/p/original/mX6cdV5VOddthRJGmpengU9Wsjo.jpg"
     },
     {
-      "id": 1255833,
-      "title": "鲸口脱险",
+      "id": 1263337,
+      "title": "野兽之心",
       "type": "movie",
-      "genreTitle": "惊悚",
-      "rating": 7.0,
-      "release_date": "2026-10-16",
-      "overview": "一场突如其来的意外，让他被巨鲸吞入腹中。受困于漆黑鲸腹之中，他仅剩 一小时氧气。在与时间赛跑、与恐惧正面交锋的同时，父亲留给他的技能，或许正是他逃出生天的唯一希望。",
-      "poster_url": "https://image.tmdb.org/t/p/original/yWHIxYJII7fRpbgZZVEUk7uxDZs.jpg",
-      "title_backdrop": "https://image.tmdb.org/t/p/original/qEYD1j2QfpJDjNjZdTfRwPgQoGp.jpg"
+      "genreTitle": "冒险•惊悚",
+      "rating": 7.9,
+      "release_date": "2026-09-30",
+      "overview": "在一场惨烈的坠机事故后，前特种部队军官詹姆斯·贝尔蒙特与他的军犬奥丁绝处逢生，被困于极寒险恶的阿拉斯加荒野。面对严酷极端的自然天险，一人一犬陷入了一场生死一线的极限求生战。",
+      "poster_url": "https://image.tmdb.org/t/p/original/k1nznc9xTRkRq0BNu7qOXE3NSlU.jpg",
+      "title_backdrop": "https://image.tmdb.org/t/p/original/ih9Te9HnC6gTLpMItg3ZV5iPQK.jpg"
+    },
+    {
+      "id": 1400940,
+      "title": "泥面人",
+      "type": "movie",
+      "genreTitle": "恐怖•惊悚•科幻",
+      "rating": 7.5,
+      "release_date": "2026-11-27",
+      "overview": "好莱坞新星马特·哈根遭犯罪头目毁容后，为恢复容貌接受先进治疗，却意外陷入疯狂，走上复仇之路。",
+      "poster_url": "https://image.tmdb.org/t/p/original/8AKvV4bJsfUBUZ7cgW41iv3EYaG.jpg",
+      "title_backdrop": "https://image.tmdb.org/t/p/original/1maUuFiGGmCATYaSMJTL4MbDXma.jpg"
+    },
+    {
+      "id": 1137888,
+      "title": "丢失的圣诞礼物",
+      "type": "movie",
+      "genreTitle": "家庭•喜剧•动作",
+      "rating": 5.9,
+      "release_date": "2026-12-02",
+      "overview": "圣诞老人的标志性红色礼物袋遭一名心怀怨恨的精灵盗走，圣诞节岌岌可危。为了追回礼物袋，圣诞老人找来一名身处淘气名单上的窃贼，后者集结一群身怀绝技的罪犯，在精灵和驯鹿的帮助下，策划一场意想不到的劫案。",
+      "poster_url": "https://image.tmdb.org/t/p/original/f3NfaHrYoLlPpMMIoI5DkPdtkhY.jpg",
+      "title_backdrop": "https://image.tmdb.org/t/p/original/ksLdAseYPB2QJqWDP2BljHaf3SZ.jpg"
     },
     {
       "id": 1765072,
@@ -556,59 +578,37 @@
       "title_backdrop": "https://image.tmdb.org/t/p/original/36MJIyaF6uCZESoR2IeV4Oix7wl.jpg"
     },
     {
-      "id": 1726,
-      "title": "钢铁侠",
+      "id": 1058424,
+      "title": "希望",
       "type": "movie",
-      "genreTitle": "动作•科幻•冒险",
-      "rating": 7.7,
-      "release_date": "2008-04-30",
-      "overview": "斯塔克工业是美国军方的重要武器供应商，掌门人托尼·斯塔克天资聪颖，却也过着放纵不羁的富豪生活，在助手维吉尼亚·波茨和公司元老俄巴迪亚·斯坦的协助下经营着庞大的军火事业。一次前往中东展示新型武器时，托尼遭到武装分子袭击并被俘，体内残留的弹片随时可能危及心脏。在英森博士的帮助下，他利用微型电弧反应炉维持胸前的电磁装置，并暗中制造出一套钢铁盔甲逃离囚禁。回到美国后，托尼重新审视自己的事业，并不断改进这套战甲，却也逐渐发现斯塔克工业背后隐藏着更危险的秘密……",
-      "poster_url": "https://image.tmdb.org/t/p/original/uJh877DvqImALRw8xbTPol0msDT.jpg",
-      "title_backdrop": "https://image.tmdb.org/t/p/original/eAUEBDPNVbG4TA1OcETVPxTBa4Q.jpg"
+      "genreTitle": "科幻•悬疑•动作",
+      "rating": 6.9,
+      "release_date": "2026-09-29",
+      "overview": "支援人员前往扑救山火，通讯也随之中断。湖浦派出所所长范锡与警员成爱奋力保护村中老人，而进入山中追踪怪物的成基等人反遭猎杀。由无知引发的灾难逐渐演变为一场席卷宇宙的悲剧.",
+      "poster_url": "https://image.tmdb.org/t/p/original/jSf41YqESYjA79y4DorTfgNp4Zm.jpg",
+      "title_backdrop": "https://image.tmdb.org/t/p/original/vgBzjgkQBd5aBxwzHh9wAmolttW.jpg"
     },
     {
-      "id": 1400940,
-      "title": "泥面人",
+      "id": 1538497,
+      "title": "魔法秘境",
       "type": "movie",
-      "genreTitle": "恐怖•惊悚•科幻",
-      "rating": 7.4,
+      "genreTitle": "动画•冒险•奇幻",
+      "rating": 6.5,
       "release_date": "2026-11-27",
-      "overview": "好莱坞新星马特·哈根遭犯罪头目毁容后，为恢复容貌接受先进治疗，却意外陷入疯狂，走上复仇之路。",
-      "poster_url": "https://image.tmdb.org/t/p/original/8AKvV4bJsfUBUZ7cgW41iv3EYaG.jpg",
-      "title_backdrop": "https://image.tmdb.org/t/p/original/1maUuFiGGmCATYaSMJTL4MbDXma.jpg"
+      "overview": "一名冲动、不拘一格的少女比莉意外发现自己拥有隐藏的魔法能力，由此进入广阔的女巫王国赫克塞。她与谨慎的母亲艾丽丝联手，揭开可能改变女巫世界的家族秘密。",
+      "poster_url": "https://image.tmdb.org/t/p/original/jsAhBolI6Rn9Iva635bNf27rJc2.jpg",
+      "title_backdrop": "https://image.tmdb.org/t/p/original/a755TQVi349L4YBHJkZMW3vdOsQ.jpg"
     },
     {
-      "id": 1458300,
-      "title": "蚊子杯：最后一役",
+      "id": 1595124,
+      "title": "童话继姐妹",
       "type": "movie",
-      "genreTitle": "战争•剧情",
-      "rating": 7.5,
-      "release_date": "2026-10-29",
-      "overview": "根据巴兹·贝辛格的同名非虚构作品改编。珍珠港事件后，四位大学生橄榄球明星加入了海军陆战队，体会到了兄弟情谊的力量和战争的代价。",
-      "poster_url": "https://image.tmdb.org/t/p/original/kfZDwTHtUkJ4J7nlGZkXl2HZejA.jpg",
-      "title_backdrop": "https://image.tmdb.org/t/p/original/6UqvqNJXHVKRM4oorsbEmTAvbKx.jpg"
-    },
-    {
-      "id": 1280115,
-      "title": "海豹小子",
-      "type": "movie",
-      "genreTitle": "剧情",
-      "rating": 8.0,
-      "release_date": "2026-11-24",
-      "overview": "杰克是一名受伤的海军海豹突击队员，他成为了自己害羞且处境艰难的侄子马克的导师。利用军事训练的原则，杰克在马克进入高中时教导他如何成为名“战士少年”。",
-      "poster_url": "https://image.tmdb.org/t/p/original/iy5lFaWU4IPpMDQ0RXi1Ala1oXK.jpg",
-      "title_backdrop": "https://image.tmdb.org/t/p/original/aTjtp8yoGYg4iopCkJDpqxfvMPE.jpg"
-    },
-    {
-      "id": 1400837,
-      "title": "另一个妈妈",
-      "type": "movie",
-      "genreTitle": "恐怖",
-      "rating": 6.6,
-      "release_date": "2026-10-07",
-      "overview": "改编自乔什·马勒曼的小说《屋中异闻》。贝拉与父母生活在关系日渐紧张的家庭中。一天，一个与母亲长相相同的邪恶实体出现，并逐渐威胁到贝拉及其家人的安全。",
-      "poster_url": "https://image.tmdb.org/t/p/original/7a7gsU774b0zsupvpt8qRPdhif3.jpg",
-      "title_backdrop": "https://image.tmdb.org/t/p/original/bEPi5PkR8cS6nYJgWcNgsnDFf0W.jpg"
+      "genreTitle": "动画•家庭•喜剧",
+      "rating": 7.2,
+      "release_date": "2026-11-20",
+      "overview": "在这部别具一格、妙趣横生的动作喜剧中，灰姑娘的“邪恶”继姐利莉思偷走了仙女教母昀魔杖，彻底颠覆了我们熟知的童话故事。",
+      "poster_url": "https://image.tmdb.org/t/p/original/1cjypoWJTQSjgxL1v8RdSQ4Y6rc.jpg",
+      "title_backdrop": "https://image.tmdb.org/t/p/original/TmO4mYGXqHbaZ5XVvwXwlLu3zy.jpg"
     }
   ]
 }
