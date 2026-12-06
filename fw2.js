@@ -4,7 +4,7 @@ var WidgetMetadata = {
   description: "TMDB + Trakt",
   author: "sax",
   site: "https://github.com/saxdyo/FWWidgets",
-  version: "3.3.0",
+  version: "3.3.1",
   requiredVersion: "0.0.1",
   detailCacheDuration: 60,
   
@@ -2319,7 +2319,10 @@ async function loadThemeFallback_v2(params = {}) {
 async function loadTrendHub(params = {}) {
     const { sort_by = "trakt_trending", traktType = "all", page = 1 } = params;
     const traktClientId = params.traktClientId || Widget.params?.traktClientId || "";
-    if (!traktClientId) return [{ id: "err", type: "text", title: "请在全局设置填写 Trakt Client ID" }];
+    if (sort_by.startsWith("trakt_") && !traktClientId) {
+        return [{ id: "err", type: "text", title: "请在全局设置填写 Trakt Client ID",
+                  description: "豆瓣 / B站 / Bangumi 榜单不需要填写" }];
+    }
 
     try {
         // Trakt 榜单
