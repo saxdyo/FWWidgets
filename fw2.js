@@ -4,7 +4,7 @@ var WidgetMetadata = {
   description: "TMDB + Trakt",
   author: "sax",
   site: "https://github.com/saxdyo/FWWidgets",
-  version: "3.2.0",
+  version: "3.3.0",
   requiredVersion: "0.0.1",
   detailCacheDuration: 60,
   
@@ -16,6 +16,13 @@ var WidgetMetadata = {
       type: "input",
       value: "",
       placeholder: "可选：如需 Trakt 追剧功能，请填写用户名"
+    },
+    {
+      name: "traktClientId",
+      title: " Trakt Client ID",
+      type: "input",
+      value: "",
+      placeholder: "使用 Trakt 榜单/片单需填写自己的 Client ID"
     }
   ],
   
@@ -187,7 +194,8 @@ var WidgetMetadata = {
           value: "first_air_date.desc",
           enumOptions: [
             { title: "上映时间↓", value: "first_air_date.desc" },
-            { title: "最多投票", value: "vote_count.desc" }
+            { title: "最多投票", value: "vote_count.desc" },
+            { title: "热门度↓", value: "popularity.desc" }
           ]
         },
         { name: "page", title: "页码", type: "page" },
@@ -220,7 +228,6 @@ var WidgetMetadata = {
             { title: "派拉蒙影业 (Paramount Pictures)", value: "4" },
             { title: "狮门影业 (Lionsgate)", value: "1632" },
             { title: "新线影业 (New Line Cinema)", value: "12" },
-            { title: "哥伦比亚影业 (Columbia Pictures)", value: "5" },
             { title: "梦工厂 (DreamWorks)", value: "521" },
             { title: "米高梅 (Metro-Goldwyn-Mayer)", value: "8411" },
             { title: "Netflix", value: "11073" },
@@ -491,6 +498,8 @@ var WidgetMetadata = {
           value: "",
           enumOptions: [
             { title: "全部年份", value: "" },
+            { title: "2026年", value: "2026" },
+            { title: "2025年", value: "2025" },
             { title: "2024年", value: "2024" },
             { title: "2023年", value: "2023" },
             { title: "2022年", value: "2022" },
@@ -642,11 +651,10 @@ var WidgetMetadata = {
 // ==================== 配置常量 ====================
 
 // 配置常量
-var CONFIG = {
-  API_KEY: "f3ae69ddca232b56265600eb919d46ab", // TMDB API密钥
+var CONFIG = { // TMDB API密钥
   CACHE_DURATION: 30 * 60 * 1000, // 30分钟缓存
   NETWORK_TIMEOUT: 10000, // 10秒超时
-  MAX_ITEMS: 20, // 最大返回项目数
+  MAX_ITEMS: 60, // 最大返回项目数
   
   // CDN优化配置
   ENABLE_CDN_OPTIMIZATION: true, // 启用CDN优化
@@ -667,7 +675,6 @@ var CONFIG = {
 // ==================== 新增全媒体中心相关配置 ====================
 
 // 内置 Trakt API Key（免 Key 版，格式兼容「Trakt 追剧日历 免key版」）
-var INTERNAL_TRAKT_ID = "95b59922670c84040db3632c7aac6f33704f6ffe5cbf3113a056e37cb45cb482";
 
 // 统一 Genre Map
 const GENRE_MAP = {
@@ -760,7 +767,6 @@ var CDNManager = {
       const startTime = Date.now();
       
       try {
-        console.log(`🌐 尝试CDN: ${cdnName} - ${url}`);
         
         const response = await Widget.http.get(url, {
           ...options,
@@ -769,7 +775,6 @@ var CDNManager = {
         
         const responseTime = Date.now() - startTime;
         CDNStats.recordPerformance(cdnName, responseTime, true);
-        console.log(`✅ CDN成功: ${cdnName} (${responseTime}ms)`);
         return response;
         
       } catch (error) {
@@ -852,7 +857,6 @@ function getCachedData(key) {
   
   // 检查是否需要自动刷新
   if (shouldAutoRefresh(key, age)) {
-    console.log(`🔄 自动刷新缓存: ${key}`);
     return null; // 触发新数据获取
   }
   
@@ -1127,6 +1131,8 @@ async function searchTmdbBestMatch(query1, query2, mediaType = "tv") {
 async function searchTmdb(query, mediaType = "multi") {
     if (!query || query.length < 2) return null;
     const cleanQuery = cleanTitle(query);
+    const matchKey = mediaType + ":" + cleanQuery;
+    if (tmdbMatchCache.has(matchKey)) return tmdbMatchCache.get(matchKey);
 
     try {
         const endpoint = mediaType === "multi" ? "/search/multi" : `/search/${mediaType}`;
@@ -1144,9 +1150,13 @@ async function searchTmdb(query, mediaType = "multi") {
             const candidates = results.filter(r => 
                 (r.media_type === "tv" || r.media_type === "movie")
             );
-            return candidates.find(r => r.poster_path) || candidates[0];
+            const hit = candidates.find(r => r.poster_path) || candidates[0] || null;
+            tmdbMatchCache.set(matchKey, hit);
+            return hit;
         } else {
-            return results.find(r => r.poster_path) || results[0];
+            const hit = results.find(r => r.poster_path) || results[0] || null;
+            tmdbMatchCache.set(matchKey, hit);
+            return hit;
         }
     } catch (e) { 
         console.error("TMDB 搜索错误:", e.message);
@@ -1155,12 +1165,18 @@ async function searchTmdb(query, mediaType = "multi") {
 }
 
 async function fetchTmdbDetail(id, type, subInfo = "", originalTitle = "") {
+    const detailKey = type + ":" + id;
+    if (tmdbDetailCache.has(detailKey)) {
+        const cachedItem = { ...tmdbDetailCache.get(detailKey) };
+        if (subInfo) cachedItem.subTitle = subInfo;
+        return cachedItem;
+    }
     try {
         const d = await Widget.tmdb.get(`/${type}/${id}`, { params: { language: "zh-CN" } });
         const year = (d.first_air_date || d.release_date || "").substring(0, 4);
         const genreText = getGenreText(d.genres?.map(g => g.id) || d.genre_ids || []);
         
-        return buildItem({
+        const built = buildItem({
             id: d.id,
             tmdbId: d.id,
             type: type,
@@ -1173,6 +1189,8 @@ async function fetchTmdbDetail(id, type, subInfo = "", originalTitle = "") {
             subTitle: subInfo,
             desc: d.overview
         });
+        tmdbDetailCache.set(detailKey, built);
+        return built;
     } catch (e) { 
         console.error(`TMDB ${type} 详情错误:`, e);
         return null; 
@@ -1188,6 +1206,32 @@ function getBeijingDate() {
     const beijingDate = new Date(beijingTime);
     return `${beijingDate.getUTCFullYear()}-${String(beijingDate.getUTCMonth() + 1).padStart(2, '0')}-${String(beijingDate.getUTCDate()).padStart(2, '0')}`;
 }
+
+// 并行抓取连续 3 页并合并（每页 20 条，合计最多 60 条）
+async function fetchTmdbPages(endpoint, params, pages = 3) {
+  const basePage = params.page || 1;
+  const jobs = [];
+  for (let i = 0; i < pages; i++) {
+    jobs.push(
+      Widget.tmdb.get(endpoint, { params: { ...params, page: basePage + i } })
+        .then(res => res.results || [])
+        .catch(() => [])
+    );
+  }
+  const batches = await Promise.all(jobs);
+  const seen = new Set();
+  const merged = [];
+  for (const batch of batches) {
+    for (const item of batch) {
+      if (item.id && !seen.has(item.id)) { seen.add(item.id); merged.push(item); }
+    }
+  }
+  return merged;
+}
+
+// 标题匹配与详情缓存，避免豆瓣/B站/Trakt 逐条重复请求
+var tmdbMatchCache = new Map();
+var tmdbDetailCache = new Map();
 
 // TMDB数据获取函数
 async function fetchTmdbData(api, params) {
@@ -1211,8 +1255,9 @@ async function fetchTmdbData(api, params) {
                 title: item.title || item.name,
                 description: item.overview,
                 releaseDate: item.release_date || item.first_air_date,
-                backdropPath: item.backdrop_path,
-                posterPath: item.poster_path,
+                backdropPath: item.backdrop_path ? `https://image.tmdb.org/t/p/w1280${item.backdrop_path}` : "",
+                posterPath: item.poster_path ? `https://image.tmdb.org/t/p/w500${item.poster_path}` : "",
+                coverUrl: item.poster_path ? `https://image.tmdb.org/t/p/w500${item.poster_path}` : "",
                 rating: item.vote_average,
                 mediaType: mediaType,
                 genreTitle: genreTitle
@@ -1231,11 +1276,9 @@ async function loadTmdbTrending(params = {}) {
   const media_type = actualParams.media_type || "all";
   const use_preprocessed_data = actualParams.use_preprocessed_data || "true";
   
-  console.log(`🎬 loadTmdbTrending: content_type=${content_type}, media_type=${media_type}, use_preprocessed_data=${use_preprocessed_data}`);
   
   // 对于top_rated，预处理数据不支持，强制使用API
   if (content_type === "top_rated") {
-    console.log(`🏆 高分内容强制使用API模式，media_type=${media_type}`);
     // 明确传递所有参数，确保 media_type 正确
     return loadTmdbTrendingWithAPI({
       ...actualParams,
@@ -1246,7 +1289,6 @@ async function loadTmdbTrending(params = {}) {
   
   // 对于popular且media_type为tv，预处理数据可能不支持，优先使用API
   if (content_type === "popular" && media_type === "tv") {
-    console.log("📺 热门剧集使用API模式");
     return loadTmdbTrendingWithAPI(actualParams);
   }
   
@@ -1261,10 +1303,8 @@ async function loadTmdbTrending(params = {}) {
     if (result && result.length > 0) {
       return result;
     }
-    console.log("🔄 预处理数据为空，回退到API");
     return loadTmdbTrendingWithAPI(actualParams);
   } catch (error) {
-    console.log("🔄 预处理数据加载失败，回退到API:", error.message);
     return loadTmdbTrendingWithAPI(actualParams);
   }
 }
@@ -1282,13 +1322,11 @@ async function loadTmdbTrendingWithAPI(params = {}) {
   const page = actualParams.page || 1;
   const language = actualParams.language || "zh-CN";
   
-  console.log(`🌐 loadTmdbTrendingWithAPI: content_type=${content_type}, media_type=${media_type}`);
 
   try {
-    const cacheKey = `trending_api_${content_type}_${media_type}_${page}_${language}`;
+    const cacheKey = `trending_api_${content_type}_${media_type}_${with_origin_country}_${vote_average_gte}_${sort_by}_${page}_${language}`;
     const cached = getCachedData(cacheKey);
     if (cached) {
-      console.log(`📦 使用缓存: ${cacheKey}`);
       return cached;
     }
 
@@ -1307,17 +1345,15 @@ async function loadTmdbTrendingWithAPI(params = {}) {
       const movieEndpoint = content_type === "popular" ? "/movie/popular" : "/movie/top_rated";
       const tvEndpoint = content_type === "popular" ? "/tv/popular" : "/tv/top_rated";
       
-      console.log(`🎬 合并请求: ${movieEndpoint} + ${tvEndpoint}`);
       
-      const [movieRes, tvRes] = await Promise.all([
-        Widget.tmdb.get(movieEndpoint, { params: queryParams }),
-        Widget.tmdb.get(tvEndpoint, { params: queryParams })
+      const [movieItems, tvItems] = await Promise.all([
+        fetchTmdbPages(movieEndpoint, queryParams),
+        fetchTmdbPages(tvEndpoint, queryParams)
       ]);
-      
-      // 合并结果并标记media_type
+
       let combinedResults = [
-        ...(movieRes.results || []).map(item => ({ ...item, media_type: "movie" })),
-        ...(tvRes.results || []).map(item => ({ ...item, media_type: "tv" }))
+        ...movieItems.map(item => ({ ...item, media_type: "movie" })),
+        ...tvItems.map(item => ({ ...item, media_type: "tv" }))
       ];
       
       // 按热度排序
@@ -1346,10 +1382,8 @@ async function loadTmdbTrendingWithAPI(params = {}) {
           // 修复：严格检查 media_type，确保正确选择端点
           if (media_type === "tv") {
             endpoint = "/tv/top_rated";
-            console.log(`✅ 使用剧集高分端点: ${endpoint}`);
           } else if (media_type === "movie") {
             endpoint = "/movie/top_rated";
-            console.log(`✅ 使用电影高分端点: ${endpoint}`);
           } else {
             // media_type 为 all 或其他值时，默认使用 movie（但前面应该已经处理了 all 的情况）
             console.warn(`⚠️ top_rated 时 media_type 为 "${media_type}"，默认使用 /movie/top_rated`);
@@ -1360,8 +1394,15 @@ async function loadTmdbTrendingWithAPI(params = {}) {
           endpoint = "/trending/all/day";
       }
 
-      console.log(`🌐 请求端点: ${endpoint} (content_type: ${content_type}, media_type: ${media_type})`);
-      response = await Widget.tmdb.get(endpoint, { params: queryParams });
+      const pageItems = await fetchTmdbPages(endpoint, queryParams);
+      response = { results: pageItems };
+    }
+
+    // 制作地区过滤（trending 接口不支持该参数，客户端过滤）
+    if (with_origin_country && response.results) {
+      const countries = with_origin_country.split(/[|,]/);
+      response.results = response.results.filter(item =>
+        !item.origin_country || item.origin_country.some(c => countries.includes(c)));
     }
 
     if (!response || !response.results) {
@@ -1413,7 +1454,6 @@ async function loadTmdbTrendingWithAPI(params = {}) {
     results = results.slice(0, CONFIG.MAX_ITEMS);
     
     setCachedData(cacheKey, results);
-    console.log(`✅ TMDB API加载成功: ${results.length}项`);
     return results;
 
   } catch (error) {
@@ -1429,7 +1469,6 @@ async function loadTmdbTrendingFromPreprocessed(params = {}) {
   try {
     // 对于不支持的类型，直接返回空数组触发回退
     if (content_type === "top_rated" || (content_type === "popular" && media_type === "tv")) {
-      console.log(`🔄 内容类型 ${content_type} + ${media_type} 不支持预处理数据，触发API回退`);
       return [];
     }
 
@@ -1540,319 +1579,6 @@ async function loadTmdbTrendingFromPreprocessed(params = {}) {
 
 // ==================== 新增的模块辅助函数 ====================
 
-// 豆瓣国产剧集专用函数 - 修复版（修复日期获取）
-async function loadDoubanChineseTVList(params = {}) {
-  const { page = 1 } = params;
-  
-  console.log(`🎭 直接调用豆瓣国产剧API: 页码 ${page}`);
-  
-  try {
-    const cacheKey = `douban_chinese_tv_direct_${page}`;
-    const cached = getCachedData(cacheKey);
-    if (cached) {
-      console.log("📦 使用缓存数据");
-      return cached;
-    }
-    
-    const doubanAPI = "https://m.douban.com/rexxar/api/v2/subject_collection/tv_domestic/items";
-    
-    console.log(`🌐 直接请求豆瓣国产剧API: ${doubanAPI}`);
-    
-    const response = await Widget.http.get(doubanAPI, {
-      params: {
-        os: "ios",
-        for_mobile: 1,
-        start: (page - 1) * 20,
-        count: 20,
-        loc_id: 0,
-        _: Date.now()
-      },
-      headers: {
-        "User-Agent": "Mozilla/5.0 (iPhone; CPU iPhone OS 16_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/16.0 Mobile/15E148 Safari/604.1",
-        "Referer": "https://m.douban.com/tv/chinese",
-        "Accept": "application/json, text/plain, */*",
-        "Accept-Language": "zh-CN,zh;q=0.9",
-        "Origin": "https://m.douban.com",
-        "Connection": "keep-alive"
-      },
-      timeout: 15000
-    });
-    
-    if (!response || !response.data || !response.data.subject_collection_items) {
-      console.error("❌ 豆瓣国产剧API响应异常");
-      return [];
-    }
-    
-    console.log(`📊 直接API返回 ${response.data.subject_collection_items.length} 条数据`);
-    
-    const results = response.data.subject_collection_items.map(item => {
-      const title = item.title;
-      
-      // ===== 修复日期获取逻辑 =====
-      let releaseDate = "";
-      let year = "";
-      
-      // 1. 优先使用 pubdate（豆瓣通常返回的是 ["2024-01-15"] 格式）
-      if (item.pubdate && Array.isArray(item.pubdate) && item.pubdate.length > 0) {
-        const dateMatch = item.pubdate[0].match(/(\d{4}-\d{2}-\d{2})/);
-        if (dateMatch) {
-          releaseDate = dateMatch[1];
-          year = releaseDate.substring(0, 4);
-        } else {
-          const yearMatch = item.pubdate[0].match(/(\d{4})/);
-          if (yearMatch) {
-            year = yearMatch[1];
-            releaseDate = `${year}-01-01`;
-          }
-        }
-      }
-      // 2. 其次使用 release_date
-      else if (item.release_date) {
-        releaseDate = item.release_date;
-        year = releaseDate.substring(0, 4);
-      }
-      // 3. 使用 year 字段
-      else if (item.year) {
-        year = String(item.year);
-        releaseDate = `${year}-01-01`;
-      }
-      // 4. 尝试从 card_subtitle 中提取
-      else if (item.card_subtitle) {
-        const yearMatch = item.card_subtitle.match(/(\d{4})/);
-        if (yearMatch) {
-          year = yearMatch[1];
-          releaseDate = `${year}-01-01`;
-        }
-      }
-      // ===========================
-      
-      const genres = item.genres || [];
-      const genreText = genres.slice(0, 2).join("•");
-      const rating = item.rating?.value || 0;
-      
-      // 格式化描述
-      let dateDisplay = year;
-      if (releaseDate && releaseDate !== `${year}-01-01`) {
-        const dateObj = new Date(releaseDate);
-        const month = dateObj.getMonth() + 1;
-        const day = dateObj.getDate();
-        dateDisplay = `${year}.${month}.${day}`;
-      }
-      
-      const description = `${genreText}${dateDisplay ? ` (${dateDisplay})` : ''}${rating > 0 ? ` ⭐${rating.toFixed(1)}` : ''}`;
-
-      return {
-        id: String(item.id),
-        type: "douban_real_direct",
-        title: title,
-        description: description,
-        rating: rating,
-        releaseDate: releaseDate,
-        posterPath: item.cover?.url || item.pic?.normal || "",
-        backdropPath: item.pic?.large || item.cover?.url || "",
-        genreTitle: genreText,
-        mediaType: "tv",
-        year: year,
-        doubanId: item.id,
-        doubanURL: item.uri || item.url
-      };
-    }).filter(item => item.title && item.title.trim().length > 0);
-    
-    console.log(`✅ 直接豆瓣国产剧API成功: ${results.length}项`);
-    setCachedData(cacheKey, results);
-    return results;
-    
-  } catch (error) {
-    console.error("❌ 直接豆瓣国产剧API失败:", error.message);
-    return [];
-  }
-}
-
-// TMDB回退函数（豆瓣API失败时使用）
-async function loadTMDBChineseTVFallback(params = {}) {
-  const { page = 1 } = params;
-  
-  try {
-    const response = await Widget.tmdb.get("/discover/tv", {
-      params: {
-        language: "zh-CN",
-        page: page,
-        region: "CN",
-        with_origin_country: "CN",
-        sort_by: "popularity.desc",
-        with_original_language: "zh"
-      }
-    });
-
-    if (!response || !response.results) {
-      return [];
-    }
-
-    const results = response.results.map(item => {
-      const title = item.name;
-      const releaseDate = item.first_air_date;
-      const year = releaseDate ? releaseDate.substring(0, 4) : "";
-      const genreIds = item.genre_ids || [];
-      const genreTitle = getGenreTitle(genreIds, "tv");
-      const description = genreTitle + (year ? ` (${year})` : "");
-
-      return {
-        id: String(item.id),
-        type: "tmdb_chinese_tv",
-        title: title,
-        description: description,
-        rating: Number(item.vote_average?.toFixed(1)) || 0,
-        releaseDate: releaseDate || "",
-        posterPath: item.poster_path,
-        backdropPath: item.backdrop_path,
-        genreTitle: genreTitle,
-        mediaType: "tv",
-        year: year
-      };
-    }).filter(item => item.title && item.title.trim().length > 0);
-
-    return results;
-  } catch (error) {
-    console.error("❌ TMDB中国剧集回退也失败:", error);
-    return [];
-  }
-}
-
-// 豆瓣风格片单加载（基于TMDB数据）
-async function loadDoubanStyleList(params = {}) {
-  const { list_type = "hot_movies", page = 1 } = params;
-  
-  try {
-    const cacheKey = `douban_style_${list_type}_${page}`;
-    const cached = getCachedData(cacheKey);
-    if (cached) return cached;
-
-    console.log(`🎭 开始加载豆瓣风格片单: ${list_type}, 页码: ${page}`);
-
-    let endpoint = "";
-    let params_obj = {
-      language: "zh-CN",
-      page: page,
-      region: "CN"
-    };
-
-    // 根据片单类型选择不同的TMDB API端点
-    switch (list_type) {
-      case "hot_movies":
-        endpoint = "/movie/popular";
-        break;
-      case "top_movies":
-        endpoint = "/movie/top_rated";
-        params_obj["vote_count.gte"] = 1000;
-        break;
-      case "hot_tv":
-        endpoint = "/tv/popular";
-        break;
-      case "top_tv":
-        endpoint = "/tv/top_rated";
-        params_obj["vote_count.gte"] = 500;
-        break;
-      case "chinese_hot_tv":
-        // 直接使用豆瓣API获取国产剧集数据
-        return await loadDoubanChineseTVList(params);
-        break;
-      case "latest_movies":
-        endpoint = "/movie/now_playing";
-        break;
-      case "latest_tv":
-        endpoint = "/tv/on_the_air";
-        break;
-      case "action_movies":
-        endpoint = "/discover/movie";
-        params_obj.with_genres = 28;
-        params_obj.sort_by = "popularity.desc";
-        break;
-      case "romance_movies":
-        endpoint = "/discover/movie";
-        params_obj.with_genres = 10749;
-        params_obj.sort_by = "popularity.desc";
-        break;
-      case "comedy_movies":
-        endpoint = "/discover/movie";
-        params_obj.with_genres = 35;
-        params_obj.sort_by = "popularity.desc";
-        break;
-      case "scifi_movies":
-        endpoint = "/discover/movie";
-        params_obj.with_genres = 878;
-        params_obj.sort_by = "popularity.desc";
-        break;
-      case "animation":
-        endpoint = "/discover/movie";
-        params_obj.with_genres = 16;
-        params_obj.sort_by = "popularity.desc";
-        break;
-      case "documentary":
-        endpoint = "/discover/movie";
-        params_obj.with_genres = 99;
-        params_obj.sort_by = "popularity.desc";
-        break;
-      default:
-        endpoint = "/movie/popular";
-    }
-
-    console.log(`🌐 请求TMDB API: ${endpoint}`);
-
-    // 请求TMDB数据
-    console.log(`🌐 请求参数:`, params_obj);
-    const response = await Widget.tmdb.get(endpoint, { params: params_obj });
-
-    if (!response || !response.results) {
-      console.error("❌ TMDB API响应异常");
-      console.error("❌ 响应对象:", response);
-      return [];
-    }
-
-    console.log(`📊 TMDB API返回 ${response.results.length} 条数据`);
-
-    // 转换为豆瓣风格的数据格式
-    const results = response.results.map(item => {
-      const isMovie = !!item.title;
-      const mediaType = isMovie ? "movie" : "tv";
-      const title = item.title || item.name;
-      const releaseDate = item.release_date || item.first_air_date;
-      const year = releaseDate ? releaseDate.substring(0, 4) : "";
-      
-      const genreIds = item.genre_ids || [];
-      const genreTitle = getGenreTitle(genreIds, mediaType);
-      
-      const description = genreTitle + (year ? ` (${year})` : "");
-
-      return {
-        id: String(item.id),
-        type: "douban_tmdb",
-        title: title,
-        description: description,
-        rating: Number(item.vote_average?.toFixed(1)) || 0,
-        releaseDate: releaseDate || "",
-        posterPath: item.poster_path,
-        backdropPath: item.backdrop_path,
-        genreTitle: genreTitle,
-        mediaType: mediaType,
-        year: year
-      };
-    }).filter(item => item.title && item.title.trim().length > 0);
-
-    console.log(`✅ 豆瓣风格片单加载成功: ${results.length}项`);
-    setCachedData(cacheKey, results);
-    return results;
-
-  } catch (error) {
-    console.error("❌ 豆瓣风格片单加载失败:", error);
-    console.error("❌ 错误详情:", error.message);
-    console.error("❌ 错误堆栈:", error.stack);
-    return [];
-  }
-}
-
-// ==================== 智能缓存清理和刷新 ====================
-
-// 智能缓存清理和刷新
 function cleanupCache() {
   const now = Date.now();
   let cleanedCount = 0;
@@ -1886,7 +1612,6 @@ function cleanupCache() {
   }
   
   if (cleanedCount > 0) {
-    console.log(`🧹 清理了 ${cleanedCount} 个缓存项`);
   }
 }
 
@@ -1924,9 +1649,7 @@ function initSmartCache() {
   try {
     cleanupCache();
     // 说明：ForwardWidget 运行环境不支持 setInterval，改为每次读缓存时惰性清理
-    console.log("✅ 智能缓存已启动（无定时器模式）");
   } catch (error) {
-    console.log("⚠️ 使用基础缓存模式");
   }
 }
 
@@ -1977,16 +1700,13 @@ var CDNStats = {
   },
   
   getStats() {
-    console.log("📊 CDN性能统计:");
     Object.keys(this.providers).forEach(provider => {
       const stats = this.providers[provider];
       const successRate = ((stats.successes / stats.requests) * 100).toFixed(1);
-      console.log(`  ${provider}: ${stats.requests}次请求, ${successRate}%成功率, 平均${Math.round(stats.avgTime)}ms`);
     });
     
     const best = this.getBestProvider();
     if (best) {
-      console.log(`🏆 最佳CDN: ${best}`);
     }
   }
 };
@@ -1994,12 +1714,8 @@ var CDNStats = {
 // 初始化CDN优化系统（移除 setInterval，防止沙箱报错）
 function initializeCDN() {
   if (CONFIG.ENABLE_CDN_OPTIMIZATION) {
-    console.log("🌐 CDN优化系统已启用");
-    console.log(`📊 CDN提供商: ${CONFIG.CDN_PROVIDERS.join(", ")}`);
-    console.log(`🖼️ 图片优化: ${CONFIG.IMAGE_CDN_ENABLED ? "启用" : "禁用"} (${CONFIG.IMAGE_QUALITY})`);
     // 说明：ForwardWidget 不支持 setInterval，取消定时统计输出
   } else {
-    console.log("🌐 CDN优化已禁用，使用原始URL");
   }
 }
 
@@ -2020,6 +1736,10 @@ async function tmdbDiscoverByNetwork(params = {}) {
       language = "zh-CN" 
     } = params;
     
+    const cacheKey = `network_${with_networks}_${with_genres}_${air_status}_${sort_by}_${page}_${language}`;
+    const cached = getCachedData(cacheKey);
+    if (cached) return cached;
+
     const beijingDate = getBeijingDate();
     const api = "discover/tv";
     
@@ -2044,10 +1764,18 @@ async function tmdbDiscoverByNetwork(params = {}) {
       queryParams['first_air_date.gte'] = beijingDate;
     }
     
-    console.log(`📺 TMDB播出平台查询:`, queryParams);
     
-    const data = await fetchTmdbData(api, queryParams);
-    console.log(`✅ 播出平台数据获取成功: ${data.length}条`);
+    const rawItems = await fetchTmdbPages(api, queryParams);
+    const data = rawItems
+      .filter(item => item.poster_path && (item.title || item.name))
+      .map(item => {
+        item.media_type = "tv";
+        const widgetItem = createWidgetItem(item);
+        widgetItem.genreTitle = getGenreTitle(item.genre_ids, "tv");
+        return widgetItem;
+      })
+      .slice(0, CONFIG.MAX_ITEMS);
+    setCachedData(cacheKey, data);
     return data;
     
   } catch (error) {
@@ -2067,32 +1795,36 @@ async function loadTmdbByCompany(params = {}) {
 
     let results = [];
     
+    const TV_GENRE_EQUIV = { "28": "10759", "12": "10759", "14": "10765",
+      "878": "10765", "27": "9648", "36": "10768", "10402": "10751",
+      "10749": "18", "53": "9648", "10752": "10768" };
     const buildParams = (mediaType) => ({
       language,
       page,
-      sort_by,
+      sort_by: mediaType === "tv" && sort_by === "release_date.desc"
+        ? "first_air_date.desc" : sort_by,
       include_adult: false,
       ...(with_companies && { with_companies }),
-      ...(with_genres && { with_genres }),
+      ...(with_genres && { with_genres: mediaType === "tv"
+        ? (TV_GENRE_EQUIV[with_genres] || with_genres) : with_genres }),
       ...(mediaType === "movie" ? { "vote_count.gte": 100 } : { "vote_count.gte": 50 })
     });
 
     if (type === "all") {
-      console.log("🎬 获取全部类型（电影+剧集）");
       
-      const [movieRes, tvRes] = await Promise.all([
-        Widget.tmdb.get("/discover/movie", { params: buildParams("movie") }),
-        Widget.tmdb.get("/discover/tv", { params: buildParams("tv") })
+      const [movieItems, tvItems] = await Promise.all([
+        fetchTmdbPages("/discover/movie", buildParams("movie")),
+        fetchTmdbPages("/discover/tv", buildParams("tv"))
       ]);
-      
-      const movieResults = (movieRes.results || []).map(item => {
+
+      const movieResults = movieItems.map(item => {
         item.media_type = "movie";
         const widgetItem = createWidgetItem(item);
         widgetItem.genreTitle = getGenreTitle(item.genre_ids, "movie");
         return widgetItem;
       });
       
-      const tvResults = (tvRes.results || []).map(item => {
+      const tvResults = tvItems.map(item => {
         item.media_type = "tv";
         const widgetItem = createWidgetItem(item);
         widgetItem.genreTitle = getGenreTitle(item.genre_ids, "tv");
@@ -2106,17 +1838,10 @@ async function loadTmdbByCompany(params = {}) {
       
     } else {
       const endpoint = type === "movie" ? "/discover/movie" : "/discover/tv";
-      console.log(`🎬 获取${type === "movie" ? "电影" : "剧集"}: ${endpoint}`);
       
-      const res = await Widget.tmdb.get(endpoint, {
-        params: buildParams(type)
-      });
-      
-      if (!res || !res.results) {
-        throw new Error("API返回数据异常");
-      }
-      
-      results = res.results.map(item => {
+      const pageItems = await fetchTmdbPages(endpoint, buildParams(type));
+
+      results = pageItems.map(item => {
         item.media_type = type;
         const widgetItem = createWidgetItem(item);
         widgetItem.genreTitle = getGenreTitle(item.genre_ids, type);
@@ -2126,7 +1851,6 @@ async function loadTmdbByCompany(params = {}) {
       .slice(0, CONFIG.MAX_ITEMS);
     }
     
-    console.log(`✅ 出品公司数据获取成功: ${results.length}条`);
     setCachedData(cacheKey, results);
     return results;
     
@@ -2285,7 +2009,6 @@ async function loadTmdbMediaRanking(params = {}) {
       return widgetItem;
     });
 
-    console.log(`✅ 影视榜单获取成功: ${results.length}条（${jobs.length} 个平台/类型组合）`);
     setCachedData(cacheKey, results);
     return results;
   } catch (error) {
@@ -2311,19 +2034,18 @@ async function loadTmdbByTheme(params = {}) {
     const cached = getCachedData(cacheKey);
     if (cached) return cached;
 
-    console.log(`🎭 主题分类: ${theme}, 媒体: ${media_type}, 排序: ${sort_by}, 年份: ${year || "全部"}, 页码: ${page}`);
 
     // 主题到Genre ID的映射（电影/剧集分开）
     const THEME_GENRE_MAP = {
       action:        { movie: "28,12",      tv: "10759" },
       sci_fi:        { movie: "878,14",     tv: "10765" },
       thriller:      { movie: "53,9648",    tv: "9648" },
-      romance:       { movie: "10749",      tv: "10749" },
+      romance:       { movie: "10749",      tv: "18" },
       comedy:        { movie: "35",         tv: "35" },
-      horror:        { movie: "27",         tv: "27" },
+      horror:        { movie: "27",         tv: "9648" },
       war_history:   { movie: "10752,36",   tv: "10768" },
       family:        { movie: "10751",      tv: "10751,10762" },
-      music:         { movie: "10402",      tv: "10402" },
+      music:         { movie: "10402",      tv: "" },
       documentary:   { movie: "99",         tv: "99" },
       western:       { movie: "37",         tv: "37" },
       crime:         { movie: "80",         tv: "80" }
@@ -2405,9 +2127,8 @@ async function loadTmdbByTheme(params = {}) {
       const responses = await Promise.all(
         requests.map(async (req) => {
           try {
-            console.log(`🎬 请求 ${req.type}: ${req.endpoint}`);
-            const res = await Widget.tmdb.get(req.endpoint, { params: req.queryParams });
-            return (res.results || []).map(item => {
+            const pageItems = await fetchTmdbPages(req.endpoint, req.queryParams);
+            return pageItems.map(item => {
               item.media_type = req.type;
               return item;
             });
@@ -2428,21 +2149,19 @@ async function loadTmdbByTheme(params = {}) {
         return [];
       }
 
-      console.log(`🎬 请求 ${media_type}: ${query.endpoint}`);
-      const res = await Widget.tmdb.get(query.endpoint, { params: query.queryParams });
-      allResults = (res.results || []).map(item => {
+      const pageItems = await fetchTmdbPages(query.endpoint, query.queryParams);
+      allResults = pageItems.map(item => {
         item.media_type = media_type;
         return item;
       });
     }
 
-    console.log(`📊 主题分类原始数据: ${allResults.length} 条`);
 
     // 数据过滤与转换
     const today = getBeijingDate();
     const filteredResults = allResults.filter(item => {
       // 必须有海报和标题
-      if (!item.poster_path || !item.title || !item.title.trim()) return false;
+      if (!item.poster_path || !(item.title || item.name)) return false;
 
       // 过滤无效海报
       if (item.poster_path.includes("null")) return false;
@@ -2450,17 +2169,14 @@ async function loadTmdbByTheme(params = {}) {
       // 日期有效性检查（排除未上映）
       const dateField = item.media_type === "movie" ? item.release_date : item.first_air_date;
       if (dateField && dateField > today) {
-        console.log(`🚫 过滤未上映: ${item.title} (${dateField})`);
         return false;
       }
 
       return true;
     });
 
-    console.log(`📊 过滤后数据: ${filteredResults.length} 条`);
 
     if (filteredResults.length === 0) {
-      console.log("⚠️ 无有效数据，尝试回退获取");
       return await loadThemeFallback_v2(params);
     }
 
@@ -2506,7 +2222,6 @@ async function loadTmdbByTheme(params = {}) {
       return widgetItem;
     }).slice(0, CONFIG.MAX_ITEMS);
 
-    console.log(`✅ 主题分类加载成功: ${widgetItems.length} 条`);
     setCachedData(cacheKey, widgetItems);
     return widgetItems;
 
@@ -2529,7 +2244,6 @@ async function loadThemeFallback_v2(params = {}) {
   } = params;
 
   try {
-    console.log("🔄 主题分类回退获取...");
 
     // 简化的单genre映射（仅电影）
     const SIMPLE_GENRE_MAP = {
@@ -2591,7 +2305,6 @@ async function loadThemeFallback_v2(params = {}) {
       })
       .slice(0, CONFIG.MAX_ITEMS);
 
-    console.log(`✅ 主题分类回退成功: ${results.length} 条`);
     return results;
 
   } catch (error) {
@@ -2605,7 +2318,8 @@ async function loadThemeFallback_v2(params = {}) {
 // 1. 全球热榜聚合 - 修复版（增强错误处理）
 async function loadTrendHub(params = {}) {
     const { sort_by = "trakt_trending", traktType = "all", page = 1 } = params;
-    const traktClientId = "95b59922670c84040db3632c7aac6f33704f6ffe5cbf3113a056e37cb45cb482"; // 内置 Key，直接内联
+    const traktClientId = params.traktClientId || Widget.params?.traktClientId || "";
+    if (!traktClientId) return [{ id: "err", type: "text", title: "请在全局设置填写 Trakt Client ID" }];
 
     try {
         // Trakt 榜单
@@ -2709,7 +2423,6 @@ async function fetchDoubanAndMap(tag, type, page) {
     const start = (page - 1) * 20;
 
     try {
-        console.log(`🎭 开始获取豆瓣榜单: ${tag}, 类型: ${type}, 页码: ${page}`);
 
         const doubanAPI = `https://m.douban.com/rexxar/api/v2/subject_collection/`;
 
@@ -2724,7 +2437,6 @@ async function fetchDoubanAndMap(tag, type, page) {
         const collectionName = doubanCollectionMap[tag] || "movie_weekly_best";
         const url = `${doubanAPI}${collectionName}/items`;
 
-        console.log(`🌐 豆瓣API请求: ${url}`);
 
         const response = await Widget.http.get(url, {
             params: {
@@ -2746,7 +2458,6 @@ async function fetchDoubanAndMap(tag, type, page) {
             timeout: 10000
         });
 
-        console.log(`📊 豆瓣API响应状态: ${response.statusCode || "未知"}`);
 
         if (!response || !response.data) {
             console.error("❌ 豆瓣API响应为空");
@@ -2757,11 +2468,9 @@ async function fetchDoubanAndMap(tag, type, page) {
         const list = data.subject_collection_items || [];
 
         if (list.length === 0) {
-            console.log("📊 豆瓣榜单数据为空");
             return await fetchDoubanTMDBFallback(tag, type, page);
         }
 
-        console.log(`📊 豆瓣API返回 ${list.length} 条数据`);
 
         const promises = list.map(async (item, i) => {
             const title = item.title || item.name || "未知标题";
@@ -2874,7 +2583,6 @@ async function fetchDoubanAndMap(tag, type, page) {
 
         const results = await Promise.all(promises);
         const validResults = results.filter(Boolean);
-        console.log(`✅ 豆瓣榜单处理完成: ${validResults.length} 条数据`);
         return validResults;
 
     } catch (e) {
@@ -2885,7 +2593,6 @@ async function fetchDoubanAndMap(tag, type, page) {
 
 
 async function fetchDoubanTMDBFallback(tag, type, page) {
-    console.log(`🔄 使用TMDB回退数据: ${tag}, ${type}`);
 
     try {
         const tagToParams = {
@@ -2913,14 +2620,13 @@ async function fetchDoubanTMDBFallback(tag, type, page) {
         }
 
         if (params.vote_count_gte) {
-            queryParams.vote_count_gte = params.vote_count_gte;
+            queryParams["vote_count.gte"] = params.vote_count_gte;
         }
 
         if (params.with_original_language) {
             queryParams.with_original_language = params.with_original_language;
         }
 
-        console.log(`🌐 TMDB回退请求: ${params.endpoint}`, queryParams);
 
         const response = await Widget.tmdb.get(params.endpoint, {
             params: queryParams
@@ -2963,7 +2669,6 @@ async function fetchDoubanTMDBFallback(tag, type, page) {
             };
         });
 
-        console.log(`✅ TMDB回退成功: ${results.length} 条数据`);
         return results;
 
     } catch (fallbackError) {
@@ -2993,6 +2698,11 @@ async function fetchTraktData(type, list, clientId, page) {
 async function loadTraktProfile(params = {}) {
     const { section, updateSort = "future_first", type = "all", page = 1 } = params;
     const traktUser = params.traktUser || Widget.params?.traktUser || "";
+    const traktClientId = params.traktClientId || Widget.params?.traktClientId || "";
+    if (!traktClientId) {
+        return [{ id: "trakt_prompt", type: "text", title: "🔗 Trakt 片单",
+                  description: "请在全局设置中填写 Trakt Client ID" }];
+    }
 
     if (!traktUser) {
         return [{
@@ -3005,7 +2715,7 @@ async function loadTraktProfile(params = {}) {
 
     // === A. 追剧日历 (Updates) ===
     if (section === "updates") {
-        return await loadUpdatesLogic(traktUser, "95b59922670c84040db3632c7aac6f33704f6ffe5cbf3113a056e37cb45cb482", updateSort, page);
+        return await loadUpdatesLogic(traktUser, traktClientId, updateSort, page);
     }
 
     // === B. 常规列表（待看 / 收藏 / 历史） ===
@@ -3014,12 +2724,12 @@ async function loadTraktProfile(params = {}) {
 
     if (type === "all") {
         const [movies, shows] = await Promise.all([
-            fetchTraktList(section, "movies", sortType, page, traktUser, "95b59922670c84040db3632c7aac6f33704f6ffe5cbf3113a056e37cb45cb482"),
-            fetchTraktList(section, "shows", sortType, page, traktUser, "95b59922670c84040db3632c7aac6f33704f6ffe5cbf3113a056e37cb45cb482")
+            fetchTraktList(section, "movies", sortType, page, traktUser, traktClientId),
+            fetchTraktList(section, "shows", sortType, page, traktUser, traktClientId)
         ]);
         rawItems = [...movies, ...shows];
     } else {
-        rawItems = await fetchTraktList(section, type, sortType, page, traktUser, "95b59922670c84040db3632c7aac6f33704f6ffe5cbf3113a056e37cb45cb482");
+        rawItems = await fetchTraktList(section, type, sortType, page, traktUser, traktClientId);
     }
 
     rawItems.sort((a, b) => new Date(getItemTime(b, section)) - new Date(getItemTime(a, section)));
