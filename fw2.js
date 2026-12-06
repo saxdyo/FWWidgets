@@ -4,7 +4,7 @@ var WidgetMetadata = {
   description: "TMDB + Trakt",
   author: "sax",
   site: "https://github.com/saxdyo/FWWidgets",
-  version: "3.3.1",
+  version: "3.3.2",
   requiredVersion: "0.0.1",
   detailCacheDuration: 60,
   
@@ -1276,9 +1276,11 @@ async function loadTmdbTrending(params = {}) {
   const media_type = actualParams.media_type || "all";
   const use_preprocessed_data = actualParams.use_preprocessed_data || "true";
   
+  console.log(`🎬 loadTmdbTrending: content_type=${content_type}, media_type=${media_type}, use_preprocessed_data=${use_preprocessed_data}`);
   
   // 对于top_rated，预处理数据不支持，强制使用API
   if (content_type === "top_rated") {
+    console.log(`🏆 高分内容强制使用API模式，media_type=${media_type}`);
     // 明确传递所有参数，确保 media_type 正确
     return loadTmdbTrendingWithAPI({
       ...actualParams,
@@ -1289,6 +1291,7 @@ async function loadTmdbTrending(params = {}) {
   
   // 对于popular且media_type为tv，预处理数据可能不支持，优先使用API
   if (content_type === "popular" && media_type === "tv") {
+    console.log("📺 热门剧集使用API模式");
     return loadTmdbTrendingWithAPI(actualParams);
   }
   
@@ -1303,8 +1306,10 @@ async function loadTmdbTrending(params = {}) {
     if (result && result.length > 0) {
       return result;
     }
+    console.log("🔄 预处理数据为空，回退到API");
     return loadTmdbTrendingWithAPI(actualParams);
   } catch (error) {
+    console.log("🔄 预处理数据加载失败，回退到API:", error.message);
     return loadTmdbTrendingWithAPI(actualParams);
   }
 }
@@ -1322,11 +1327,13 @@ async function loadTmdbTrendingWithAPI(params = {}) {
   const page = actualParams.page || 1;
   const language = actualParams.language || "zh-CN";
   
+  console.log(`🌐 loadTmdbTrendingWithAPI: content_type=${content_type}, media_type=${media_type}`);
 
   try {
-    const cacheKey = `trending_api_${content_type}_${media_type}_${with_origin_country}_${vote_average_gte}_${sort_by}_${page}_${language}`;
+    const cacheKey = `trending_api_${content_type}_${media_type}_${page}_${language}`;
     const cached = getCachedData(cacheKey);
     if (cached) {
+      console.log(`📦 使用缓存: ${cacheKey}`);
       return cached;
     }
 
@@ -1345,15 +1352,17 @@ async function loadTmdbTrendingWithAPI(params = {}) {
       const movieEndpoint = content_type === "popular" ? "/movie/popular" : "/movie/top_rated";
       const tvEndpoint = content_type === "popular" ? "/tv/popular" : "/tv/top_rated";
       
+      console.log(`🎬 合并请求: ${movieEndpoint} + ${tvEndpoint}`);
       
-      const [movieItems, tvItems] = await Promise.all([
-        fetchTmdbPages(movieEndpoint, queryParams),
-        fetchTmdbPages(tvEndpoint, queryParams)
+      const [movieRes, tvRes] = await Promise.all([
+        Widget.tmdb.get(movieEndpoint, { params: queryParams }),
+        Widget.tmdb.get(tvEndpoint, { params: queryParams })
       ]);
-
+      
+      // 合并结果并标记media_type
       let combinedResults = [
-        ...movieItems.map(item => ({ ...item, media_type: "movie" })),
-        ...tvItems.map(item => ({ ...item, media_type: "tv" }))
+        ...(movieRes.results || []).map(item => ({ ...item, media_type: "movie" })),
+        ...(tvRes.results || []).map(item => ({ ...item, media_type: "tv" }))
       ];
       
       // 按热度排序
@@ -1382,8 +1391,10 @@ async function loadTmdbTrendingWithAPI(params = {}) {
           // 修复：严格检查 media_type，确保正确选择端点
           if (media_type === "tv") {
             endpoint = "/tv/top_rated";
+            console.log(`✅ 使用剧集高分端点: ${endpoint}`);
           } else if (media_type === "movie") {
             endpoint = "/movie/top_rated";
+            console.log(`✅ 使用电影高分端点: ${endpoint}`);
           } else {
             // media_type 为 all 或其他值时，默认使用 movie（但前面应该已经处理了 all 的情况）
             console.warn(`⚠️ top_rated 时 media_type 为 "${media_type}"，默认使用 /movie/top_rated`);
@@ -1394,15 +1405,8 @@ async function loadTmdbTrendingWithAPI(params = {}) {
           endpoint = "/trending/all/day";
       }
 
-      const pageItems = await fetchTmdbPages(endpoint, queryParams);
-      response = { results: pageItems };
-    }
-
-    // 制作地区过滤（trending 接口不支持该参数，客户端过滤）
-    if (with_origin_country && response.results) {
-      const countries = with_origin_country.split(/[|,]/);
-      response.results = response.results.filter(item =>
-        !item.origin_country || item.origin_country.some(c => countries.includes(c)));
+      console.log(`🌐 请求端点: ${endpoint} (content_type: ${content_type}, media_type: ${media_type})`);
+      response = await Widget.tmdb.get(endpoint, { params: queryParams });
     }
 
     if (!response || !response.results) {
@@ -1454,6 +1458,7 @@ async function loadTmdbTrendingWithAPI(params = {}) {
     results = results.slice(0, CONFIG.MAX_ITEMS);
     
     setCachedData(cacheKey, results);
+    console.log(`✅ TMDB API加载成功: ${results.length}项`);
     return results;
 
   } catch (error) {
@@ -1469,6 +1474,7 @@ async function loadTmdbTrendingFromPreprocessed(params = {}) {
   try {
     // 对于不支持的类型，直接返回空数组触发回退
     if (content_type === "top_rated" || (content_type === "popular" && media_type === "tv")) {
+      console.log(`🔄 内容类型 ${content_type} + ${media_type} 不支持预处理数据，触发API回退`);
       return [];
     }
 
