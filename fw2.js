@@ -4,7 +4,7 @@ var WidgetMetadata = {
   description: "TMDB + Trakt",
   author: "sax",
   site: "https://github.com/saxdyo/FWWidgets",
-  version: "3.3.3",
+  version: "3.3.4",
   requiredVersion: "0.0.1",
   detailCacheDuration: 60,
   
@@ -345,6 +345,8 @@ var WidgetMetadata = {
             { title: "MBC (韩)", value: "network:97" },
             { title: "KBS2 (韩)", value: "network:342" },
             { title: "ENA (韩)", value: "network:5841" },
+            { title: "TVING (韩)", value: "network:3897" },
+            { title: "Lifetime (韩)", value: "network:2974" },
             { title: "Netflix", value: "provider:8" },
             { title: "Disney+", value: "provider:337" },
             { title: "Max / HBO Max", value: "provider:1899|384" },
@@ -1896,7 +1898,8 @@ async function loadTmdbMediaRanking(params = {}) {
     "network:332": "BBC One", "network:295": "BBC Two",
     "network:866": "tvN", "network:885": "JTBC", "network:156": "SBS",
     "network:97": "MBC", "network:342": "KBS2", "network:5841": "ENA",
-    "network:866|885|156|97|342|5841": "韩国电视台",
+    "network:3897": "TVING", "network:2974": "Lifetime",
+    "network:866|885|156|97|342|5841|3897|2974": "韩国平台",
     "provider:8": "Netflix", "provider:337": "Disney+",
     "provider:1899|384": "Max", "provider:350": "Apple TV+",
     "provider:9|119": "Prime Video", "provider:15": "Hulu",
@@ -1962,7 +1965,7 @@ async function loadTmdbMediaRanking(params = {}) {
     // 全部平台聚合时抓取的平台集合
     const aggregatePlatforms = {
       tv: ["network:2007", "network:1330", "network:1419", "network:1605",
-           "network:1631", "network:866|885|156|97|342|5841",
+           "network:1631", "network:866|885|156|97|342|5841|3897|2974",
            "provider:8", "provider:337", "provider:1899|384",
            "provider:350", "provider:9|119"],
       movie: ["provider:8", "provider:337", "provider:1899|384",
