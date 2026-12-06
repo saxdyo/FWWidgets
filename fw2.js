@@ -4,7 +4,7 @@ var WidgetMetadata = {
   description: "TMDB + Trakt",
   author: "sax",
   site: "https://github.com/saxdyo/FWWidgets",
-  version: "3.3.2",
+  version: "3.3.3",
   requiredVersion: "0.0.1",
   detailCacheDuration: 60,
   
@@ -339,6 +339,12 @@ var WidgetMetadata = {
             { title: "WeTV", value: "network:3732" },
             { title: "Viu", value: "network:2146" },
             { title: "TVB", value: "network:48" },
+            { title: "tvN (韩)", value: "network:866" },
+            { title: "JTBC (韩)", value: "network:885" },
+            { title: "SBS (韩)", value: "network:156" },
+            { title: "MBC (韩)", value: "network:97" },
+            { title: "KBS2 (韩)", value: "network:342" },
+            { title: "ENA (韩)", value: "network:5841" },
             { title: "Netflix", value: "provider:8" },
             { title: "Disney+", value: "provider:337" },
             { title: "Max / HBO Max", value: "provider:1899|384" },
@@ -1888,6 +1894,9 @@ async function loadTmdbMediaRanking(params = {}) {
     "network:88": "FX", "network:2": "ABC", "network:6": "NBC",
     "network:16": "CBS", "network:71": "The CW", "network:67": "Showtime",
     "network:332": "BBC One", "network:295": "BBC Two",
+    "network:866": "tvN", "network:885": "JTBC", "network:156": "SBS",
+    "network:97": "MBC", "network:342": "KBS2", "network:5841": "ENA",
+    "network:866|885|156|97|342|5841": "韩国电视台",
     "provider:8": "Netflix", "provider:337": "Disney+",
     "provider:1899|384": "Max", "provider:350": "Apple TV+",
     "provider:9|119": "Prime Video", "provider:15": "Hulu",
@@ -1953,7 +1962,8 @@ async function loadTmdbMediaRanking(params = {}) {
     // 全部平台聚合时抓取的平台集合
     const aggregatePlatforms = {
       tv: ["network:2007", "network:1330", "network:1419", "network:1605",
-           "network:1631", "provider:8", "provider:337", "provider:1899|384",
+           "network:1631", "network:866|885|156|97|342|5841",
+           "provider:8", "provider:337", "provider:1899|384",
            "provider:350", "provider:9|119"],
       movie: ["provider:8", "provider:337", "provider:1899|384",
               "provider:350", "provider:9|119", "provider:15"]
@@ -1979,6 +1989,32 @@ async function loadTmdbMediaRanking(params = {}) {
             })
         );
       }
+    }
+
+    // 韩剧补全：聚合时额外按制作地区 KR 抓 2 页（很多韩剧不在国际平台
+    // 的 watch_region 可看列表里，只靠平台抓会遗漏）；单独选韩国地区时
+    // 同样多抓页数补满。票数门槛放宽，避免新剧因票数少被过滤。
+    const krPages = platform === "all" && !with_origin_country && types.includes("tv")
+      ? [page, page + 1]
+      : (with_origin_country === "KR" ? [page + 1, page + 2] : []);
+    for (const krPage of krPages) {
+      const q = buildQuery("tv", platform === "all" ? null : platform);
+      if (!q) continue;
+      q.page = krPage;
+      q.with_origin_country = "KR";
+      if (q["vote_count.gte"] > 1) q["vote_count.gte"] = 1;
+      jobs.push(
+        Widget.tmdb.get("/discover/tv", { params: q })
+          .then(res => (res.results || []).map(item => {
+            item.media_type = "tv";
+            item._platform = "韩剧";
+            return item;
+          }))
+          .catch(err => {
+            console.error("韩剧补全抓取失败:", err.message);
+            return [];
+          })
+      );
     }
 
     const batches = await Promise.all(jobs);
