@@ -4,7 +4,7 @@ var WidgetMetadata = {
   description: "TMDB + Trakt",
   author: "sax",
   site: "https://github.com/saxdyo/FWWidgets",
-  version: "3.3.4",
+  version: "3.3.5",
   requiredVersion: "0.0.1",
   detailCacheDuration: 60,
   
@@ -1977,8 +1977,15 @@ async function loadTmdbMediaRanking(params = {}) {
     for (const type of types) {
       const platforms = platform === "all" ? aggregatePlatforms[type] : [platform];
       for (const platformValue of platforms) {
+        // 单选平台时抓 3 页并放宽票数门槛：只抓第 1 页会漏掉热度靠后
+        // 或票数还少的新剧（如 TVING 的《独一无二的浪漫》）
+        const pages = platform === "all" ? [page] : [page, page + 1, page + 2];
+        for (const pg of pages) {
         const q = buildQuery(type, platformValue);
         if (!q) continue;
+        q.page = pg;
+        if (platform !== "all" && ranking_mode === "hot_recent" &&
+            q["vote_count.gte"] > 1) q["vote_count.gte"] = 1;
         jobs.push(
           Widget.tmdb.get(`/discover/${type}`, { params: q })
             .then(res => (res.results || []).map(item => {
@@ -1991,6 +1998,7 @@ async function loadTmdbMediaRanking(params = {}) {
               return [];
             })
         );
+        }
       }
     }
 
