@@ -4,7 +4,7 @@ var WidgetMetadata = {
   description: "TMDB + Trakt",
   author: "sax",
   site: "https://github.com/saxdyo/FWWidgets",
-  version: "3.3.5",
+  version: "3.3.6",
   requiredVersion: "0.0.1",
   detailCacheDuration: 60,
   
@@ -1908,7 +1908,7 @@ async function loadTmdbMediaRanking(params = {}) {
   };
 
   try {
-    const cacheKey = `ranking2_${media_type}_${ranking_mode}_${platform}_${watch_region}_${with_origin_country}_${page}_${language}`;
+    const cacheKey = `ranking3_${media_type}_${ranking_mode}_${platform}_${watch_region}_${with_origin_country}_${page}_${language}`;
     const cached = getCachedData(cacheKey);
     if (cached) return cached;
 
@@ -1927,7 +1927,7 @@ async function loadTmdbMediaRanking(params = {}) {
         q.sort_by = "vote_count.desc";
       } else if (ranking_mode === "newest") {
         q.sort_by = dateField + ".desc";
-        q["vote_count.gte"] = 5;
+        // 最新模式不设票数门槛，新剧票数少会被误过滤
       } else if (ranking_mode === "popularity") {
         q.sort_by = "popularity.desc";
         q["vote_count.gte"] = type === "movie" ? 200 : 100;
@@ -1979,7 +1979,10 @@ async function loadTmdbMediaRanking(params = {}) {
       for (const platformValue of platforms) {
         // 单选平台时抓 3 页并放宽票数门槛：只抓第 1 页会漏掉热度靠后
         // 或票数还少的新剧（如 TVING 的《独一无二的浪漫》）
-        const pages = platform === "all" ? [page] : [page, page + 1, page + 2];
+        const pages = platform === "all" ? [page]
+          : (ranking_mode === "newest"
+              ? [page, page + 1, page + 2, page + 3, page + 4]
+              : [page, page + 1, page + 2]);
         for (const pg of pages) {
         const q = buildQuery(type, platformValue);
         if (!q) continue;
