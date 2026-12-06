@@ -4,7 +4,7 @@ var WidgetMetadata = {
   description: "TMDB + Trakt",
   author: "sax",
   site: "https://github.com/saxdyo/FWWidgets",
-  version: "3.3.6",
+  version: "3.3.7",
   requiredVersion: "0.0.1",
   detailCacheDuration: 60,
   
@@ -1908,7 +1908,7 @@ async function loadTmdbMediaRanking(params = {}) {
   };
 
   try {
-    const cacheKey = `ranking3_${media_type}_${ranking_mode}_${platform}_${watch_region}_${with_origin_country}_${page}_${language}`;
+    const cacheKey = `ranking4_${media_type}_${ranking_mode}_${platform}_${watch_region}_${with_origin_country}_${page}_${language}`;
     const cached = getCachedData(cacheKey);
     if (cached) return cached;
 
@@ -1927,7 +1927,8 @@ async function loadTmdbMediaRanking(params = {}) {
         q.sort_by = "vote_count.desc";
       } else if (ranking_mode === "newest") {
         q.sort_by = dateField + ".desc";
-        // 最新模式不设票数门槛，新剧票数少会被误过滤
+        q["vote_count.gte"] = 1;
+        if (type === "tv") q.without_genres = "10763,10764,10767"; // 新闻/真人秀/脱口秀
       } else if (ranking_mode === "popularity") {
         q.sort_by = "popularity.desc";
         q["vote_count.gte"] = type === "movie" ? 200 : 100;
@@ -2043,10 +2044,17 @@ async function loadTmdbMediaRanking(params = {}) {
       }
     }
 
-    const merged = Array.from(seen.values());
-    const byDate = (a, b) =>
-      String(b.release_date || b.first_air_date || "")
-        .localeCompare(String(a.release_date || a.first_air_date || ""));
+    let merged = Array.from(seen.values());
+    if (ranking_mode === "newest") {
+      // 过滤无简介/无类型/零票数零热度的占位条目，避免垃圾数据占满最新榜
+      merged = merged.filter(item =>
+        item.overview && (item.genre_ids || []).length > 0 &&
+        ((item.vote_count || 0) >= 1 || (item.popularity || 0) >= 5));
+    }
+    const dateOf = item => item.media_type === "movie"
+      ? (item.release_date || "") : (item.first_air_date || "");
+    const byDate = (a, b) => dateOf(b).localeCompare(dateOf(a)) ||
+      (b.popularity || 0) - (a.popularity || 0);
     if (ranking_mode === "rating") {
       merged.sort((a, b) => (b.vote_average || 0) - (a.vote_average || 0));
     } else if (ranking_mode === "votes") {
