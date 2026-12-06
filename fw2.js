@@ -4,7 +4,7 @@ var WidgetMetadata = {
   description: "TMDB + Trakt",
   author: "sax",
   site: "https://github.com/saxdyo/FWWidgets",
-  version: "3.1.0",
+  version: "3.2.0",
   requiredVersion: "0.0.1",
   detailCacheDuration: 60,
   
@@ -284,59 +284,138 @@ var WidgetMetadata = {
       ]
     },
     
-    // TMDB影视榜单
+    // 影视榜单（平台 + 地区热播）
     {
-      title: "TMDB 影视榜单",
-      description: "热门电影和电视剧集榜单",
+      title: "影视榜单",
+      description: "按平台和地区抓取热播榜单：全部平台时聚合多平台数据并去重排序",
       requiresWebView: false,
       functionName: "loadTmdbMediaRanking",
-      cacheDuration: 3600,
+      cacheDuration: 1800,
       params: [
         {
           name: "media_type",
           title: "媒体类型",
           type: "enumeration",
-          description: "选择媒体类型",
-          value: "tv",
+          value: "all",
           enumOptions: [
+            { title: "全部", value: "all" },
             { title: "剧集", value: "tv" },
             { title: "电影", value: "movie" }
+          ]
+        },
+        {
+          name: "ranking_mode",
+          title: "榜单类型",
+          type: "enumeration",
+          value: "hot_recent",
+          enumOptions: [
+            { title: "近180天热播", value: "hot_recent" },
+            { title: "全时热门", value: "popularity" },
+            { title: "高分榜", value: "rating" },
+            { title: "最多投票", value: "votes" },
+            { title: "最新上映/播出", value: "newest" }
+          ]
+        },
+        {
+          name: "platform",
+          title: "平台",
+          type: "enumeration",
+          description: "全部平台会聚合国内外主要平台；国内平台以剧集数据为主",
+          value: "all",
+          enumOptions: [
+            { title: "全部平台聚合", value: "all" },
+            { title: "腾讯视频", value: "network:2007" },
+            { title: "爱奇艺", value: "network:1330" },
+            { title: "优酷", value: "network:1419" },
+            { title: "哔哩哔哩", value: "network:1605" },
+            { title: "芒果TV", value: "network:1631" },
+            { title: "WeTV", value: "network:3732" },
+            { title: "Viu", value: "network:2146" },
+            { title: "TVB", value: "network:48" },
+            { title: "Netflix", value: "provider:8" },
+            { title: "Disney+", value: "provider:337" },
+            { title: "Max / HBO Max", value: "provider:1899|384" },
+            { title: "Apple TV+", value: "provider:350" },
+            { title: "Prime Video", value: "provider:9|119" },
+            { title: "Hulu", value: "provider:15" },
+            { title: "Paramount+", value: "provider:531|2303" },
+            { title: "Peacock", value: "provider:386" },
+            { title: "AMC+", value: "provider:526" },
+            { title: "Crunchyroll", value: "provider:283" },
+            { title: "HBO", value: "network:49" },
+            { title: "FX", value: "network:88" },
+            { title: "ABC", value: "network:2" },
+            { title: "NBC", value: "network:6" },
+            { title: "CBS", value: "network:16" },
+            { title: "The CW", value: "network:71" },
+            { title: "Showtime", value: "network:67" },
+            { title: "BBC One", value: "network:332" },
+            { title: "BBC Two", value: "network:295" }
+          ]
+        },
+        {
+          name: "watch_region",
+          title: "平台地区",
+          type: "enumeration",
+          description: "国际流媒体平台的可看地区；国内平台不受此项影响",
+          value: "US",
+          enumOptions: [
+            { title: "美国", value: "US" },
+            { title: "中国大陆", value: "CN" },
+            { title: "香港", value: "HK" },
+            { title: "台湾", value: "TW" },
+            { title: "日本", value: "JP" },
+            { title: "韩国", value: "KR" },
+            { title: "英国", value: "GB" },
+            { title: "新加坡", value: "SG" },
+            { title: "泰国", value: "TH" },
+            { title: "印度", value: "IN" },
+            { title: "澳大利亚", value: "AU" },
+            { title: "加拿大", value: "CA" },
+            { title: "德国", value: "DE" },
+            { title: "法国", value: "FR" },
+            { title: "西班牙", value: "ES" },
+            { title: "意大利", value: "IT" },
+            { title: "巴西", value: "BR" },
+            { title: "墨西哥", value: "MX" }
           ]
         },
         {
           name: "with_origin_country",
           title: "制作地区",
           type: "enumeration",
-          description: "按制作地区筛选内容",
           value: "",
           enumOptions: [
             { title: "全部地区", value: "" },
-            { title: "美国", value: "US" },
-            { title: "中国", value: "CN" },
+            { title: "中国大陆", value: "CN" },
             { title: "香港", value: "HK" },
             { title: "台湾", value: "TW" },
+            { title: "美国", value: "US" },
+            { title: "英国", value: "GB" },
             { title: "日本", value: "JP" },
             { title: "韩国", value: "KR" },
-            { title: "欧洲", value: "GB,FR,DE,ES,IT" }
+            { title: "泰国", value: "TH" },
+            { title: "印度", value: "IN" },
+            { title: "澳大利亚", value: "AU" },
+            { title: "加拿大", value: "CA" },
+            { title: "德国", value: "DE" },
+            { title: "法国", value: "FR" },
+            { title: "西班牙", value: "ES" },
+            { title: "意大利", value: "IT" },
+            { title: "巴西", value: "BR" },
+            { title: "墨西哥", value: "MX" },
+            { title: "土耳其", value: "TR" },
+            { title: "印度尼西亚", value: "ID" },
+            { title: "马来西亚", value: "MY" },
+            { title: "菲律宾", value: "PH" },
+            { title: "越南", value: "VN" },
+            { title: "欧洲", value: "GB|FR|DE|ES|IT" }
           ]
         },
-            {
-        name: "sort_by",
-        title: "排序方式",
-        type: "enumeration",
-        description: "选择排序方式",
-        value: "first_air_date.desc",
-        enumOptions: [
-          { title: "热门度↓", value: "popularity.desc" },
-          { title: "热门度↑", value: "popularity.asc" },
-          { title: "最新播出↓", value: "first_air_date.desc" },
-          { title: "最新播出↑", value: "first_air_date.asc" }
-        ]
-      },
-          { name: "page", title: "页码", type: "page" },
-          { name: "language", title: "语言", type: "language", value: "zh-CN" }
-        ]
-      },
+        { name: "page", title: "页码", type: "page" },
+        { name: "language", title: "语言", type: "language", value: "zh-CN" }
+      ]
+    },
 
     // TMDB主题分类
     {
@@ -2057,252 +2136,161 @@ async function loadTmdbByCompany(params = {}) {
   }
 }
 
-// 3. TMDB影视榜单 - 过滤动漫、纪录片、真人秀、脱口秀，屏蔽无海报数据，排除未上映内容
+// 3. 影视榜单 - 平台 + 地区热播聚合
+// 平台分两类：network（播出平台，剧集）与 provider（流媒体可看平台，电影/剧集，
+// 需配合 watch_region）。选「全部平台」时并行抓取国内外主要平台，合并去重后
+// 按榜单类型排序，一次返回最多 60 条。
 async function loadTmdbMediaRanking(params = {}) {
-  const { 
-    language = "zh-CN", 
-    page = 1, 
-    media_type = "tv",
-    with_origin_country,
-    sort_by = "popularity.desc"
+  const {
+    language = "zh-CN",
+    page = 1,
+    media_type = "all",
+    ranking_mode = "hot_recent",
+    platform = "all",
+    watch_region = "US",
+    with_origin_country = ""
   } = params;
-  
+
+  const PLATFORM_NAMES = {
+    "network:2007": "腾讯视频", "network:1330": "爱奇艺", "network:1419": "优酷",
+    "network:1605": "哔哩哔哩", "network:1631": "芒果TV", "network:3732": "WeTV",
+    "network:2146": "Viu", "network:48": "TVB", "network:49": "HBO",
+    "network:88": "FX", "network:2": "ABC", "network:6": "NBC",
+    "network:16": "CBS", "network:71": "The CW", "network:67": "Showtime",
+    "network:332": "BBC One", "network:295": "BBC Two",
+    "provider:8": "Netflix", "provider:337": "Disney+",
+    "provider:1899|384": "Max", "provider:350": "Apple TV+",
+    "provider:9|119": "Prime Video", "provider:15": "Hulu",
+    "provider:531|2303": "Paramount+", "provider:386": "Peacock",
+    "provider:526": "AMC+", "provider:283": "Crunchyroll"
+  };
+
   try {
-    const cacheKey = `ranking_${media_type}_${with_origin_country}_${sort_by}_${page}`;
+    const cacheKey = `ranking2_${media_type}_${ranking_mode}_${platform}_${watch_region}_${with_origin_country}_${page}_${language}`;
     const cached = getCachedData(cacheKey);
     if (cached) return cached;
 
-    const endpoint = media_type === "movie" ? "/discover/movie" : "/discover/tv";
-    
-    const excludeGenres = "16,99,10764,10767";
-    
     const today = getBeijingDate();
-    
-    const queryParams = { 
-      language, 
-      page, 
-      sort_by,
-      include_adult: false,
-      without_genres: excludeGenres,
-      vote_count_gte: media_type === "movie" ? 200 : 100
-    };
-    
-    if (with_origin_country) {
-      queryParams.with_origin_country = with_origin_country;
-    }
-    
-    if (media_type === "movie") {
-      queryParams['release_date.lte'] = today;
-      queryParams['release_date.gte'] = "1900-01-01";
-    } else {
-      queryParams['first_air_date.lte'] = today;
-      queryParams['first_air_date.gte'] = "1900-01-01";
-    }
-    
-    let finalSortBy = sort_by;
-    if (media_type === "movie" && sort_by.includes("first_air_date")) {
-      finalSortBy = sort_by.replace("first_air_date", "release_date");
-    } else if (media_type === "tv" && sort_by.includes("release_date")) {
-      finalSortBy = sort_by.replace("release_date", "first_air_date");
-    }
-    queryParams.sort_by = finalSortBy;
+    const since = new Date(Date.now() - 180 * 24 * 3600 * 1000)
+      .toISOString().split("T")[0];
 
-    console.log(`🏆 TMDB影视榜单查询（过滤动漫、纪录片、真人秀、脱口秀、未上映内容）:`, { 
-      endpoint, 
-      media_type, 
-      sort_by: finalSortBy,
-      excluded_genres: excludeGenres,
-      date_filter: media_type === "movie" ? `release_date <= ${today}` : `first_air_date <= ${today}`
-    });
-    
-    const res = await Widget.tmdb.get(endpoint, { params: queryParams });
-    
-    if (!res || !res.results) {
-      throw new Error("榜单数据返回异常");
-    }
-    
-    const filteredResults = res.results.filter(item => {
-      const releaseDate = media_type === "movie" ? item.release_date : item.first_air_date;
-      if (!releaseDate || releaseDate.trim() === "" || releaseDate > today) {
-        console.log(`🚫 过滤: ${item.title || item.name} (未上映: ${releaseDate || "无日期"})`);
-        return false;
-      }
-      
-      if (!item.genre_ids || !Array.isArray(item.genre_ids) || item.genre_ids.length === 0) {
-        console.log(`🚫 过滤: ${item.title || item.name} (无内容类型信息)`);
-        return false;
-      }
-      
-      const hasAnime = item.genre_ids.includes(16);
-      const hasDocumentary = item.genre_ids.includes(99);
-      const hasRealityShow = item.genre_ids.includes(10764);
-      const hasTalkShow = item.genre_ids.includes(10767);
-      const hasAnimation = item.genre_ids.includes(16);
-      const hasKids = item.genre_ids.includes(10762);
-      
-      if (hasAnime || hasDocumentary || hasRealityShow || hasTalkShow || hasAnimation || hasKids) {
-        console.log(`🚫 过滤: ${item.title || item.name} (类型: ${item.genre_ids.join(',')})`);
-        return false;
-      }
-      
-      const hasValidPoster = item.poster_path && 
-                            item.poster_path.trim() !== "" && 
-                            !item.poster_path.includes("null") &&
-                            item.poster_path !== "https://image.tmdb.org/t/p/w500null ";
-      
-      if (!hasValidPoster) {
-        console.log(`🚫 过滤: ${item.title || item.name} (无有效海报)`);
-        return false;
-      }
-      
-      const hasValidTitle = (item.title || item.name) && 
-                           (item.title || item.name).trim() !== "";
-      
-      if (!hasValidTitle) {
-        console.log(`🚫 过滤: 条目ID ${item.id} (无有效标题)`);
-        return false;
-      }
-      
-      return true;
-    });
-    
-    console.log(`📊 原始结果: ${res.results.length}条, 过滤后: ${filteredResults.length}条`);
-    
-    if (filteredResults.length === 0) {
-      console.log("⚠️ 过滤后无有效数据，返回空数组");
-      return [];
-    }
-    
-    const results = filteredResults.map(item => {
-      item.media_type = media_type;
-      const widgetItem = createWidgetItem(item);
-      widgetItem.genreTitle = getGenreTitle(item.genre_ids, media_type);
-      
-      const releaseDate = media_type === "movie" ? item.release_date : item.first_air_date;
-      if (releaseDate) {
-        const date = new Date(releaseDate);
-        const year = date.getFullYear();
-        const month = String(date.getMonth() + 1).padStart(2, '0');
-        const day = String(date.getDate()).padStart(2, '0');
-        widgetItem.releaseInfo = `${year}-${month}-${day} 上映`;
-      }
-      
-      if (sort_by.includes("popularity")) {
-        widgetItem.sortInfo = `热度: ${item.popularity?.toFixed(0) || 0}`;
-      } else if (sort_by.includes("first_air_date") || sort_by.includes("release_date")) {
-        const dateField = media_type === "movie" ? item.release_date : item.first_air_date;
-        if (dateField) {
-          const date = new Date(dateField);
-          widgetItem.sortInfo = `更新: ${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}`;
-        }
-      }
-      
-      if (widgetItem.posterPath && 
-          (widgetItem.posterPath.includes("null") || 
-           widgetItem.posterPath.trim() === "")) {
-        if (item.backdrop_path) {
-          widgetItem.posterPath = `https://image.tmdb.org/t/p/w500 ${item.backdrop_path}`;
-          console.log(`🔄 使用背景图作为海报: ${item.title || item.name}`);
+    const buildQuery = (type, platformValue) => {
+      const q = { language, page, include_adult: false };
+      const dateField = type === "movie" ? "primary_release_date" : "first_air_date";
+
+      if (ranking_mode === "rating") {
+        q.sort_by = "vote_average.desc";
+        q["vote_count.gte"] = type === "movie" ? 200 : 100;
+      } else if (ranking_mode === "votes") {
+        q.sort_by = "vote_count.desc";
+      } else if (ranking_mode === "newest") {
+        q.sort_by = dateField + ".desc";
+        q["vote_count.gte"] = 5;
+      } else if (ranking_mode === "popularity") {
+        q.sort_by = "popularity.desc";
+        q["vote_count.gte"] = type === "movie" ? 200 : 100;
+      } else {
+        // hot_recent：近 180 天内上映/播出（含正在更新的剧集）里按热度排
+        q.sort_by = "popularity.desc";
+        q["vote_count.gte"] = type === "movie" ? 20 : 10;
+        if (type === "tv") {
+          q["air_date.gte"] = since;
+          q["air_date.lte"] = today;
         } else {
-          const title = item.title || item.name || "未知";
-          widgetItem.posterPath = generatePlaceholderPoster(title, media_type);
-          console.log(`🔄 生成占位符海报: ${title}`);
+          q["primary_release_date.gte"] = since;
         }
       }
-      
-      widgetItem.filtered = true;
-      
+      q[dateField + ".lte"] = today;
+
+      if (with_origin_country) q.with_origin_country = with_origin_country;
+
+      if (platformValue && platformValue !== "all") {
+        const sep = platformValue.indexOf(":");
+        const kind = platformValue.slice(0, sep);
+        const id = platformValue.slice(sep + 1);
+        if (kind === "network") {
+          if (type !== "tv") return null; // 播出平台只适用于剧集
+          q.with_networks = id;
+        } else if (kind === "provider") {
+          q.with_watch_providers = id;
+          q.watch_region = watch_region;
+          q.with_watch_monetization_types = "flatrate|free|ads";
+        }
+      }
+      return q;
+    };
+
+    // 全部平台聚合时抓取的平台集合
+    const aggregatePlatforms = {
+      tv: ["network:2007", "network:1330", "network:1419", "network:1605",
+           "network:1631", "provider:8", "provider:337", "provider:1899|384",
+           "provider:350", "provider:9|119"],
+      movie: ["provider:8", "provider:337", "provider:1899|384",
+              "provider:350", "provider:9|119", "provider:15"]
+    };
+
+    const types = media_type === "all" ? ["tv", "movie"] : [media_type];
+    const jobs = [];
+    for (const type of types) {
+      const platforms = platform === "all" ? aggregatePlatforms[type] : [platform];
+      for (const platformValue of platforms) {
+        const q = buildQuery(type, platformValue);
+        if (!q) continue;
+        jobs.push(
+          Widget.tmdb.get(`/discover/${type}`, { params: q })
+            .then(res => (res.results || []).map(item => {
+              item.media_type = type;
+              item._platform = PLATFORM_NAMES[platformValue] || "";
+              return item;
+            }))
+            .catch(err => {
+              console.error(`榜单抓取失败 ${type} ${platformValue}:`, err.message);
+              return [];
+            })
+        );
+      }
+    }
+
+    const batches = await Promise.all(jobs);
+    const seen = new Map();
+    for (const batch of batches) {
+      for (const item of batch) {
+        if (!item.id || !item.poster_path || !(item.title || item.name)) continue;
+        const date = item.media_type === "movie" ? item.release_date : item.first_air_date;
+        if (!date || date > today) continue;
+        const key = item.media_type + ":" + item.id;
+        if (!seen.has(key)) seen.set(key, item);
+      }
+    }
+
+    const merged = Array.from(seen.values());
+    const byDate = (a, b) =>
+      String(b.release_date || b.first_air_date || "")
+        .localeCompare(String(a.release_date || a.first_air_date || ""));
+    if (ranking_mode === "rating") {
+      merged.sort((a, b) => (b.vote_average || 0) - (a.vote_average || 0));
+    } else if (ranking_mode === "votes") {
+      merged.sort((a, b) => (b.vote_count || 0) - (a.vote_count || 0));
+    } else if (ranking_mode === "newest") {
+      merged.sort(byDate);
+    } else {
+      merged.sort((a, b) => (b.popularity || 0) - (a.popularity || 0));
+    }
+
+    const results = merged.slice(0, 60).map(item => {
+      const widgetItem = createWidgetItem(item);
+      widgetItem.genreTitle = getGenreTitle(item.genre_ids, item.media_type);
+      widgetItem.subTitle = [item._platform, watch_region]
+        .filter(Boolean).join(" · ");
       return widgetItem;
-    }).slice(0, CONFIG.MAX_ITEMS);
-    
-    console.log(`✅ 影视榜单获取成功（已过滤无效数据）: ${results.length}条`);
+    });
+
+    console.log(`✅ 影视榜单获取成功: ${results.length}条（${jobs.length} 个平台/类型组合）`);
     setCachedData(cacheKey, results);
     return results;
-
   } catch (error) {
-    console.error("❌ TMDB影视榜单加载失败:", error.message);
-    
-    try {
-      console.log("🔄 尝试简化查询重新获取...");
-      const endpoint = media_type === "movie" ? "/discover/movie" : "/discover/tv";
-      const today = getBeijingDate();
-      
-      const queryParams = { 
-        language, 
-        page, 
-        sort_by,
-        include_adult: false,
-        vote_count_gte: media_type === "movie" ? 200 : 100
-      };
-      
-      if (with_origin_country) {
-        queryParams.with_origin_country = with_origin_country;
-      }
-      
-      if (media_type === "movie") {
-        queryParams['release_date.lte'] = today;
-      } else {
-        queryParams['first_air_date.lte'] = today;
-      }
-      
-      const fallbackRes = await Widget.tmdb.get(endpoint, { params: queryParams });
-      
-      if (!fallbackRes || !fallbackRes.results) {
-        return [];
-      }
-      
-      const clientFiltered = fallbackRes.results.filter(item => {
-        const releaseDate = media_type === "movie" ? item.release_date : item.first_air_date;
-        if (!releaseDate || releaseDate.trim() === "" || releaseDate > today) {
-          return false;
-        }
-        
-        if (!item.genre_ids || !Array.isArray(item.genre_ids) || item.genre_ids.length === 0) {
-          console.log(`🚫 过滤: ${item.title || item.name} (无内容类型信息)`);
-          return false;
-        }
-        
-        const excludedGenres = [16, 99, 10764, 10767];
-        const hasExcludedGenre = item.genre_ids.some(genreId => excludedGenres.includes(genreId));
-        
-        if (hasExcludedGenre) {
-          return false;
-        }
-        
-        const hasValidPoster = item.poster_path && 
-                              item.poster_path.trim() !== "" && 
-                              !item.poster_path.includes("null");
-        
-        const hasValidTitle = (item.title || item.name) && 
-                             (item.title || item.name).trim() !== "";
-        
-        return hasValidPoster && hasValidTitle;
-      }).map(item => {
-        item.media_type = media_type;
-        const widgetItem = createWidgetItem(item);
-        widgetItem.genreTitle = getGenreTitle(item.genre_ids, media_type);
-        widgetItem.filtered = true;
-        
-        const releaseDate = media_type === "movie" ? item.release_date : item.first_air_date;
-        if (releaseDate) {
-          const date = new Date(releaseDate);
-          widgetItem.releaseInfo = `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')} 上映`;
-        }
-        
-        if (!widgetItem.posterPath || widgetItem.posterPath.includes("null")) {
-          const title = item.title || item.name || "未知";
-          widgetItem.posterPath = generatePlaceholderPoster(title, media_type);
-        }
-        
-        return widgetItem;
-      }).slice(0, CONFIG.MAX_ITEMS);
-      
-      console.log(`✅ 回退获取成功（客户端过滤）: ${clientFiltered.length}条`);
-      return clientFiltered;
-    } catch (fallbackError) {
-      console.error("❌ 回退也失败:", fallbackError.message);
-      return [];
-    }
+    console.error("❌ 影视榜单加载失败:", error.message);
+    return [];
   }
 }
 
