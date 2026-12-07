@@ -4,7 +4,7 @@ var WidgetMetadata = {
   description: "TMDB + Trakt",
   author: "sax",
   site: "https://github.com/saxdyo/FWWidgets",
-  version: "3.3.7",
+  version: "3.3.8",
   requiredVersion: "0.0.1",
   detailCacheDuration: 60,
   
@@ -1908,7 +1908,7 @@ async function loadTmdbMediaRanking(params = {}) {
   };
 
   try {
-    const cacheKey = `ranking4_${media_type}_${ranking_mode}_${platform}_${watch_region}_${with_origin_country}_${page}_${language}`;
+    const cacheKey = `ranking5_${media_type}_${ranking_mode}_${platform}_${watch_region}_${with_origin_country}_${page}_${language}`;
     const cached = getCachedData(cacheKey);
     if (cached) return cached;
 
@@ -1928,7 +1928,6 @@ async function loadTmdbMediaRanking(params = {}) {
       } else if (ranking_mode === "newest") {
         q.sort_by = dateField + ".desc";
         q["vote_count.gte"] = 1;
-        if (type === "tv") q.without_genres = "10763,10764,10767"; // 新闻/真人秀/脱口秀
       } else if (ranking_mode === "popularity") {
         q.sort_by = "popularity.desc";
         q["vote_count.gte"] = type === "movie" ? 200 : 100;
@@ -1944,6 +1943,9 @@ async function loadTmdbMediaRanking(params = {}) {
         }
       }
       q[dateField + ".lte"] = today;
+      // 影视榜单不含动画类型（genre 16）；最新模式剧集另排除新闻/真人秀/脱口秀
+      q.without_genres = (type === "tv" && ranking_mode === "newest")
+        ? "16,10763,10764,10767" : "16";
 
       if (with_origin_country) q.with_origin_country = with_origin_country;
 
@@ -2037,6 +2039,7 @@ async function loadTmdbMediaRanking(params = {}) {
     for (const batch of batches) {
       for (const item of batch) {
         if (!item.id || !item.poster_path || !(item.title || item.name)) continue;
+        if ((item.genre_ids || []).includes(16)) continue; // 排除动画
         const date = item.media_type === "movie" ? item.release_date : item.first_air_date;
         if (!date || date > today) continue;
         const key = item.media_type + ":" + item.id;
