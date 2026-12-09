@@ -1,14 +1,14 @@
 {
-  "last_updated": "2026-12-09 13:14:29",
+  "last_updated": "2026-12-10 03:29:18",
   "today_global": [
     {
       "id": 1437511,
       "title": "如何干一票大的",
       "type": "movie",
       "genreTitle": "动作•犯罪•惊悚",
-      "rating": 6.5,
+      "rating": 6.4,
       "release_date": "2026-11-10",
-      "overview": "别人抢劫东躲西藏，他们直播全网教学，别人抢劫只想暴富，他们只为分给需要的人！当规则不再公平，欲望横流的金钱游戏，谁才是真的掠夺者？.",
+      "overview": "别人抢劫东躲西藏，他们直播全网教学，别人抢劫只想暴富，他们只为分给需要的人！当规则不再公平，欲望横流的金钱游戏，谁才是真的掠夺者？",
       "poster_url": "https://image.tmdb.org/t/p/original/qAoG1zAfc3Phd0u4A6TY2JjikyW.jpg",
       "title_backdrop": "https://image.tmdb.org/t/p/original/8jcHKlvSYH6g5Jan7mgcsUfIJHz.jpg"
     },
@@ -24,37 +24,26 @@
       "title_backdrop": "https://image.tmdb.org/t/p/original/m2tRchG8dof0MFOnFgJ8MAi38wK.jpg"
     },
     {
-      "id": 791523,
-      "title": "荒野丛林",
-      "type": "movie",
-      "genreTitle": "动画•冒险•奇幻",
-      "rating": 8.4,
-      "release_date": "2026-10-22",
-      "overview": "普鲁和同班同学柯蒂斯误入一片禁忌魔法森林，林中遍布魔法生灵、忠心伙伴与强大劲敌。二人踏上一场凶险万分的营救之旅，要从神秘女子亚历山德拉统领的鸦群手中，救出被掳走的婴儿弟弟麦克。",
-      "poster_url": "https://image.tmdb.org/t/p/original/akNZ99hHnUHy7V25GHykEzpeL4d.jpg",
-      "title_backdrop": "https://image.tmdb.org/t/p/original/1CENaUiv104BzYJGeDmHJen0oEH.jpg"
-    },
-    {
-      "id": 64840,
-      "title": "信号",
-      "type": "tv",
-      "genreTitle": "犯罪•悬疑•Sci-Fi & Fantasy",
-      "rating": 8.1,
-      "release_date": "2016-01-22",
-      "overview": "谜案搜查队的刑警朴海英，是一个不满爆棚、对警察充满不信任感的警队异端分子。为了维持生计，海英把才能浪费在了调查名人隐私，然后再卖给媒体的事情上，一直到一部10多年的老无线电响起。而曾在80年代活跃在警界的刑警李材韩，不会耍小聪明，只会向前冲的耿直男人，材韩用无线机与海英联系，开始解决过去的未解事件。",
-      "poster_url": "https://image.tmdb.org/t/p/original/z0I8jcDQ4A70TMp12pFZJxaGMo8.jpg",
-      "title_backdrop": "https://image.tmdb.org/t/p/original/oqfXJ6IJSZTDKT1rYMEBY6lJn4N.jpg"
-    },
-    {
       "id": 1170608,
       "title": "沙丘3",
       "type": "movie",
       "genreTitle": "科幻•冒险",
-      "rating": 0.0,
+      "rating": 7.5,
       "release_date": "2026-12-15",
       "overview": "保罗·厄崔迪夺取帝国统治权近二十年后，成为冷酷的皇帝。面对旧盟友回归、新威胁浮现与暗中背叛，保罗深陷一场阴谋，并必须直面权力的代价与所爱之人的命运。",
       "poster_url": "https://image.tmdb.org/t/p/original/KDlLzHTTE7vjplaXT5SfRZahwZ.jpg",
       "title_backdrop": "https://image.tmdb.org/t/p/original/8uo444mNbbeCxRRM0wjbc6QDeHy.jpg"
+    },
+    {
+      "id": 791523,
+      "title": "荒野丛林",
+      "type": "movie",
+      "genreTitle": "动画•冒险•奇幻",
+      "rating": 8.3,
+      "release_date": "2026-10-22",
+      "overview": "普鲁和同班同学柯蒂斯误入一片禁忌魔法森林，林中遍布魔法生灵、忠心伙伴与强大劲敌。二人踏上一场凶险万分的营救之旅，要从神秘女子亚历山德拉统领的鸦群手中，救出被掳走的婴儿弟弟麦克。",
+      "poster_url": "https://image.tmdb.org/t/p/original/akNZ99hHnUHy7V25GHykEzpeL4d.jpg",
+      "title_backdrop": "https://image.tmdb.org/t/p/original/1CENaUiv104BzYJGeDmHJen0oEH.jpg"
     },
     {
       "id": 1400940,
@@ -64,8 +53,63 @@
       "rating": 7.7,
       "release_date": "2026-10-19",
       "overview": "马特·哈根曾是哥谭街头一个出身平凡的少年，一路飞升为好莱坞当红巨星，却因当地黑帮头目的残暴行径惨遭毁容，星途戛然而止。马特被团队抛弃，一无所有之时，一种前沿疗法竟奇迹般帮他恢复了容貌……",
-      "poster_url": "https://image.tmdb.org/t/p/original/8AKvV4bJsfUBUZ7cgW41iv3EYaG.jpg",
+      "poster_url": "https://image.tmdb.org/t/p/original/lyCEs8sX2dB5vX02Vab5UJq22ix.jpg",
       "title_backdrop": "https://image.tmdb.org/t/p/original/1maUuFiGGmCATYaSMJTL4MbDXma.jpg"
+    },
+    {
+      "id": 858035,
+      "title": "克拉拉与太阳",
+      "type": "movie",
+      "genreTitle": "科幻•剧情",
+      "rating": 6.1,
+      "release_date": "2026-10-21",
+      "overview": "改编自石黑一雄的同名小说。人工智能机器人克拉拉被设计用于陪伴青少年，防止他们变得孤独。一名母亲和聪明但患有神秘疾病的乔茜买下它，克拉拉帮助这个家庭度过心碎时期，也在此过程中认识到人类爱的力量。",
+      "poster_url": "https://image.tmdb.org/t/p/original/syzxaCGdVZ9YWUHctN29fVUuGkb.jpg",
+      "title_backdrop": "https://image.tmdb.org/t/p/original/my1WeGIy3QLhUkJivoTat9WvM0t.jpg"
+    },
+    {
+      "id": 1401586,
+      "title": "刺猬索尼克4",
+      "type": "movie",
+      "genreTitle": "喜剧•动作•家庭",
+      "rating": 0.0,
+      "release_date": "2027-03-11",
+      "overview": "",
+      "poster_url": "https://image.tmdb.org/t/p/original/fszzCq8FHAw0Z5aTu9EuRtcpDuP.jpg",
+      "title_backdrop": "https://image.tmdb.org/t/p/original/sPCFLv6tPgWYJvVrWB74DuZYIOS.jpg"
+    },
+    {
+      "id": 1288438,
+      "title": "哥斯拉大战金刚3：超新星之战",
+      "type": "movie",
+      "genreTitle": "科幻•动作•冒险",
+      "rating": 0.0,
+      "release_date": "2027-03-25",
+      "overview": "神秘晶体陨石坠落地球，君主组织新人杰西发现，一场来自宇宙的巨大威胁正悄然逼近。为阻止全球浩劫，人类与泰坦巨兽联手对抗危机。然而，金刚遭敌人感染，地球陷入毁灭边缘。",
+      "poster_url": "https://image.tmdb.org/t/p/original/7joh6rMXkO3R1JylkOKBw263d5y.jpg",
+      "title_backdrop": "https://image.tmdb.org/t/p/original/gLjZC1YGcujC82DF5subtEXWg7F.jpg"
+    },
+    {
+      "id": 64840,
+      "title": "信号",
+      "type": "tv",
+      "genreTitle": "犯罪•悬疑•Sci-Fi & Fantasy",
+      "rating": 8.1,
+      "release_date": "2016-01-22",
+      "overview": "一台连接过去与现在的老式无线电，让生活在不同时代的刑警取得联系。他们跨越时空追查陈年悬案，试图揭开真相、改变命运。",
+      "poster_url": "https://image.tmdb.org/t/p/original/ch9wtPm9cQBTrR5jcCoc5OvyRUP.jpg",
+      "title_backdrop": "https://image.tmdb.org/t/p/original/oqfXJ6IJSZTDKT1rYMEBY6lJn4N.jpg"
+    },
+    {
+      "id": 250670,
+      "title": "贵族高中：我们之间的鸿沟",
+      "type": "tv",
+      "genreTitle": "剧情",
+      "rating": 8.3,
+      "release_date": "2024-05-09",
+      "overview": "改编自德国作家莫娜·卡斯滕的《拯救你》三部曲。出身普通家庭的奖学金生鲁比·贝尔进入贵族私立学校马克斯顿霍尔就读，一心希望考入牛津大学。一次意外让她撞破豪门继承人詹姆斯·博福特的秘密，两人因此产生交集。尽管身份悬殊，他们却逐渐陷入爱情。",
+      "poster_url": "https://image.tmdb.org/t/p/original/wwbkgshCd8uKslOG5iEyI4gPQMg.jpg",
+      "title_backdrop": "https://image.tmdb.org/t/p/original/88QuglelkcDNED0qS9K6fyDmXlX.jpg"
     },
     {
       "id": 107113,
@@ -74,31 +118,20 @@
       "genreTitle": "喜剧•悬疑•犯罪",
       "rating": 8.4,
       "release_date": "2021-08-31",
-      "overview": "这部剧讲述了三个彼此陌生的人在纽约市公寓楼调查一个邻居的神秘死亡时，他们都对真实的犯罪事件十分感兴趣，突然发现自己陷入一个犯罪事件。",
-      "poster_url": "https://image.tmdb.org/t/p/original/wdwcAEAcSYCVZLUuCw6aaP35a4I.jpg",
+      "overview": "三名热衷于真实犯罪的陌生人因一桩离奇命案结识，组成播客搭档，凭借各自的观察与推理能力调查案件。随着一系列谋杀案接连发生，他们不断追寻真相，揭开隐藏在身边的秘密与谎言。",
+      "poster_url": "https://image.tmdb.org/t/p/original/sZo4XGjnbCVAnEE9KSFD0X5Go3d.jpg",
       "title_backdrop": "https://image.tmdb.org/t/p/original/wW4mkolyKTHhopFXwlMCJB72kwh.jpg"
     },
     {
-      "id": 1288438,
-      "title": "Godzilla x Kong: Supernova",
-      "type": "movie",
-      "genreTitle": "科幻•动作•冒险",
+      "id": 224377,
+      "title": "哈利·波特",
+      "type": "tv",
+      "genreTitle": "Sci-Fi & Fantasy•动作冒险",
       "rating": 0.0,
-      "release_date": "2027-03-25",
-      "overview": "",
-      "poster_url": "https://image.tmdb.org/t/p/original/vlnziaIsWbmNuEYNiDE4UOkYOPG.jpg",
-      "title_backdrop": "https://image.tmdb.org/t/p/original/t2bI7jdOrPEOeJWjrE6oIBnSPMD.jpg"
-    },
-    {
-      "id": 858035,
-      "title": "克拉拉与太阳",
-      "type": "movie",
-      "genreTitle": "科幻•剧情",
-      "rating": 6.2,
-      "release_date": "2026-10-21",
-      "overview": "改编自石黑一雄的同名小说。人工智能机器人克拉拉被设计用于陪伴青少年，防止他们变得孤独。一名母亲和聪明但患有神秘疾病的乔茜买下它，克拉拉帮助这个家庭度过心碎时期，也在此过程中认识到人类爱的力量。",
-      "poster_url": "https://image.tmdb.org/t/p/original/syzxaCGdVZ9YWUHctN29fVUuGkb.jpg",
-      "title_backdrop": "https://image.tmdb.org/t/p/original/my1WeGIy3QLhUkJivoTat9WvM0t.jpg"
+      "release_date": "2026-12-25",
+      "overview": "少年哈利·波特进入霍格沃茨魔法学校，在魔法世界结识伙伴、学习魔法，并逐渐发现自己的身世与黑魔王伏地魔之间的联系。随着成长，他与朋友们共同面对接连而来的危险与挑战。",
+      "poster_url": "https://image.tmdb.org/t/p/original/dqPKf8Ox9YGaeDIo7M9CKDbpQ1L.jpg",
+      "title_backdrop": "https://image.tmdb.org/t/p/original/8hTTOGRosJy21DWooPNj2bKOllT.jpg"
     },
     {
       "id": 1368337,
@@ -123,17 +156,6 @@
       "title_backdrop": "https://image.tmdb.org/t/p/original/j7Dm9UGXVIg4IAcWt94M3t1pa1R.jpg"
     },
     {
-      "id": 1137888,
-      "title": "丢失的圣诞礼物",
-      "type": "movie",
-      "genreTitle": "家庭•喜剧•动作",
-      "rating": 6.5,
-      "release_date": "2026-12-02",
-      "overview": "圣诞老人的标志性红色礼物袋遭一名心怀怨恨的精灵盗走，圣诞节岌岌可危。为了追回礼物袋，圣诞老人找来一名身处淘气名单上的窃贼，后者集结一群身怀绝技的罪犯，在精灵和驯鹿的帮助下，策划一场意想不到的劫案。",
-      "poster_url": "https://image.tmdb.org/t/p/original/f3NfaHrYoLlPpMMIoI5DkPdtkhY.jpg",
-      "title_backdrop": "https://image.tmdb.org/t/p/original/ksLdAseYPB2QJqWDP2BljHaf3SZ.jpg"
-    },
-    {
       "id": 1379537,
       "title": "画廊主",
       "type": "movie",
@@ -145,37 +167,48 @@
       "title_backdrop": "https://image.tmdb.org/t/p/original/5yEZiV7SggHKcn4W91ZbuqWqSmh.jpg"
     },
     {
-      "id": 1401586,
-      "title": "刺猬索尼克4",
-      "type": "movie",
-      "genreTitle": "喜剧•动作•家庭",
-      "rating": 0.0,
-      "release_date": "2027-03-11",
-      "overview": "",
-      "poster_url": "https://image.tmdb.org/t/p/original/6YdRrbMRRiyEFYM4Nq6J6nYOGlA.jpg",
-      "title_backdrop": "https://image.tmdb.org/t/p/original/tt2lisqeBShFbGp1pDJzZyk9SRD.jpg"
-    },
-    {
-      "id": 224377,
-      "title": "哈利·波特",
+      "id": 336108,
+      "title": "骗世同盟",
       "type": "tv",
-      "genreTitle": "Sci-Fi & Fantasy•动作冒险",
+      "genreTitle": "犯罪•悬疑•剧情",
       "rating": 0.0,
-      "release_date": "2026-12-25",
-      "overview": "少年哈利·波特进入霍格沃茨魔法学校，在魔法世界结识伙伴、学习魔法，并逐渐发现自己的身世与黑魔王伏地魔之间的联系。随着成长，他与朋友们共同面对接连而来的危险与挑战。",
-      "poster_url": "https://image.tmdb.org/t/p/original/dqPKf8Ox9YGaeDIo7M9CKDbpQ1L.jpg",
-      "title_backdrop": "https://image.tmdb.org/t/p/original/8hTTOGRosJy21DWooPNj2bKOllT.jpg"
+      "release_date": "2026-12-09",
+      "overview": "身无分文又深陷家庭债务的加布里埃尔受够了这样的日子，于是忍不住想和一帮薅客朋友同流合污，靠网络诈骗过上奢华的生活。",
+      "poster_url": "https://image.tmdb.org/t/p/original/9QLCZnAwEuKSlW4NYIfc9oFTOZU.jpg",
+      "title_backdrop": "https://image.tmdb.org/t/p/original/kVeUBYZquZUIrWyEZkKuyPqLqtH.jpg"
     },
     {
-      "id": 1300968,
-      "title": "饥饿游戏：收获日出",
+      "id": 310818,
+      "title": "云初令",
+      "type": "tv",
+      "genreTitle": "剧情",
+      "rating": 7.0,
+      "release_date": "2026-12-09",
+      "overview": "前世，勋贵之女云初下嫁寒门，为夫君筹谋、为夫家遮风挡雨，却换来背叛毒杀与满门血祭。她发誓，若有来生，必让背叛者尝尽百倍之苦。她拼尽全力挣脱无限命运循环，重生归来，以温婉为刃、冷意为盾，步步为营，暗中搅动朝局风云。她要让欺她之人血债血偿，也要在这乱世之中，为自己而活。",
+      "poster_url": "https://image.tmdb.org/t/p/original/c3vQmkd9ZI2zunuZVwTau82Qtxs.jpg",
+      "title_backdrop": "https://image.tmdb.org/t/p/original/mNff4Cv49lmJRBqZNAOpWbPUjCw.jpg"
+    },
+    {
+      "id": 1422041,
+      "title": "黑球",
       "type": "movie",
-      "genreTitle": "科幻•动作•冒险",
-      "rating": 7.6,
-      "release_date": "2026-11-18",
-      "overview": "改编自苏珊·柯林斯的同名小说。故事发生在《饥饿游戏》事件发生前24年，讲述第50届饥饿游戏（第二次四分区叛乱纪念赛）抽签日当天，年轻的黑密斯·阿伯纳西被选中参赛的故事。",
-      "poster_url": "https://image.tmdb.org/t/p/original/r47dh8cGfgJ7yCq07oBY7bS1sKs.jpg",
-      "title_backdrop": "https://image.tmdb.org/t/p/original/11Xur5nj09Lsz5sVCGThbPAUTac.jpg"
+      "genreTitle": "剧情•战争",
+      "rating": 7.8,
+      "release_date": "2026-09-25",
+      "overview": "灵感源自阿尔韦托·科内赫罗的戏剧《黑石》，以及费德里科·加西亚·洛尔迦未完成的戏剧《黑球》。1932年、1937年、2017年的西班牙，三个男人，三个时代。他们的命运与性、欲望、痛苦和传承紧密相连。",
+      "poster_url": "https://image.tmdb.org/t/p/original/6dymCrXqX9ezF2SNum6tfHtfWVO.jpg",
+      "title_backdrop": "https://image.tmdb.org/t/p/original/bDsmYvrzto7xrEwqDpLC3SPhn9A.jpg"
+    },
+    {
+      "id": 338215,
+      "title": "铁窗风暴",
+      "type": "tv",
+      "genreTitle": "剧情",
+      "rating": 8.5,
+      "release_date": "2026-12-09",
+      "overview": "一部根据真实事件改编的剧集，由 Borys Szyc 和 Filip Pławiak主演，他们分别扮演冲突双方的前囚犯，试图阻止波兰最大规模监狱暴动期间的屠杀。",
+      "poster_url": "https://image.tmdb.org/t/p/original/dz8ilt25h9BOZ3tHw6JMNzd7Srt.jpg",
+      "title_backdrop": "https://image.tmdb.org/t/p/original/g1Jcct4mkdxsTqmV93JcPeQGMJB.jpg"
     },
     {
       "id": 1697911,
@@ -185,41 +218,8 @@
       "rating": 8.3,
       "release_date": "2026-11-05",
       "overview": "美国独立战争爆发之际，两兄弟杰里迈亚与本杰明·克莱姆站在了战争的对立面。一名被奴役的女子也在为争取自由而抗争。在战火与亲情的交织中，每个人都必须面对忠诚、信仰与宽恕的抉择。",
-      "poster_url": "https://image.tmdb.org/t/p/original/bhjdgMm2fFrysSzVqv5RwRwIbVf.jpg",
+      "poster_url": "https://image.tmdb.org/t/p/original/s9zFllXqblvilpdjrK5u7MkBzHf.jpg",
       "title_backdrop": "https://image.tmdb.org/t/p/original/htHb4kOhH5Bpgq2HXfce36b1l4v.jpg"
-    },
-    {
-      "id": 72748,
-      "title": "神探科莫兰",
-      "type": "tv",
-      "genreTitle": "犯罪•剧情•悬疑",
-      "rating": 7.3,
-      "release_date": "2017-08-27",
-      "overview": "摇滚明星的私生子、曾在阿富汗失去了一条腿的退伍军人科莫兰·斯特莱克（Cormoran Strike），如今开了一家破破烂烂的侦探事务所。大学心理学肄业的罗宾·艾拉科特（Robin Ellacott）偶然来到这间事务所做临时雇员，一下子就喜欢上了这份工作。独腿侦探和能干的助手配合默契，开始解决一桩桩疑点重重的案件…… 本剧改编自J·K·罗琳以“罗伯特·加尔布雷斯”为笔名创作的侦探小说系列。",
-      "poster_url": "https://image.tmdb.org/t/p/original/s4f6uj11YFnBiL1kgeuzwYkdF90.jpg",
-      "title_backdrop": "https://image.tmdb.org/t/p/original/qMpqf9oIcrjce7Y70iPN3tEI21k.jpg"
-    },
-    {
-      "id": 1255833,
-      "title": "鲸口脱险",
-      "type": "movie",
-      "genreTitle": "惊悚",
-      "rating": 7.2,
-      "release_date": "2026-10-14",
-      "overview": "杰伊的父亲痴迷大海，却与儿子的关系日渐生疏。父亲去世后，杰伊前往加州中部海岸潜水，只为寻找父亲的遗骨，却意外被一头巨型抹香鲸吞入腹中。幽暗、狭窄、黏腻的鲸腹之内，他携带的氧气仅够维持一小时。时间的每一秒流逝，都意味着生机正被一点点吞噬，没有救援，更没有退路——50层楼深度的深海死寂，与巨兽体内的压迫交织成一张密不透风的死亡罗网，杰伊必须在这前所未有的绝境之中，与时间赛跑、与恐惧对抗，为自己杀出一条生路。",
-      "poster_url": "https://image.tmdb.org/t/p/original/yWHIxYJII7fRpbgZZVEUk7uxDZs.jpg",
-      "title_backdrop": "https://image.tmdb.org/t/p/original/qEYD1j2QfpJDjNjZdTfRwPgQoGp.jpg"
-    },
-    {
-      "id": 1339713,
-      "title": "痴迷",
-      "type": "movie",
-      "genreTitle": "恐怖•惊悚",
-      "rating": 8.1,
-      "release_date": "2026-05-13",
-      "overview": "一个渴望爱情的浪漫主义者打破神秘的“许愿柳”，希望赢得心仪之人的芳心。当愿望如愿实现，他却发现，有些欲望背后隐藏着黑暗而可怕的代价。",
-      "poster_url": "https://image.tmdb.org/t/p/original/32HbiLe4AWBqsM7WrYEYpL3oHmS.jpg",
-      "title_backdrop": "https://image.tmdb.org/t/p/original/dCJ4Igrbnc35QeNKi3FUEt7nAJm.jpg"
     }
   ],
   "week_global_all": [
@@ -242,7 +242,7 @@
       "rating": 7.7,
       "release_date": "2026-10-19",
       "overview": "马特·哈根曾是哥谭街头一个出身平凡的少年，一路飞升为好莱坞当红巨星，却因当地黑帮头目的残暴行径惨遭毁容，星途戛然而止。马特被团队抛弃，一无所有之时，一种前沿疗法竟奇迹般帮他恢复了容貌……",
-      "poster_url": "https://image.tmdb.org/t/p/original/8AKvV4bJsfUBUZ7cgW41iv3EYaG.jpg",
+      "poster_url": "https://image.tmdb.org/t/p/original/lyCEs8sX2dB5vX02Vab5UJq22ix.jpg",
       "title_backdrop": "https://image.tmdb.org/t/p/original/1maUuFiGGmCATYaSMJTL4MbDXma.jpg"
     },
     {
@@ -250,7 +250,7 @@
       "title": "沙丘3",
       "type": "movie",
       "genreTitle": "科幻•冒险",
-      "rating": 0.0,
+      "rating": 7.5,
       "release_date": "2026-12-15",
       "overview": "保罗·厄崔迪夺取帝国统治权近二十年后，成为冷酷的皇帝。面对旧盟友回归、新威胁浮现与暗中背叛，保罗深陷一场阴谋，并必须直面权力的代价与所爱之人的命运。",
       "poster_url": "https://image.tmdb.org/t/p/original/KDlLzHTTE7vjplaXT5SfRZahwZ.jpg",
@@ -268,37 +268,15 @@
       "title_backdrop": "https://image.tmdb.org/t/p/original/ksLdAseYPB2QJqWDP2BljHaf3SZ.jpg"
     },
     {
-      "id": 1437511,
-      "title": "如何干一票大的",
+      "id": 1379537,
+      "title": "画廊主",
       "type": "movie",
-      "genreTitle": "动作•犯罪•惊悚",
-      "rating": 6.6,
-      "release_date": "2026-11-10",
-      "overview": "别人抢劫东躲西藏，他们直播全网教学，别人抢劫只想暴富，他们只为分给需要的人！当规则不再公平，欲望横流的金钱游戏，谁才是真的掠夺者？.",
-      "poster_url": "https://image.tmdb.org/t/p/original/qAoG1zAfc3Phd0u4A6TY2JjikyW.jpg",
-      "title_backdrop": "https://image.tmdb.org/t/p/original/8jcHKlvSYH6g5Jan7mgcsUfIJHz.jpg"
-    },
-    {
-      "id": 791523,
-      "title": "荒野丛林",
-      "type": "movie",
-      "genreTitle": "动画•冒险•奇幻",
-      "rating": 8.4,
-      "release_date": "2026-10-22",
-      "overview": "普鲁和同班同学柯蒂斯误入一片禁忌魔法森林，林中遍布魔法生灵、忠心伙伴与强大劲敌。二人踏上一场凶险万分的营救之旅，要从神秘女子亚历山德拉统领的鸦群手中，救出被掳走的婴儿弟弟麦克。",
-      "poster_url": "https://image.tmdb.org/t/p/original/akNZ99hHnUHy7V25GHykEzpeL4d.jpg",
-      "title_backdrop": "https://image.tmdb.org/t/p/original/1CENaUiv104BzYJGeDmHJen0oEH.jpg"
-    },
-    {
-      "id": 969681,
-      "title": "蜘蛛侠：崭新之日",
-      "type": "movie",
-      "genreTitle": "科幻•动作•冒险",
-      "rating": 8.4,
-      "release_date": "2026-07-29",
-      "overview": "《蜘蛛侠：英雄无归》事件四年后，世界已经忘记了彼得·帕克的存在。他独自生活在纽约，将全部精力投入打击犯罪，成为一名全职蜘蛛侠。然而，看着昔日好友各自开启新的生活，长期的孤独与日益沉重的责任让彼得承受着巨大的压力，他的身体也开始发生难以控制的异常变化。与此同时，一名行踪难以察觉的强大敌人正悄然威胁着纽约及他所珍视的人。面对身体的异变与不断逼近的危机，彼得不得不独自迎接新的挑战……",
-      "poster_url": "https://image.tmdb.org/t/p/original/9zFVOpQ0QSg0pOHQdFtNj7NDamp.jpg",
-      "title_backdrop": "https://image.tmdb.org/t/p/original/j7Dm9UGXVIg4IAcWt94M3t1pa1R.jpg"
+      "genreTitle": "喜剧•剧情",
+      "rating": 6.1,
+      "release_date": "2026-12-04",
+      "overview": "波琳娜经营着一家陷入困境的迈阿密画廊。为了挽救事业，她竟将一具意外死亡的尸体伪装成艺术品展出，没想到作品迅速走红，也引来了网红与警方的关注。一场荒诞的骗局就此失控。",
+      "poster_url": "https://image.tmdb.org/t/p/original/gxoL76u7JPmwbcz55zoLzN257x7.jpg",
+      "title_backdrop": "https://image.tmdb.org/t/p/original/5yEZiV7SggHKcn4W91ZbuqWqSmh.jpg"
     },
     {
       "id": 1368337,
@@ -312,26 +290,59 @@
       "title_backdrop": "https://image.tmdb.org/t/p/original/aoQKU6jioGgUr81R8GqWXA7BDt3.jpg"
     },
     {
-      "id": 64840,
-      "title": "信号",
-      "type": "tv",
-      "genreTitle": "犯罪•悬疑•Sci-Fi & Fantasy",
-      "rating": 8.1,
-      "release_date": "2016-01-22",
-      "overview": "谜案搜查队的刑警朴海英，是一个不满爆棚、对警察充满不信任感的警队异端分子。为了维持生计，海英把才能浪费在了调查名人隐私，然后再卖给媒体的事情上，一直到一部10多年的老无线电响起。而曾在80年代活跃在警界的刑警李材韩，不会耍小聪明，只会向前冲的耿直男人，材韩用无线机与海英联系，开始解决过去的未解事件。",
-      "poster_url": "https://image.tmdb.org/t/p/original/z0I8jcDQ4A70TMp12pFZJxaGMo8.jpg",
-      "title_backdrop": "https://image.tmdb.org/t/p/original/oqfXJ6IJSZTDKT1rYMEBY6lJn4N.jpg"
+      "id": 969681,
+      "title": "蜘蛛侠：崭新之日",
+      "type": "movie",
+      "genreTitle": "科幻•动作•冒险",
+      "rating": 8.4,
+      "release_date": "2026-07-29",
+      "overview": "《蜘蛛侠：英雄无归》事件四年后，世界已经忘记了彼得·帕克的存在。他独自生活在纽约，将全部精力投入打击犯罪，成为一名全职蜘蛛侠。然而，看着昔日好友各自开启新的生活，长期的孤独与日益沉重的责任让彼得承受着巨大的压力，他的身体也开始发生难以控制的异常变化。与此同时，一名行踪难以察觉的强大敌人正悄然威胁着纽约及他所珍视的人。面对身体的异变与不断逼近的危机，彼得不得不独自迎接新的挑战……",
+      "poster_url": "https://image.tmdb.org/t/p/original/9zFVOpQ0QSg0pOHQdFtNj7NDamp.jpg",
+      "title_backdrop": "https://image.tmdb.org/t/p/original/j7Dm9UGXVIg4IAcWt94M3t1pa1R.jpg"
     },
     {
-      "id": 1379537,
-      "title": "画廊主",
+      "id": 791523,
+      "title": "荒野丛林",
       "type": "movie",
-      "genreTitle": "喜剧•剧情",
-      "rating": 6.1,
-      "release_date": "2026-12-04",
-      "overview": "波琳娜经营着一家陷入困境的迈阿密画廊。为了挽救事业，她竟将一具意外死亡的尸体伪装成艺术品展出，没想到作品迅速走红，也引来了网红与警方的关注。一场荒诞的骗局就此失控。",
-      "poster_url": "https://image.tmdb.org/t/p/original/gxoL76u7JPmwbcz55zoLzN257x7.jpg",
-      "title_backdrop": "https://image.tmdb.org/t/p/original/5yEZiV7SggHKcn4W91ZbuqWqSmh.jpg"
+      "genreTitle": "动画•冒险•奇幻",
+      "rating": 8.3,
+      "release_date": "2026-10-22",
+      "overview": "普鲁和同班同学柯蒂斯误入一片禁忌魔法森林，林中遍布魔法生灵、忠心伙伴与强大劲敌。二人踏上一场凶险万分的营救之旅，要从神秘女子亚历山德拉统领的鸦群手中，救出被掳走的婴儿弟弟麦克。",
+      "poster_url": "https://image.tmdb.org/t/p/original/akNZ99hHnUHy7V25GHykEzpeL4d.jpg",
+      "title_backdrop": "https://image.tmdb.org/t/p/original/1CENaUiv104BzYJGeDmHJen0oEH.jpg"
+    },
+    {
+      "id": 1437511,
+      "title": "如何干一票大的",
+      "type": "movie",
+      "genreTitle": "动作•犯罪•惊悚",
+      "rating": 6.4,
+      "release_date": "2026-11-10",
+      "overview": "别人抢劫东躲西藏，他们直播全网教学，别人抢劫只想暴富，他们只为分给需要的人！当规则不再公平，欲望横流的金钱游戏，谁才是真的掠夺者？",
+      "poster_url": "https://image.tmdb.org/t/p/original/qAoG1zAfc3Phd0u4A6TY2JjikyW.jpg",
+      "title_backdrop": "https://image.tmdb.org/t/p/original/8jcHKlvSYH6g5Jan7mgcsUfIJHz.jpg"
+    },
+    {
+      "id": 1422041,
+      "title": "黑球",
+      "type": "movie",
+      "genreTitle": "剧情•战争",
+      "rating": 7.8,
+      "release_date": "2026-09-25",
+      "overview": "灵感源自阿尔韦托·科内赫罗的戏剧《黑石》，以及费德里科·加西亚·洛尔迦未完成的戏剧《黑球》。1932年、1937年、2017年的西班牙，三个男人，三个时代。他们的命运与性、欲望、痛苦和传承紧密相连。",
+      "poster_url": "https://image.tmdb.org/t/p/original/6dymCrXqX9ezF2SNum6tfHtfWVO.jpg",
+      "title_backdrop": "https://image.tmdb.org/t/p/original/bDsmYvrzto7xrEwqDpLC3SPhn9A.jpg"
+    },
+    {
+      "id": 258862,
+      "title": "神之珠",
+      "type": "tv",
+      "genreTitle": "剧情•动作冒险",
+      "rating": 5.7,
+      "release_date": "2026-12-05",
+      "overview": "1258年，高丽反击蒙古入侵将近三十年，战败迫在眉睫，高丽皇帝下令寻回观音宝珠。一支精锐部队夜别抄离开江都，踏上寻找这最后希望的冒险之旅。他们越过满目疮痍的土地和白头大干，同时得躲避蒙古军的追击。抵达内陆后，他们目睹了高丽被战争蹂躏后的惨状，随即便遭到蒙古最凶残部队的追杀。",
+      "poster_url": "https://image.tmdb.org/t/p/original/uRdRBHjJj9mCDwUiJoJfdPNKKUe.jpg",
+      "title_backdrop": "https://image.tmdb.org/t/p/original/gPcoluASPXFeslrMLr9hsMTiiqM.jpg"
     },
     {
       "id": 1255833,
@@ -345,6 +356,17 @@
       "title_backdrop": "https://image.tmdb.org/t/p/original/qEYD1j2QfpJDjNjZdTfRwPgQoGp.jpg"
     },
     {
+      "id": 64840,
+      "title": "信号",
+      "type": "tv",
+      "genreTitle": "犯罪•悬疑•Sci-Fi & Fantasy",
+      "rating": 8.1,
+      "release_date": "2016-01-22",
+      "overview": "一台连接过去与现在的老式无线电，让生活在不同时代的刑警取得联系。他们跨越时空追查陈年悬案，试图揭开真相、改变命运。",
+      "poster_url": "https://image.tmdb.org/t/p/original/ch9wtPm9cQBTrR5jcCoc5OvyRUP.jpg",
+      "title_backdrop": "https://image.tmdb.org/t/p/original/oqfXJ6IJSZTDKT1rYMEBY6lJn4N.jpg"
+    },
+    {
       "id": 1300968,
       "title": "饥饿游戏：收获日出",
       "type": "movie",
@@ -354,17 +376,6 @@
       "overview": "改编自苏珊·柯林斯的同名小说。故事发生在《饥饿游戏》事件发生前24年，讲述第50届饥饿游戏（第二次四分区叛乱纪念赛）抽签日当天，年轻的黑密斯·阿伯纳西被选中参赛的故事。",
       "poster_url": "https://image.tmdb.org/t/p/original/r47dh8cGfgJ7yCq07oBY7bS1sKs.jpg",
       "title_backdrop": "https://image.tmdb.org/t/p/original/11Xur5nj09Lsz5sVCGThbPAUTac.jpg"
-    },
-    {
-      "id": 107113,
-      "title": "大楼里只有谋杀",
-      "type": "tv",
-      "genreTitle": "喜剧•悬疑•犯罪",
-      "rating": 8.4,
-      "release_date": "2021-08-31",
-      "overview": "这部剧讲述了三个彼此陌生的人在纽约市公寓楼调查一个邻居的神秘死亡时，他们都对真实的犯罪事件十分感兴趣，突然发现自己陷入一个犯罪事件。",
-      "poster_url": "https://image.tmdb.org/t/p/original/wdwcAEAcSYCVZLUuCw6aaP35a4I.jpg",
-      "title_backdrop": "https://image.tmdb.org/t/p/original/wW4mkolyKTHhopFXwlMCJB72kwh.jpg"
     },
     {
       "id": 294607,
@@ -378,48 +389,15 @@
       "title_backdrop": "https://image.tmdb.org/t/p/original/siNoW8QsO3yxiIw0waCejorzYzW.jpg"
     },
     {
-      "id": 1078446,
-      "title": "暴力之夜2",
+      "id": 1519780,
+      "title": "小屁孩日记：圣诞节大暴走",
       "type": "movie",
-      "genreTitle": "动作•喜剧",
-      "rating": 6.8,
-      "release_date": "2026-12-02",
-      "overview": "圣诞老人再次出手，对抗侵扰银铃购物中心商户的残暴黑帮头目。然而，当他逐渐失去魔力，必须重新找回圣诞的真正意义，并与克劳斯夫人联手，守护深陷危机的购物中心。",
-      "poster_url": "https://image.tmdb.org/t/p/original/sjcfwR731f5dqeeIqOt60xO1Ukz.jpg",
-      "title_backdrop": "https://image.tmdb.org/t/p/original/cUX27U1QYEFDL6ONwGZl7gAY3E6.jpg"
-    },
-    {
-      "id": 1288438,
-      "title": "Godzilla x Kong: Supernova",
-      "type": "movie",
-      "genreTitle": "科幻•动作•冒险",
-      "rating": 0.0,
-      "release_date": "2027-03-25",
-      "overview": "",
-      "poster_url": "https://image.tmdb.org/t/p/original/7joh6rMXkO3R1JylkOKBw263d5y.jpg",
-      "title_backdrop": "https://image.tmdb.org/t/p/original/t2bI7jdOrPEOeJWjrE6oIBnSPMD.jpg"
-    },
-    {
-      "id": 1588626,
-      "title": "重返心动圣诞",
-      "type": "movie",
-      "genreTitle": "爱情•喜剧•奇幻",
-      "rating": 6.4,
-      "release_date": "2026-12-02",
-      "overview": "梅被困在圣诞节时间循环中，不断重复与家人的假期。为了找到自己真正想要的未来，她必须鼓起勇气向暗恋多年的对象表白。",
-      "poster_url": "https://image.tmdb.org/t/p/original/tUlyr4AKewH4TCW9afjeYgJXpZl.jpg",
-      "title_backdrop": "https://image.tmdb.org/t/p/original/h70BqO9hEID6RoTZmZBs7uv2ZFa.jpg"
-    },
-    {
-      "id": 858035,
-      "title": "克拉拉与太阳",
-      "type": "movie",
-      "genreTitle": "科幻•剧情",
-      "rating": 6.2,
-      "release_date": "2026-10-21",
-      "overview": "改编自石黑一雄的同名小说。人工智能机器人克拉拉被设计用于陪伴青少年，防止他们变得孤独。一名母亲和聪明但患有神秘疾病的乔茜买下它，克拉拉帮助这个家庭度过心碎时期，也在此过程中认识到人类爱的力量。",
-      "poster_url": "https://image.tmdb.org/t/p/original/syzxaCGdVZ9YWUHctN29fVUuGkb.jpg",
-      "title_backdrop": "https://image.tmdb.org/t/p/original/my1WeGIy3QLhUkJivoTat9WvM0t.jpg"
+      "genreTitle": "动画•喜剧•家庭",
+      "rating": 6.7,
+      "release_date": "2026-12-04",
+      "overview": "难得的圣诞假期将至，赫夫雷一家准备前往海岛渡假。天堂般的度假胜地或许并非如想像中那般美好。他们的旅行能否化险为夷？还是会以一场灾难收场？",
+      "poster_url": "https://image.tmdb.org/t/p/original/tnRx8Jy0gBc7mZig8ssrsT7c6H.jpg",
+      "title_backdrop": "https://image.tmdb.org/t/p/original/gj6yKD11MobzqXazADhb78EbvSo.jpg"
     },
     {
       "id": 1765072,
@@ -433,15 +411,37 @@
       "title_backdrop": "https://image.tmdb.org/t/p/original/mNdZiEZ5jJp3zhFavSwFPwvUUdR.jpg"
     },
     {
-      "id": 1153576,
-      "title": "街头霸王",
+      "id": 1078446,
+      "title": "暴力之夜2",
       "type": "movie",
-      "genreTitle": "动作•奇幻",
-      "rating": 6.5,
-      "release_date": "2026-10-13",
-      "overview": "改编自卡普空同名系列格斗游戏。1993年，昔日形同兄弟的街头格斗家隆与肯因春丽的邀请重返赛场，参加世界格斗王大赛。然而，一场致命阴谋潜伏其中，迫使两人再次面对彼此与各自的过去。",
-      "poster_url": "https://image.tmdb.org/t/p/original/B7id5YjOBmyvlzIRrlhqA051EW.jpg",
-      "title_backdrop": "https://image.tmdb.org/t/p/original/cci5nnznmsHg8FtYveWwaaQTFsK.jpg"
+      "genreTitle": "动作•喜剧",
+      "rating": 6.7,
+      "release_date": "2026-12-02",
+      "overview": "圣诞老人再次出手，对抗侵扰银铃购物中心商户的残暴黑帮头目。然而，当他逐渐失去魔力，必须重新找回圣诞的真正意义，并与克劳斯夫人联手，守护深陷危机的购物中心。",
+      "poster_url": "https://image.tmdb.org/t/p/original/sjcfwR731f5dqeeIqOt60xO1Ukz.jpg",
+      "title_backdrop": "https://image.tmdb.org/t/p/original/cUX27U1QYEFDL6ONwGZl7gAY3E6.jpg"
+    },
+    {
+      "id": 1588626,
+      "title": "重返心动圣诞",
+      "type": "movie",
+      "genreTitle": "爱情•喜剧•奇幻",
+      "rating": 6.3,
+      "release_date": "2026-12-02",
+      "overview": "梅被困在圣诞节时间循环中，不断重复与家人的假期。为了找到自己真正想要的未来，她必须鼓起勇气向暗恋多年的对象表白。",
+      "poster_url": "https://image.tmdb.org/t/p/original/tUlyr4AKewH4TCW9afjeYgJXpZl.jpg",
+      "title_backdrop": "https://image.tmdb.org/t/p/original/h70BqO9hEID6RoTZmZBs7uv2ZFa.jpg"
+    },
+    {
+      "id": 858035,
+      "title": "克拉拉与太阳",
+      "type": "movie",
+      "genreTitle": "科幻•剧情",
+      "rating": 6.1,
+      "release_date": "2026-10-21",
+      "overview": "改编自石黑一雄的同名小说。人工智能机器人克拉拉被设计用于陪伴青少年，防止他们变得孤独。一名母亲和聪明但患有神秘疾病的乔茜买下它，克拉拉帮助这个家庭度过心碎时期，也在此过程中认识到人类爱的力量。",
+      "poster_url": "https://image.tmdb.org/t/p/original/syzxaCGdVZ9YWUHctN29fVUuGkb.jpg",
+      "title_backdrop": "https://image.tmdb.org/t/p/original/my1WeGIy3QLhUkJivoTat9WvM0t.jpg"
     }
   ],
   "popular_movies": [
@@ -450,22 +450,11 @@
       "title": "两个家庭之间",
       "type": "movie",
       "genreTitle": "喜剧",
-      "rating": 7.4,
+      "rating": 7.8,
       "release_date": "2026-12-03",
       "overview": "多年前在一场婚礼的混乱中结识的两家人，如今再度卷入一场鸡飞狗跳的闹剧。前作里假家庭闹剧收场的菲克特与索尔玛兹已成真正一家人，阿达纳的库尔特一家重返伊斯坦布尔，旧怨与新秘密被重新揭开；误会与菲克特神经质的慌乱交织，两家人再次陷入爆笑又温情的纠葛。",
       "poster_url": "https://image.tmdb.org/t/p/original/yxN4HqPSZxXcThktZNHd7zdInuM.jpg",
       "title_backdrop": "https://image.tmdb.org/t/p/original/5WKLqciaXe14emAGZR8WESRQIr7.jpg"
-    },
-    {
-      "id": 1368337,
-      "title": "奥德赛",
-      "type": "movie",
-      "genreTitle": "冒险•动作•奇幻",
-      "rating": 8.0,
-      "release_date": "2026-08-01",
-      "overview": "特洛伊战争结束后，伊萨卡国王奥德修斯踏上归途，却因触怒神明而漂泊十年。与此同时，他的妻子珀涅罗珀与儿子忒勒玛科斯在家乡被一群狂妄的求婚者围困，苦苦支撑着一个摇摇欲坠的王国......",
-      "poster_url": "https://image.tmdb.org/t/p/original/Aj0Uykxj0vhwVsyrRJka0aM3SP1.jpg",
-      "title_backdrop": "https://image.tmdb.org/t/p/original/aoQKU6jioGgUr81R8GqWXA7BDt3.jpg"
     },
     {
       "id": 1003596,
@@ -477,6 +466,17 @@
       "overview": "来自三个截然不同宇宙的传奇英雄们，将被推向一场生死对决，并最终直面一股前所未见、足以撼动万物存亡的终极威胁。",
       "poster_url": "https://image.tmdb.org/t/p/original/8vLatLOSrVS5nyljHw6lBWA5aBu.jpg",
       "title_backdrop": "https://image.tmdb.org/t/p/original/m2tRchG8dof0MFOnFgJ8MAi38wK.jpg"
+    },
+    {
+      "id": 1368337,
+      "title": "奥德赛",
+      "type": "movie",
+      "genreTitle": "冒险•动作•奇幻",
+      "rating": 8.0,
+      "release_date": "2026-08-01",
+      "overview": "特洛伊战争结束后，伊萨卡国王奥德修斯踏上归途，却因触怒神明而漂泊十年。与此同时，他的妻子珀涅罗珀与儿子忒勒玛科斯在家乡被一群狂妄的求婚者围困，苦苦支撑着一个摇摇欲坠的王国......",
+      "poster_url": "https://image.tmdb.org/t/p/original/Aj0Uykxj0vhwVsyrRJka0aM3SP1.jpg",
+      "title_backdrop": "https://image.tmdb.org/t/p/original/aoQKU6jioGgUr81R8GqWXA7BDt3.jpg"
     },
     {
       "id": 1481600,
@@ -538,10 +538,10 @@
       "title": "案发现场",
       "type": "movie",
       "genreTitle": "喜剧•爱情•犯罪",
-      "rating": 7.7,
+      "rating": 7.8,
       "release_date": "2026-11-05",
       "overview": "一名性格古怪的警察原本准备辞职，却因接到新的任务，与一群个性迥异的队员共同展开调查，生活也因此发生意想不到的变化。",
-      "poster_url": "https://image.tmdb.org/t/p/original/kfc4w3OX8QsFm8f9MPUdmGheNl3.jpg",
+      "poster_url": "https://image.tmdb.org/t/p/original/n6dRhVn2c8Em5Eo1vrGdAwIFBoM.jpg",
       "title_backdrop": "https://image.tmdb.org/t/p/original/uCWVDfnITA1vemQ3WlPAafg4F5n.jpg"
     },
     {
@@ -578,17 +578,6 @@
       "title_backdrop": "https://image.tmdb.org/t/p/original/8uo444mNbbeCxRRM0wjbc6QDeHy.jpg"
     },
     {
-      "id": 1741617,
-      "title": "女巫猎人的万圣节",
-      "type": "movie",
-      "genreTitle": "恐怖•奇幻",
-      "rating": 6.7,
-      "release_date": "2026-08-01",
-      "overview": "",
-      "poster_url": "https://image.tmdb.org/t/p/original/taNnBPN5FrJqYxsiJIqAL0KhqZ.jpg",
-      "title_backdrop": "https://image.tmdb.org/t/p/original/mX6cdV5VOddthRJGmpengU9Wsjo.jpg"
-    },
-    {
       "id": 771,
       "title": "小鬼当家",
       "type": "movie",
@@ -600,15 +589,26 @@
       "title_backdrop": "https://image.tmdb.org/t/p/original/suq2ClXZNnKVvmVs6Lc7W9SL5Up.jpg"
     },
     {
-      "id": 1765072,
-      "title": "一切如你所见",
+      "id": 791523,
+      "title": "荒野丛林",
       "type": "movie",
-      "genreTitle": "纪录",
+      "genreTitle": "动画•冒险•奇幻",
       "rating": 8.3,
-      "release_date": "2026-10-16",
-      "overview": "在被判入狱前的34天，臭名昭著的硅谷创始人伊丽莎白·霍姆斯邀请了一支持怀疑态度的摄制组记录她的一举一动。起初这是一部关于神秘罪犯的私密肖像，却演变成一场持续3年、坠入深渊的迷幻之旅。",
-      "poster_url": "https://image.tmdb.org/t/p/original/rqYy3OvpmJL7ENAld0QCZJmhmPY.jpg",
-      "title_backdrop": "https://image.tmdb.org/t/p/original/mNdZiEZ5jJp3zhFavSwFPwvUUdR.jpg"
+      "release_date": "2026-10-22",
+      "overview": "普鲁和同班同学柯蒂斯误入一片禁忌魔法森林，林中遍布魔法生灵、忠心伙伴与强大劲敌。二人踏上一场凶险万分的营救之旅，要从神秘女子亚历山德拉统领的鸦群手中，救出被掳走的婴儿弟弟麦克。",
+      "poster_url": "https://image.tmdb.org/t/p/original/akNZ99hHnUHy7V25GHykEzpeL4d.jpg",
+      "title_backdrop": "https://image.tmdb.org/t/p/original/1CENaUiv104BzYJGeDmHJen0oEH.jpg"
+    },
+    {
+      "id": 1741617,
+      "title": "女巫猎人的万圣节",
+      "type": "movie",
+      "genreTitle": "恐怖•奇幻",
+      "rating": 6.7,
+      "release_date": "2026-08-01",
+      "overview": "",
+      "poster_url": "https://image.tmdb.org/t/p/original/taNnBPN5FrJqYxsiJIqAL0KhqZ.jpg",
+      "title_backdrop": "https://image.tmdb.org/t/p/original/mX6cdV5VOddthRJGmpengU9Wsjo.jpg"
     }
   ]
 }
