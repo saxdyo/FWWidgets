@@ -4,7 +4,7 @@ var WidgetMetadata = {
   description: "TMDB + Trakt",
   author: "sax",
   site: "https://github.com/saxdyo/FWWidgets",
-  version: "3.3.8",
+  version: "3.3.9",
   requiredVersion: "0.0.1",
   detailCacheDuration: 60,
   
@@ -1908,7 +1908,7 @@ async function loadTmdbMediaRanking(params = {}) {
   };
 
   try {
-    const cacheKey = `ranking5_${media_type}_${ranking_mode}_${platform}_${watch_region}_${with_origin_country}_${page}_${language}`;
+    const cacheKey = `ranking6_${media_type}_${ranking_mode}_${platform}_${watch_region}_${with_origin_country}_${page}_${language}`;
     const cached = getCachedData(cacheKey);
     if (cached) return cached;
 
@@ -1968,7 +1968,8 @@ async function loadTmdbMediaRanking(params = {}) {
     // 全部平台聚合时抓取的平台集合
     const aggregatePlatforms = {
       tv: ["network:2007", "network:1330", "network:1419", "network:1605",
-           "network:1631", "network:866|885|156|97|342|5841|3897|2974",
+           "network:1631", "network:48", "network:2146",
+           "network:866|885|156|97|342|5841|3897|2974",
            "provider:8", "provider:337", "provider:1899|384",
            "provider:350", "provider:9|119"],
       movie: ["provider:8", "provider:337", "provider:1899|384",
@@ -2008,30 +2009,74 @@ async function loadTmdbMediaRanking(params = {}) {
       }
     }
 
-    // 韩剧补全：聚合时额外按制作地区 KR 抓 2 页（很多韩剧不在国际平台
-    // 的 watch_region 可看列表里，只靠平台抓会遗漏）；单独选韩国地区时
-    // 同样多抓页数补满。票数门槛放宽，避免新剧因票数少被过滤。
-    const krPages = platform === "all" && !with_origin_country && types.includes("tv")
-      ? [page, page + 1]
-      : (with_origin_country === "KR" ? [page + 1, page + 2] : []);
-    for (const krPage of krPages) {
-      const q = buildQuery("tv", platform === "all" ? null : platform);
-      if (!q) continue;
-      q.page = krPage;
-      q.with_origin_country = "KR";
-      if (q["vote_count.gte"] > 1) q["vote_count.gte"] = 1;
-      jobs.push(
-        Widget.tmdb.get("/discover/tv", { params: q })
-          .then(res => (res.results || []).map(item => {
-            item.media_type = "tv";
-            item._platform = "韩剧";
-            return item;
-          }))
-          .catch(err => {
-            console.error("韩剧补全抓取失败:", err.message);
-            return [];
-          })
-      );
+    // 地区补全：韩剧/港台/大陆内容在 TMDB 上票数普遍偏低，且很多不在
+    // 国际平台的 watch_region 可看列表里，只靠平台抓取会大量遗漏。
+    // 聚合时额外按制作地区 KR 抓 2 页韩剧；单独选了制作地区时，按该
+    // 地区多抓页数补满（剧集和电影都补），并放宽票数门槛（高分榜
+    // 放宽到 10，避免单票满分条目霸榜；其余模式放宽到 1）。
+    const REGION_LABELS = {
+      KR: { tv: "韩剧", movie: "韩国电影" },
+      HK: { tv: "港剧", movie: "港片" },
+      TW: { tv: "台剧", movie: "台湾电影" },
+      CN: { tv: "国产剧", movie: "国产片" }
+    };
+    const completionJobs = [];
+    if (platform === "all" && !with_origin_country && types.includes("tv")) {
+      completionJobs.push({ region: "KR", type: "tv", pages: [page, page + 1] });
+    }
+    if (REGION_LABELS[with_origin_country]) {
+      const regionPages = with_origin_country === "KR"
+        ? [page + 1, page + 2]
+        : (with_origin_country === "CN" ? [page, page + 1] : [page, page + 1, page + 2]);
+      for (const type of types) {
+        completionJobs.push({ region: with_origin_country, type, pages: regionPages });
+      }
+    }
+    for (const job of completionJobs) {
+      for (const regionPage of job.pages) {
+        const q = buildQuery(job.type, platform === "all" ? null : platform);
+        if (!q) continue;
+        q.page = regionPage;
+        q.with_origin_country = job.region;
+        const voteFloor = ranking_mode === "rating" ? 10 : 1;
+        if (q["vote_count.gte"] > voteFloor) q["vote_count.gte"] = voteFloor;
+        jobs.push(
+          Widget.tmdb.get(`/discover/${job.type}`, { params: q })
+            .then(res => (res.results || []).map(item => {
+              item.media_type = job.type;
+              item._platform = REGION_LABELS[job.region][job.type];
+              return item;
+            }))
+            .catch(err => {
+              console.error("地区补全抓取失败:", err.message);
+              return [];
+            })
+        );
+      }
+    }
+    // 港剧再补一层 TVB：部分 TVB 剧集在 TMDB 上制作地区缺失或标错，
+    // 只按制作地区 HK 抓会漏掉，直接按 TVB 电视台补抓（不带地区过滤）。
+    if (with_origin_country === "HK" && platform === "all" && types.includes("tv")) {
+      for (const tvbPage of [page, page + 1]) {
+        const q = buildQuery("tv", "network:48");
+        if (!q) continue;
+        q.page = tvbPage;
+        delete q.with_origin_country;
+        const voteFloor = ranking_mode === "rating" ? 10 : 1;
+        if (q["vote_count.gte"] > voteFloor) q["vote_count.gte"] = voteFloor;
+        jobs.push(
+          Widget.tmdb.get("/discover/tv", { params: q })
+            .then(res => (res.results || []).map(item => {
+              item.media_type = "tv";
+              item._platform = "TVB";
+              return item;
+            }))
+            .catch(err => {
+              console.error("TVB 补全抓取失败:", err.message);
+              return [];
+            })
+        );
+      }
     }
 
     const batches = await Promise.all(jobs);
@@ -2049,10 +2094,12 @@ async function loadTmdbMediaRanking(params = {}) {
 
     let merged = Array.from(seen.values());
     if (ranking_mode === "newest") {
-      // 过滤无简介/无类型/零票数零热度的占位条目，避免垃圾数据占满最新榜
+      // 过滤无类型/零票数零热度的占位条目，避免垃圾数据占满最新榜；
+      // 无简介但已有 5 票以上的条目保留（港台剧集常缺中文简介）
       merged = merged.filter(item =>
-        item.overview && (item.genre_ids || []).length > 0 &&
-        ((item.vote_count || 0) >= 1 || (item.popularity || 0) >= 5));
+        (item.genre_ids || []).length > 0 &&
+        ((item.vote_count || 0) >= 1 || (item.popularity || 0) >= 5) &&
+        (item.overview || (item.vote_count || 0) >= 5));
     }
     const dateOf = item => item.media_type === "movie"
       ? (item.release_date || "") : (item.first_air_date || "");
