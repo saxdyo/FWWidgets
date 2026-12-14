@@ -4,7 +4,7 @@ var WidgetMetadata = {
   description: "TMDB + Trakt",
   author: "sax",
   site: "https://github.com/saxdyo/FWWidgets",
-  version: "3.3.9",
+  version: "3.3.10",
   requiredVersion: "0.0.1",
   detailCacheDuration: 60,
   
@@ -320,7 +320,7 @@ var WidgetMetadata = {
             { title: "全时热门", value: "popularity" },
             { title: "高分榜", value: "rating" },
             { title: "最多投票", value: "votes" },
-            { title: "最新上映/播出", value: "newest" }
+            { title: "最新上映/播出·含未来7天", value: "newest" }
           ]
         },
         {
@@ -1908,11 +1908,17 @@ async function loadTmdbMediaRanking(params = {}) {
   };
 
   try {
-    const cacheKey = `ranking6_${media_type}_${ranking_mode}_${platform}_${watch_region}_${with_origin_country}_${page}_${language}`;
+    const cacheKey = `ranking7_${media_type}_${ranking_mode}_${platform}_${watch_region}_${with_origin_country}_${page}_${language}`;
     const cached = getCachedData(cacheKey);
     if (cached) return cached;
 
     const today = getBeijingDate();
+    // 最新模式带上未来 7 天内开播/上映的待播条目（按日期排在已播出的前面）；
+    // 其余模式仍只看今天及以前
+    const newestEndDate = new Date(today + "T00:00:00Z");
+    newestEndDate.setUTCDate(newestEndDate.getUTCDate() + 7);
+    const newestEnd = newestEndDate.toISOString().split("T")[0];
+    const dateLimit = ranking_mode === "newest" ? newestEnd : today;
     const since = new Date(Date.now() - 180 * 24 * 3600 * 1000)
       .toISOString().split("T")[0];
 
@@ -1927,7 +1933,9 @@ async function loadTmdbMediaRanking(params = {}) {
         q.sort_by = "vote_count.desc";
       } else if (ranking_mode === "newest") {
         q.sort_by = dateField + ".desc";
-        q["vote_count.gte"] = 1;
+        // 待播条目基本没有票数，查询层不设票数门槛；
+        // 占位条目改由合并后的过滤挡掉（见下方 newest 过滤）
+        q["vote_count.gte"] = 0;
       } else if (ranking_mode === "popularity") {
         q.sort_by = "popularity.desc";
         q["vote_count.gte"] = type === "movie" ? 200 : 100;
@@ -1942,7 +1950,7 @@ async function loadTmdbMediaRanking(params = {}) {
           q["primary_release_date.gte"] = since;
         }
       }
-      q[dateField + ".lte"] = today;
+      q[dateField + ".lte"] = dateLimit;
       // 影视榜单不含动画类型（genre 16）；最新模式剧集另排除新闻/真人秀/脱口秀
       q.without_genres = (type === "tv" && ranking_mode === "newest")
         ? "16,10763,10764,10767" : "16";
@@ -1983,7 +1991,10 @@ async function loadTmdbMediaRanking(params = {}) {
       for (const platformValue of platforms) {
         // 单选平台时抓 3 页并放宽票数门槛：只抓第 1 页会漏掉热度靠后
         // 或票数还少的新剧（如 TVING 的《独一无二的浪漫》）
-        const pages = platform === "all" ? [page]
+        // 聚合最新模式多抓 1 页：未来 7 天的待播和占位条目会占掉
+        // 第 1 页前排，过滤后仍要留够刚播出的条目
+        const pages = platform === "all"
+          ? (ranking_mode === "newest" ? [page, page + 1] : [page])
           : (ranking_mode === "newest"
               ? [page, page + 1, page + 2, page + 3, page + 4]
               : [page, page + 1, page + 2]);
@@ -2013,7 +2024,8 @@ async function loadTmdbMediaRanking(params = {}) {
     // 国际平台的 watch_region 可看列表里，只靠平台抓取会大量遗漏。
     // 聚合时额外按制作地区 KR 抓 2 页韩剧；单独选了制作地区时，按该
     // 地区多抓页数补满（剧集和电影都补），并放宽票数门槛（高分榜
-    // 放宽到 10，避免单票满分条目霸榜；其余模式放宽到 1）。
+    // 放宽到 10，避免单票满分条目霸榜；最新模式为 0 以带上待播条目，
+    // 其余模式放宽到 1）。
     const REGION_LABELS = {
       KR: { tv: "韩剧", movie: "韩国电影" },
       HK: { tv: "港剧", movie: "港片" },
@@ -2086,23 +2098,29 @@ async function loadTmdbMediaRanking(params = {}) {
         if (!item.id || !item.poster_path || !(item.title || item.name)) continue;
         if ((item.genre_ids || []).includes(16)) continue; // 排除动画
         const date = item.media_type === "movie" ? item.release_date : item.first_air_date;
-        if (!date || date > today) continue;
+        if (!date || date > dateLimit) continue;
         const key = item.media_type + ":" + item.id;
         if (!seen.has(key)) seen.set(key, item);
       }
     }
 
     let merged = Array.from(seen.values());
-    if (ranking_mode === "newest") {
-      // 过滤无类型/零票数零热度的占位条目，避免垃圾数据占满最新榜；
-      // 无简介但已有 5 票以上的条目保留（港台剧集常缺中文简介）
-      merged = merged.filter(item =>
-        (item.genre_ids || []).length > 0 &&
-        ((item.vote_count || 0) >= 1 || (item.popularity || 0) >= 5) &&
-        (item.overview || (item.vote_count || 0) >= 5));
-    }
     const dateOf = item => item.media_type === "movie"
       ? (item.release_date || "") : (item.first_air_date || "");
+    if (ranking_mode === "newest") {
+      // 过滤无类型/零票数零热度的占位条目，避免垃圾数据占满最新榜；
+      // 无简介但已有 5 票以上的条目保留（港台剧集常缺中文简介）。
+      // 未来 7 天内的待播条目基本没有票数，改为要求有类型且
+      // （有简介或热度≥5），占位条目仍被挡掉。
+      merged = merged.filter(item => {
+        if ((item.genre_ids || []).length === 0) return false;
+        if (dateOf(item) > today) {
+          return !!(item.overview || (item.popularity || 0) >= 5);
+        }
+        return ((item.vote_count || 0) >= 1 || (item.popularity || 0) >= 5) &&
+          (item.overview || (item.vote_count || 0) >= 5);
+      });
+    }
     const byDate = (a, b) => dateOf(b).localeCompare(dateOf(a)) ||
       (b.popularity || 0) - (a.popularity || 0);
     if (ranking_mode === "rating") {
