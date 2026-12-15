@@ -4,7 +4,7 @@ var WidgetMetadata = {
   description: "TMDB + Trakt",
   author: "sax",
   site: "https://github.com/saxdyo/FWWidgets",
-  version: "3.3.15",
+  version: "3.3.16",
   requiredVersion: "0.0.1",
   detailCacheDuration: 60,
   
@@ -300,6 +300,17 @@ var WidgetMetadata = {
       cacheDuration: 1800,
       params: [
         {
+          name: "media_type",
+          title: "媒体类型",
+          type: "enumeration",
+          value: "all",
+          enumOptions: [
+            { title: "全部", value: "all" },
+            { title: "剧集", value: "tv" },
+            { title: "电影", value: "movie" }
+          ]
+        },
+        {
           name: "ranking_mode",
           title: "榜单类型",
           type: "enumeration",
@@ -414,43 +425,6 @@ var WidgetMetadata = {
             { title: "菲律宾", value: "PH" },
             { title: "越南", value: "VN" },
             { title: "欧洲", value: "GB|FR|DE|ES|IT" }
-          ]
-        },
-        {
-          name: "genre",
-          title: "题材流派",
-          type: "enumeration",
-          description: "按题材筛选榜单；动画/纪录片/真人秀/脱口秀仍按榜单规则排除",
-          value: "all",
-          enumOptions: [
-            { title: "全部题材", value: "all" },
-            { title: "剧情", value: "drama" },
-            { title: "喜剧", value: "comedy" },
-            { title: "动作", value: "action" },
-            { title: "冒险", value: "adventure" },
-            { title: "科幻", value: "sci_fi" },
-            { title: "奇幻", value: "fantasy" },
-            { title: "悬疑", value: "mystery" },
-            { title: "犯罪", value: "crime" },
-            { title: "惊悚", value: "thriller" },
-            { title: "爱情", value: "romance" },
-            { title: "恐怖", value: "horror" },
-            { title: "家庭", value: "family" },
-            { title: "战争", value: "war" },
-            { title: "历史", value: "history" },
-            { title: "音乐", value: "music" },
-            { title: "西部", value: "western" }
-          ]
-        },
-        {
-          name: "media_type",
-          title: "媒体类型",
-          type: "enumeration",
-          value: "all",
-          enumOptions: [
-            { title: "全部", value: "all" },
-            { title: "剧集", value: "tv" },
-            { title: "电影", value: "movie" }
           ]
         },
         { name: "page", title: "页码", type: "page" },
@@ -1912,38 +1886,8 @@ async function loadTmdbMediaRanking(params = {}) {
     ranking_mode = "hot_recent",
     platform = "all",
     watch_region = "US",
-    with_origin_country = "",
-    genre = "all"
+    with_origin_country = ""
   } = params;
-
-  // 题材流派到 TMDB 类型 ID 的映射（电影/剧集分开；null 表示该媒体
-  // 类型在 TMDB 上没有对应类型，查询时跳过该类型）
-  const GENRE_MAP = {
-    drama:     { movie: "18",    tv: "18" },
-    comedy:    { movie: "35",    tv: "35" },
-    action:    { movie: "28",    tv: "10759" },
-    adventure: { movie: "12",    tv: "10759" },
-    sci_fi:    { movie: "878",   tv: "10765" },
-    fantasy:   { movie: "14",    tv: "10765" },
-    mystery:   { movie: "9648",  tv: "9648" },
-    crime:     { movie: "80",    tv: "80" },
-    thriller:  { movie: "53",    tv: null },
-    romance:   { movie: "10749", tv: null },
-    horror:    { movie: "27",    tv: null },
-    family:    { movie: "10751", tv: "10751" },
-    war:       { movie: "10752", tv: "10768" },
-    history:   { movie: "36",    tv: null },
-    music:     { movie: "10402", tv: null },
-    western:   { movie: "37",    tv: "37" }
-  };
-  const GENRE_LABELS = {
-    drama: "剧情", comedy: "喜剧", action: "动作", adventure: "冒险",
-    sci_fi: "科幻", fantasy: "奇幻", mystery: "悬疑", crime: "犯罪",
-    thriller: "惊悚", romance: "爱情", horror: "恐怖", family: "家庭",
-    war: "战争", history: "历史", music: "音乐", western: "西部"
-  };
-  const genreIdFor = type => genre === "all"
-    ? null : ((GENRE_MAP[genre] || {})[type] || null);
 
   const PLATFORM_NAMES = {
     "network:2007": "腾讯视频", "network:1330": "爱奇艺", "network:1419": "优酷",
@@ -1964,7 +1908,7 @@ async function loadTmdbMediaRanking(params = {}) {
   };
 
   try {
-    const cacheKey = `ranking12_${media_type}_${ranking_mode}_${platform}_${watch_region}_${with_origin_country}_${genre}_${page}_${language}`;
+    const cacheKey = `ranking13_${media_type}_${ranking_mode}_${platform}_${watch_region}_${with_origin_country}_${page}_${language}`;
     const cached = getCachedData(cacheKey);
     if (cached) return cached;
 
@@ -2017,12 +1961,6 @@ async function loadTmdbMediaRanking(params = {}) {
         ? "16,99,10763,10764,10767" : "16,99,10764,10767";
 
       if (with_origin_country) q.with_origin_country = with_origin_country;
-
-      if (genre !== "all") {
-        const gid = genreIdFor(type);
-        if (!gid) return null; // 该题材在 TMDB 上没有此媒体类型的类型
-        q.with_genres = gid;
-      }
 
       if (platformValue && platformValue !== "all") {
         const sep = platformValue.indexOf(":");
@@ -2190,10 +2128,6 @@ async function loadTmdbMediaRanking(params = {}) {
       for (const item of batch) {
         if (!item.id || !item.poster_path || !(item.title || item.name)) continue;
         if ((item.genre_ids || []).some(id => excludedGenres.has(id))) continue; // 排除动画/纪录片/真人秀/脱口秀
-        if (genre !== "all") {
-          const gid = genreIdFor(item.media_type);
-          if (!gid || !(item.genre_ids || []).includes(Number(gid))) continue;
-        }
         const date = item.media_type === "movie" ? item.release_date : item.first_air_date;
         if (!date || date > dateLimit) continue;
         const key = item.media_type + ":" + item.id;
@@ -2266,8 +2200,7 @@ async function loadTmdbMediaRanking(params = {}) {
     const results = merged.slice(0, 60).map(item => {
       const widgetItem = createWidgetItem(item);
       widgetItem.genreTitle = getGenreTitle(item.genre_ids, item.media_type);
-      widgetItem.subTitle = [item._platform, watch_region,
-        genre !== "all" ? GENRE_LABELS[genre] : ""]
+      widgetItem.subTitle = [item._platform, watch_region]
         .filter(Boolean).join(" · ");
       return widgetItem;
     });
