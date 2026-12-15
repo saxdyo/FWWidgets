@@ -4,7 +4,7 @@ var WidgetMetadata = {
   description: "TMDB + Trakt",
   author: "sax",
   site: "https://github.com/saxdyo/FWWidgets",
-  version: "3.3.16",
+  version: "3.3.18",
   requiredVersion: "0.0.1",
   detailCacheDuration: 60,
   
@@ -1908,7 +1908,7 @@ async function loadTmdbMediaRanking(params = {}) {
   };
 
   try {
-    const cacheKey = `ranking13_${media_type}_${ranking_mode}_${platform}_${watch_region}_${with_origin_country}_${page}_${language}`;
+    const cacheKey = `ranking15_${media_type}_${ranking_mode}_${platform}_${watch_region}_${with_origin_country}_${page}_${language}`;
     const cached = getCachedData(cacheKey);
     if (cached) return cached;
 
@@ -2167,19 +2167,31 @@ async function loadTmdbMediaRanking(params = {}) {
         }
       }
       if (needEnCheck.length) {
-        // 按日期倒序优先补查最新条目，避免补查名额被靠前的
-        // 旧条目占满、首播日新剧排在名额之外被误杀。
-        needEnCheck.sort((a, b) => dateOf(b).localeCompare(dateOf(a)) ||
-          (b.popularity || 0) - (a.popularity || 0));
-        const toCheck = needEnCheck.slice(0, 48);
+        // 补查优先序：今天及未来的条目（首播日/待播）排最前保证
+        // 查到，其余宽限窗口条目按日期倒序补位；名额上限 96。
+        // 2026-12-15 实测《悠长假期》在补查优先修复后仍未出现，
+        // 单查 en-US 不够稳：宿主可能改写请求语言，或该条目只有
+        // 繁体简介。改为依次补查 en-US、zh-TW、zh-HK 任一语言的
+        // 简介；都查不到时，有背景图的按真实条目放行（占位条目
+        // 通常没有背景图），无背景图的仍挡掉。
+        const byPriority = (a, b) => {
+          const aNow = dateOf(a) >= today ? 0 : 1;
+          const bNow = dateOf(b) >= today ? 0 : 1;
+          return aNow - bNow ||
+            dateOf(b).localeCompare(dateOf(a)) ||
+            (b.popularity || 0) - (a.popularity || 0);
+        };
+        needEnCheck.sort(byPriority);
+        const toCheck = needEnCheck.slice(0, 96);
         const checks = await Promise.all(toCheck.map(async item => {
-          try {
-            const d = await Widget.tmdb.get(`/${item.media_type}/${item.id}`,
-              { params: { language: "en-US" } });
-            return !!(d && d.overview);
-          } catch (e) {
-            return !!item.backdrop_path;
+          for (const lang of ["en-US", "zh-TW", "zh-HK"]) {
+            try {
+              const d = await Widget.tmdb.get(`/${item.media_type}/${item.id}`,
+                { params: { language: lang } });
+              if (d && d.overview) return true;
+            } catch (e) { /* 继续查下一语言 */ }
           }
+          return !!item.backdrop_path;
         }));
         toCheck.forEach((item, i) => { if (checks[i]) kept.push(item); });
       }
