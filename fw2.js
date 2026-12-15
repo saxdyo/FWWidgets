@@ -4,7 +4,7 @@ var WidgetMetadata = {
   description: "TMDB + Trakt",
   author: "sax",
   site: "https://github.com/saxdyo/FWWidgets",
-  version: "3.3.13",
+  version: "3.3.14",
   requiredVersion: "0.0.1",
   detailCacheDuration: 60,
   
@@ -1908,7 +1908,7 @@ async function loadTmdbMediaRanking(params = {}) {
   };
 
   try {
-    const cacheKey = `ranking10_${media_type}_${ranking_mode}_${platform}_${watch_region}_${with_origin_country}_${page}_${language}`;
+    const cacheKey = `ranking11_${media_type}_${ranking_mode}_${platform}_${watch_region}_${with_origin_country}_${page}_${language}`;
     const cached = getCachedData(cacheKey);
     if (cached) return cached;
 
@@ -2167,7 +2167,11 @@ async function loadTmdbMediaRanking(params = {}) {
         }
       }
       if (needEnCheck.length) {
-        const toCheck = needEnCheck.slice(0, 24);
+        // 按日期倒序优先补查最新条目，避免补查名额被靠前的
+        // 旧条目占满、首播日新剧排在名额之外被误杀。
+        needEnCheck.sort((a, b) => dateOf(b).localeCompare(dateOf(a)) ||
+          (b.popularity || 0) - (a.popularity || 0));
+        const toCheck = needEnCheck.slice(0, 48);
         const checks = await Promise.all(toCheck.map(async item => {
           try {
             const d = await Widget.tmdb.get(`/${item.media_type}/${item.id}`,
