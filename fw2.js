@@ -4,7 +4,7 @@ var WidgetMetadata = {
   description: "TMDB + Trakt",
   author: "sax",
   site: "https://github.com/saxdyo/FWWidgets",
-  version: "3.3.10",
+  version: "3.3.13",
   requiredVersion: "0.0.1",
   detailCacheDuration: 60,
   
@@ -1908,7 +1908,7 @@ async function loadTmdbMediaRanking(params = {}) {
   };
 
   try {
-    const cacheKey = `ranking7_${media_type}_${ranking_mode}_${platform}_${watch_region}_${with_origin_country}_${page}_${language}`;
+    const cacheKey = `ranking10_${media_type}_${ranking_mode}_${platform}_${watch_region}_${with_origin_country}_${page}_${language}`;
     const cached = getCachedData(cacheKey);
     if (cached) return cached;
 
@@ -1919,6 +1919,11 @@ async function loadTmdbMediaRanking(params = {}) {
     newestEndDate.setUTCDate(newestEndDate.getUTCDate() + 7);
     const newestEnd = newestEndDate.toISOString().split("T")[0];
     const dateLimit = ranking_mode === "newest" ? newestEnd : today;
+    // 最新模式的宽限窗口：首播/上映后 7 天内的条目票数还没积累，
+    // 与未来 7 天的待播条目同样对待（见下方 newest 过滤）
+    const graceDate = new Date(today + "T00:00:00Z");
+    graceDate.setUTCDate(graceDate.getUTCDate() - 7);
+    const newestGraceStart = graceDate.toISOString().split("T")[0];
     const since = new Date(Date.now() - 180 * 24 * 3600 * 1000)
       .toISOString().split("T")[0];
 
@@ -1951,9 +1956,9 @@ async function loadTmdbMediaRanking(params = {}) {
         }
       }
       q[dateField + ".lte"] = dateLimit;
-      // 影视榜单不含动画类型（genre 16）；最新模式剧集另排除新闻/真人秀/脱口秀
+      // 影视榜单不含动画/纪录片/真人秀/脱口秀（原版排除）；最新模式剧集另排除新闻
       q.without_genres = (type === "tv" && ranking_mode === "newest")
-        ? "16,10763,10764,10767" : "16";
+        ? "16,99,10763,10764,10767" : "16,99,10764,10767";
 
       if (with_origin_country) q.with_origin_country = with_origin_country;
 
@@ -2020,23 +2025,46 @@ async function loadTmdbMediaRanking(params = {}) {
       }
     }
 
-    // 地区补全：韩剧/港台/大陆内容在 TMDB 上票数普遍偏低，且很多不在
-    // 国际平台的 watch_region 可看列表里，只靠平台抓取会大量遗漏。
-    // 聚合时额外按制作地区 KR 抓 2 页韩剧；单独选了制作地区时，按该
-    // 地区多抓页数补满（剧集和电影都补），并放宽票数门槛（高分榜
-    // 放宽到 10，避免单票满分条目霸榜；最新模式为 0 以带上待播条目，
-    // 其余模式放宽到 1）。
+    // 地区补全：各地区内容在 TMDB 上票数普遍偏低（2026-12-14 实测：
+    // 近 180 天电影加 20 票门槛后，港/台/马/菲/越剩 0，韩/印尼/土
+    // 剩 2，泰剩 1，日剩 10），且很多不在国际平台的 watch_region
+    // 可看列表里，只靠平台抓取会大量遗漏。聚合时额外按制作地区 KR
+    // 抓 2 页韩剧；单独选了制作地区时（所有地区都补），按该地区多
+    // 抓页数补满（剧集和电影都补），并放宽票数门槛：热播/全时热门
+    // 放宽到 0（按热度排序，低票低热条目自然沉底，不怕垃圾数据），
+    // 最新模式为 1（防占位垃圾；查询层本就是 0 以带上待播条目，
+    // 占位条目由合并后的过滤挡掉），高分榜放宽到 10（避免单票
+    // 满分条目霸榜）。
     const REGION_LABELS = {
       KR: { tv: "韩剧", movie: "韩国电影" },
       HK: { tv: "港剧", movie: "港片" },
       TW: { tv: "台剧", movie: "台湾电影" },
-      CN: { tv: "国产剧", movie: "国产片" }
+      CN: { tv: "国产剧", movie: "国产片" },
+      JP: { tv: "日剧", movie: "日本电影" },
+      TH: { tv: "泰剧", movie: "泰国电影" },
+      IN: { tv: "印度剧", movie: "印度电影" },
+      TR: { tv: "土耳其剧", movie: "土耳其电影" },
+      ID: { tv: "印尼剧", movie: "印尼电影" },
+      MY: { tv: "马来西亚剧", movie: "马来西亚电影" },
+      PH: { tv: "菲律宾剧", movie: "菲律宾电影" },
+      VN: { tv: "越南剧", movie: "越南电影" },
+      US: { tv: "美剧", movie: "美国电影" },
+      GB: { tv: "英剧", movie: "英国电影" },
+      AU: { tv: "澳剧", movie: "澳大利亚电影" },
+      CA: { tv: "加拿大剧", movie: "加拿大电影" },
+      DE: { tv: "德剧", movie: "德国电影" },
+      FR: { tv: "法剧", movie: "法国电影" },
+      ES: { tv: "西班牙剧", movie: "西班牙电影" },
+      IT: { tv: "意大利剧", movie: "意大利电影" },
+      BR: { tv: "巴西剧", movie: "巴西电影" },
+      MX: { tv: "墨西哥剧", movie: "墨西哥电影" },
+      "GB|FR|DE|ES|IT": { tv: "欧洲剧", movie: "欧洲电影" }
     };
     const completionJobs = [];
     if (platform === "all" && !with_origin_country && types.includes("tv")) {
       completionJobs.push({ region: "KR", type: "tv", pages: [page, page + 1] });
     }
-    if (REGION_LABELS[with_origin_country]) {
+    if (with_origin_country) {
       const regionPages = with_origin_country === "KR"
         ? [page + 1, page + 2]
         : (with_origin_country === "CN" ? [page, page + 1] : [page, page + 1, page + 2]);
@@ -2050,13 +2078,14 @@ async function loadTmdbMediaRanking(params = {}) {
         if (!q) continue;
         q.page = regionPage;
         q.with_origin_country = job.region;
-        const voteFloor = ranking_mode === "rating" ? 10 : 1;
+        const voteFloor = ranking_mode === "rating" ? 10
+          : (ranking_mode === "newest" ? 1 : 0);
         if (q["vote_count.gte"] > voteFloor) q["vote_count.gte"] = voteFloor;
         jobs.push(
           Widget.tmdb.get(`/discover/${job.type}`, { params: q })
             .then(res => (res.results || []).map(item => {
               item.media_type = job.type;
-              item._platform = REGION_LABELS[job.region][job.type];
+              item._platform = (REGION_LABELS[job.region] || {})[job.type] || "";
               return item;
             }))
             .catch(err => {
@@ -2074,7 +2103,8 @@ async function loadTmdbMediaRanking(params = {}) {
         if (!q) continue;
         q.page = tvbPage;
         delete q.with_origin_country;
-        const voteFloor = ranking_mode === "rating" ? 10 : 1;
+        const voteFloor = ranking_mode === "rating" ? 10
+          : (ranking_mode === "newest" ? 1 : 0);
         if (q["vote_count.gte"] > voteFloor) q["vote_count.gte"] = voteFloor;
         jobs.push(
           Widget.tmdb.get("/discover/tv", { params: q })
@@ -2092,11 +2122,12 @@ async function loadTmdbMediaRanking(params = {}) {
     }
 
     const batches = await Promise.all(jobs);
+    const excludedGenres = new Set([16, 99, 10764, 10767]);
     const seen = new Map();
     for (const batch of batches) {
       for (const item of batch) {
         if (!item.id || !item.poster_path || !(item.title || item.name)) continue;
-        if ((item.genre_ids || []).includes(16)) continue; // 排除动画
+        if ((item.genre_ids || []).some(id => excludedGenres.has(id))) continue; // 排除动画/纪录片/真人秀/脱口秀
         const date = item.media_type === "movie" ? item.release_date : item.first_air_date;
         if (!date || date > dateLimit) continue;
         const key = item.media_type + ":" + item.id;
@@ -2111,15 +2142,44 @@ async function loadTmdbMediaRanking(params = {}) {
       // 过滤无类型/零票数零热度的占位条目，避免垃圾数据占满最新榜；
       // 无简介但已有 5 票以上的条目保留（港台剧集常缺中文简介）。
       // 未来 7 天内的待播条目基本没有票数，改为要求有类型且
-      // （有简介或热度≥5），占位条目仍被挡掉。
-      merged = merged.filter(item => {
-        if ((item.genre_ids || []).length === 0) return false;
-        if (dateOf(item) > today) {
-          return !!(item.overview || (item.popularity || 0) >= 5);
+      // （有简介或热度≥5），占位条目仍被挡掉。首播/上映后 7 天内
+      // 的条目同样还没积累票数（如首播当天的 TVB 新剧票数为 0、
+      // 热度也低），一并按待播规则放行；超过 7 天仍走严格规则。
+      // 注意：TMDB 中文请求下无中文译文的条目简介常为空（如港剧
+      // 只有英文简介），只看中文简介会误杀首播日新剧。宽限窗口内
+      // 中文简介为空、热度和票数又未过线的条目，再补查一次英文
+      // 详情简介：有英文简介的视为真实条目放行，任何语言都没有
+      // 简介的占位条目仍被挡掉。补查失败时，有背景图的放行。
+      const gracePass = item => !!(item.overview ||
+        (item.popularity || 0) >= 5 || (item.vote_count || 0) >= 1);
+      const strictPass = item =>
+        ((item.vote_count || 0) >= 1 || (item.popularity || 0) >= 5) &&
+        (item.overview || (item.vote_count || 0) >= 5);
+      const kept = [];
+      const needEnCheck = [];
+      for (const item of merged) {
+        if ((item.genre_ids || []).length === 0) continue;
+        if (dateOf(item) >= newestGraceStart) {
+          if (gracePass(item)) kept.push(item);
+          else needEnCheck.push(item);
+        } else if (strictPass(item)) {
+          kept.push(item);
         }
-        return ((item.vote_count || 0) >= 1 || (item.popularity || 0) >= 5) &&
-          (item.overview || (item.vote_count || 0) >= 5);
-      });
+      }
+      if (needEnCheck.length) {
+        const toCheck = needEnCheck.slice(0, 24);
+        const checks = await Promise.all(toCheck.map(async item => {
+          try {
+            const d = await Widget.tmdb.get(`/${item.media_type}/${item.id}`,
+              { params: { language: "en-US" } });
+            return !!(d && d.overview);
+          } catch (e) {
+            return !!item.backdrop_path;
+          }
+        }));
+        toCheck.forEach((item, i) => { if (checks[i]) kept.push(item); });
+      }
+      merged = kept;
     }
     const byDate = (a, b) => dateOf(b).localeCompare(dateOf(a)) ||
       (b.popularity || 0) - (a.popularity || 0);
