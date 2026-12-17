@@ -1,5 +1,5 @@
 {
-  "last_updated": "2026-12-17 09:08:36",
+  "last_updated": "2026-12-17 15:49:41",
   "today_global": [
     {
       "id": 1003596,
@@ -27,12 +27,12 @@
       "id": 337372,
       "title": "埃什夫·泰克",
       "type": "tv",
-      "genreTitle": "动作冒险•犯罪",
+      "genreTitle": "剧情",
       "rating": 8.9,
       "release_date": "2026-12-15",
       "overview": "2018年，为寻找儿时恋人露雅，埃什夫前往塞浦路斯，并在那里结识卡迪尔。两人将友谊延续至伊斯坦布尔，逐渐卷入当地黑暗的地下犯罪世界。面对势力纷争与复杂的人际关系，埃什夫也由此走上改变命运的道路。",
       "poster_url": "https://image.tmdb.org/t/p/original/A4Hc8XPc6c96OUzCpq5zCSauXTU.jpg",
-      "title_backdrop": "https://image.tmdb.org/t/p/original/3P08tbT8Qhclaj5a2nxOyyNGrkU.jpg"
+      "title_backdrop": "https://image.tmdb.org/t/p/original/5cVCYkEhGyRCO7VuBttPY1q8BVl.jpg"
     },
     {
       "id": 1286656,
@@ -57,37 +57,26 @@
       "title_backdrop": "https://image.tmdb.org/t/p/original/pmBNI8hL7QFg7pMcvyQhcEZcfS8.jpg"
     },
     {
-      "id": 1458099,
-      "title": "纽约最后的扒手",
-      "type": "movie",
-      "genreTitle": "犯罪•剧情•惊悚",
-      "rating": 7.4,
-      "release_date": "2026-10-16",
-      "overview": "哈里·莱曼是一名日渐式微的老派扒手，在科技迅速改变的纽约，他靠行窃勉强维持生计，同时照顾残疾的妻子。一次意外中，他偷走了一件价值不菲的USB设备，并将其转卖给销赃者，由此招惹上一个睚眦必报的犯罪家族，不得不争分夺秒地追回赃物。",
-      "poster_url": "https://image.tmdb.org/t/p/original/fRTSvJcrAOiGofHT7TQLJhvijHw.jpg",
-      "title_backdrop": "https://image.tmdb.org/t/p/original/dGpEEo3OsVy1EUr2t7xjNc3qD6w.jpg"
-    },
-    {
-      "id": 969681,
-      "title": "蜘蛛侠：崭新之日",
-      "type": "movie",
-      "genreTitle": "科幻•动作•冒险",
-      "rating": 8.4,
-      "release_date": "2026-07-29",
-      "overview": "彼得·帕克以蜘蛛侠的身份全职打击犯罪，但在一个无人记得他的世界里，看着昔日好友各自开启新生活的压力，正引发他无法掌控的变化。而这场蜕变，或许也是阻止威胁城市及他所爱之人的强大隐形反派的唯一希望。改编自漫威漫画旗下角色蜘蛛侠及相关漫画。",
-      "poster_url": "https://image.tmdb.org/t/p/original/9zFVOpQ0QSg0pOHQdFtNj7NDamp.jpg",
-      "title_backdrop": "https://image.tmdb.org/t/p/original/j7Dm9UGXVIg4IAcWt94M3t1pa1R.jpg"
-    },
-    {
       "id": 1559982,
       "title": "人生来点甜",
       "type": "movie",
       "genreTitle": "剧情",
-      "rating": 6.0,
+      "rating": 8.7,
       "release_date": "2026-12-16",
       "overview": "改编自莱诺雷·林赛的真实故事。一名来自芝加哥的女子放手一搏，开设了自己梦想中的烘焙店，而一次命中注定的邂逅让她的勇敢尝试获得了回报。",
       "poster_url": "https://image.tmdb.org/t/p/original/vMKcxhnR9ZLpJZLADFsFA7D6TP8.jpg",
       "title_backdrop": "https://image.tmdb.org/t/p/original/gB1k8GBsCqBnHT3lBTVb3nBC8Lt.jpg"
+    },
+    {
+      "id": 1458099,
+      "title": "纽约最后的扒手",
+      "type": "movie",
+      "genreTitle": "犯罪•剧情•惊悚",
+      "rating": 7.3,
+      "release_date": "2026-10-16",
+      "overview": "哈里·莱曼是一名日渐式微的老派扒手，在科技迅速改变的纽约，他靠行窃勉强维持生计，同时照顾残疾的妻子。一次意外中，他偷走了一件价值不菲的USB设备，并将其转卖给销赃者，由此招惹上一个睚眦必报的犯罪家族，不得不争分夺秒地追回赃物。",
+      "poster_url": "https://image.tmdb.org/t/p/original/fRTSvJcrAOiGofHT7TQLJhvijHw.jpg",
+      "title_backdrop": "https://image.tmdb.org/t/p/original/pqI5txWIDPfBROMMsHZyIwRLrFH.jpg"
     },
     {
       "id": 1870711,
@@ -101,48 +90,26 @@
       "title_backdrop": "https://image.tmdb.org/t/p/original/31WQ52L1vWmMS7Mg9jlIemmnnZh.jpg"
     },
     {
+      "id": 969681,
+      "title": "蜘蛛侠：崭新之日",
+      "type": "movie",
+      "genreTitle": "科幻•动作•冒险",
+      "rating": 8.4,
+      "release_date": "2026-07-29",
+      "overview": "彼得·帕克以蜘蛛侠的身份全职打击犯罪，但在一个无人记得他的世界里，看着昔日好友各自开启新生活的压力，正引发他无法掌控的变化。而这场蜕变，或许也是阻止威胁城市及他所爱之人的强大隐形反派的唯一希望。改编自漫威漫画旗下角色蜘蛛侠及相关漫画。",
+      "poster_url": "https://image.tmdb.org/t/p/original/9zFVOpQ0QSg0pOHQdFtNj7NDamp.jpg",
+      "title_backdrop": "https://image.tmdb.org/t/p/original/j7Dm9UGXVIg4IAcWt94M3t1pa1R.jpg"
+    },
+    {
       "id": 1620662,
       "title": "叫我冠军队",
       "type": "movie",
       "genreTitle": "喜剧•剧情",
-      "rating": 6.7,
+      "rating": 7.1,
       "release_date": "2026-12-15",
       "overview": "一名篮球教练因公开场合失态而被罚参加社区服务，并受命训练一支由智力障碍球员组成的队伍，带领他们征战锦标赛。",
       "poster_url": "https://image.tmdb.org/t/p/original/yeejjq0swfwzg87k5cdh44TRdSk.jpg",
       "title_backdrop": "https://image.tmdb.org/t/p/original/7wxoJmFd8NCkE3cgpuXpO9XQtT0.jpg"
-    },
-    {
-      "id": 1461490,
-      "title": "好时",
-      "type": "movie",
-      "genreTitle": "剧情•历史•爱情",
-      "rating": 8.8,
-      "release_date": "2026-11-25",
-      "overview": "米尔顿·赫尔希历经创业挫折，最终建立起庞大的巧克力帝国。他与妻子凯蒂共同投身慈善事业，并在凯蒂病重后，决定将毕生财富留给美国贫困儿童。",
-      "poster_url": "https://image.tmdb.org/t/p/original/gHDCo9Oaig4fZn4lrY33uQ2Iyl1.jpg",
-      "title_backdrop": "https://image.tmdb.org/t/p/original/s9spNiFREwNLLr0CbXZavwpjrxT.jpg"
-    },
-    {
-      "id": 1831555,
-      "title": "致命婚外情：未成年情人杀夫案",
-      "type": "movie",
-      "genreTitle": "纪录•犯罪",
-      "rating": 6.0,
-      "release_date": "2026-12-16",
-      "overview": "1991 年，格雷格·斯马特在新罕布什尔州他与妻子帕梅拉共同居住的家中中枪身亡。数月之内，帕梅拉和她十几岁的情人比利·弗林被指控谋杀了他。被称为\"美国最受憎恨的女人\"的帕梅拉，成了一场令举国屏息关注的审判的焦点人物。",
-      "poster_url": "https://image.tmdb.org/t/p/original/4m2ZAKU3FBRHVjsjnDhZPF9FSZv.jpg",
-      "title_backdrop": "https://image.tmdb.org/t/p/original/jGXQRHzR5HXL6zcmjTV5S8Y63iI.jpg"
-    },
-    {
-      "id": 249522,
-      "title": "野兽游戏",
-      "type": "tv",
-      "genreTitle": "真人秀",
-      "rating": 7.3,
-      "release_date": "2024-12-19",
-      "overview": "1000名参赛者将展开紧张刺激的身心较量，角逐高达500万美元的现金大奖。参赛者将发挥他们的体能优势和聪明才智，在每周的比赛中存活下来，争取成为数百万美元的赢家！",
-      "poster_url": "https://image.tmdb.org/t/p/original/qHoe95TdmMdFrBblyK040L2ex6Z.jpg",
-      "title_backdrop": "https://image.tmdb.org/t/p/original/cOnyTOWzfg5Vzm5voqPk47RYfRj.jpg"
     },
     {
       "id": 1515392,
@@ -156,6 +123,17 @@
       "title_backdrop": "https://image.tmdb.org/t/p/original/69NNrdxAKBoosGi3g14zIeskxCi.jpg"
     },
     {
+      "id": 1461490,
+      "title": "好时",
+      "type": "movie",
+      "genreTitle": "剧情•历史•爱情",
+      "rating": 8.9,
+      "release_date": "2026-11-25",
+      "overview": "米尔顿·赫尔希历经创业挫折，最终建立起庞大的巧克力帝国。他与妻子凯蒂共同投身慈善事业，并在凯蒂病重后，决定将毕生财富留给美国贫困儿童。",
+      "poster_url": "https://image.tmdb.org/t/p/original/gHDCo9Oaig4fZn4lrY33uQ2Iyl1.jpg",
+      "title_backdrop": "https://image.tmdb.org/t/p/original/s9spNiFREwNLLr0CbXZavwpjrxT.jpg"
+    },
+    {
       "id": 1623160,
       "title": "以他之名",
       "type": "movie",
@@ -167,26 +145,70 @@
       "title_backdrop": "https://image.tmdb.org/t/p/original/umpA9MNlEzJmCC0CwgwHSRUKuCu.jpg"
     },
     {
+      "id": 284200,
+      "title": "新聊斋",
+      "type": "tv",
+      "genreTitle": "剧情•Sci-Fi & Fantasy",
+      "rating": 9.3,
+      "release_date": "2026-12-16",
+      "overview": "市井民间，奇诡异现。人妖神鬼通世故，花木鸟兽皆有灵。人有妖性，妖生人心。东方怪谈经典再现，一卷《聊斋》，断阴阳善恶，绘世间百态。",
+      "poster_url": "https://image.tmdb.org/t/p/original/dng0wh3j1DgTc6YCdCnNd4oxnmu.jpg",
+      "title_backdrop": "https://image.tmdb.org/t/p/original/ovp8TPpkACxmBxlBYkkZK0AAXXm.jpg"
+    },
+    {
+      "id": 249522,
+      "title": "野兽游戏",
+      "type": "tv",
+      "genreTitle": "真人秀",
+      "rating": 7.3,
+      "release_date": "2024-12-19",
+      "overview": "1000名参赛者将展开紧张刺激的身心较量，角逐高达500万美元的现金大奖。参赛者将发挥他们的体能优势和聪明才智，在每周的比赛中存活下来，争取成为数百万美元的赢家！",
+      "poster_url": "https://image.tmdb.org/t/p/original/qHoe95TdmMdFrBblyK040L2ex6Z.jpg",
+      "title_backdrop": "https://image.tmdb.org/t/p/original/tD9y6vzm0PNatthfKQXU8ji5hyH.jpg"
+    },
+    {
+      "id": 1423191,
+      "title": "生化危机：爆发夜",
+      "type": "movie",
+      "genreTitle": "恐怖•科幻•冒险",
+      "rating": 7.5,
+      "release_date": "2026-09-16",
+      "overview": "奉命奔赴浣熊市的医疗速递员布莱恩，意外深陷全城失控的病毒浩劫。浣熊市彻底沦陷，异变怪物横行肆虐、嗜血猎捕，身陷末日绝境的他，能否在这场惊魂噩梦中突围求生，搏出一线生机？",
+      "poster_url": "https://image.tmdb.org/t/p/original/qMvRqzzDVfQpLi5ZoKwttTQdaJe.jpg",
+      "title_backdrop": "https://image.tmdb.org/t/p/original/36MJIyaF6uCZESoR2IeV4Oix7wl.jpg"
+    },
+    {
       "id": 230003,
       "title": "笼中格斗王",
       "type": "tv",
       "genreTitle": "动作冒险•剧情",
-      "rating": 6.7,
+      "rating": 6.6,
       "release_date": "2024-11-08",
       "overview": "梦想成为职业选手的年轻格斗士难以得到认可，直到一场意想不到的格斗让他有机会参加重量级比赛，并在笼中对战残酷的对手。",
       "poster_url": "https://image.tmdb.org/t/p/original/sF1ltbcXuxjzxGXMa75F1Ro9gER.jpg",
       "title_backdrop": "https://image.tmdb.org/t/p/original/5jjjX3oo5tY9woSGwRvFG8N8W1l.jpg"
     },
     {
-      "id": 1400940,
-      "title": "泥面人",
+      "id": 656908,
+      "title": "罗摩衍那：王子传奇",
       "type": "movie",
-      "genreTitle": "恐怖•惊悚•科幻",
-      "rating": 7.7,
-      "release_date": "2026-10-19",
-      "overview": "好莱坞新星马特·哈根遭犯罪头目毁容后，为恢复容貌接受先进治疗，却意外陷入疯狂，走上复仇之路。改编自DC漫画旗下角色泥面人及相关漫画。",
-      "poster_url": "https://image.tmdb.org/t/p/original/8AKvV4bJsfUBUZ7cgW41iv3EYaG.jpg",
-      "title_backdrop": "https://image.tmdb.org/t/p/original/1maUuFiGGmCATYaSMJTL4MbDXma.jpg"
+      "genreTitle": "动作•冒险•奇幻",
+      "rating": 7.4,
+      "release_date": "2026-11-05",
+      "overview": "魔王罗波那作恶多端，欲用武力一统三界。毗湿奴神化身罗摩降临凡尘，担起守护众生的重任。十四年流放间罗摩降妖除魔，一步步激怒了罗波那。当妻子悉多被掳走，彻底点燃了罗摩心中的战意。改编自印度古代史诗《罗摩衍那》。",
+      "poster_url": "https://image.tmdb.org/t/p/original/2B67vLTkLIACYeq0xfrIOpCAum1.jpg",
+      "title_backdrop": "https://image.tmdb.org/t/p/original/3Shd9zN272r1TJM7g9ZbzFNFpXE.jpg"
+    },
+    {
+      "id": 1831555,
+      "title": "致命婚外情：未成年情人杀夫案",
+      "type": "movie",
+      "genreTitle": "纪录•犯罪",
+      "rating": 6.0,
+      "release_date": "2026-12-16",
+      "overview": "1991 年，格雷格·斯马特在新罕布什尔州他与妻子帕梅拉共同居住的家中中枪身亡。数月之内，帕梅拉和她十几岁的情人比利·弗林被指控谋杀了他。被称为\"美国最受憎恨的女人\"的帕梅拉，成了一场令举国屏息关注的审判的焦点人物。",
+      "poster_url": "https://image.tmdb.org/t/p/original/4m2ZAKU3FBRHVjsjnDhZPF9FSZv.jpg",
+      "title_backdrop": "https://image.tmdb.org/t/p/original/jGXQRHzR5HXL6zcmjTV5S8Y63iI.jpg"
     },
     {
       "id": 1379486,
@@ -198,28 +220,6 @@
       "overview": "在1858年，一位年轻而古怪的家庭教师来到偏远的哥特式庄园工作。随着她逐渐融入庄园生活，庄园里的工作人员却开始莫名其妙地失踪，庄园主开始怀疑他们的新家庭教师有问题。",
       "poster_url": "https://image.tmdb.org/t/p/original/rdoAJ87B7JesT9DpYLZCMUIsMaA.jpg",
       "title_backdrop": "https://image.tmdb.org/t/p/original/kvMvjKjGhkvi9r3Ox1jqoFfO01H.jpg"
-    },
-    {
-      "id": 1368337,
-      "title": "奥德赛",
-      "type": "movie",
-      "genreTitle": "冒险•动作•奇幻",
-      "rating": 8.0,
-      "release_date": "2026-07-15",
-      "overview": "特洛伊战争结束后，伊萨卡国王奥德修斯率领部下踏上漫长的归乡之旅。一路上，他们历经重重磨难与恐怖威胁，奥德修斯也因自己的抉择而陷入挣扎，开始怀疑自己是否还能、又是否应该回到妻子和儿子身边。改编自古希腊诗人荷马的同名史诗。",
-      "poster_url": "https://image.tmdb.org/t/p/original/Aj0Uykxj0vhwVsyrRJka0aM3SP1.jpg",
-      "title_backdrop": "https://image.tmdb.org/t/p/original/aoQKU6jioGgUr81R8GqWXA7BDt3.jpg"
-    },
-    {
-      "id": 791523,
-      "title": "荒野丛林",
-      "type": "movie",
-      "genreTitle": "动画•奇幻•冒险",
-      "rating": 8.3,
-      "release_date": "2026-10-22",
-      "overview": "普鲁和同班同学柯蒂斯误入一片禁忌魔法森林，林中遍布魔法生灵、忠心伙伴与强大劲敌。二人踏上一场凶险万分的营救之旅，要从神秘女子亚历山德拉统领的鸦群手中，救出被掳走的婴儿弟弟麦克。",
-      "poster_url": "https://image.tmdb.org/t/p/original/akNZ99hHnUHy7V25GHykEzpeL4d.jpg",
-      "title_backdrop": "https://image.tmdb.org/t/p/original/1CENaUiv104BzYJGeDmHJen0oEH.jpg"
     }
   ],
   "week_global_all": [
@@ -239,22 +239,11 @@
       "title": "沙丘3",
       "type": "movie",
       "genreTitle": "科幻•冒险",
-      "rating": 7.0,
+      "rating": 7.1,
       "release_date": "2026-12-15",
       "overview": "保罗·厄崔迪夺取帝国统治权近二十年后，成为冷酷的皇帝。面对旧盟友回归、新威胁浮现与暗中背叛，保罗深陷一场阴谋，并必须直面权力的代价与所爱之人的命运。改编自弗兰克·赫伯特的科幻小说《沙丘2：沙丘救世主》。",
       "poster_url": "https://image.tmdb.org/t/p/original/KDlLzHTTE7vjplaXT5SfRZahwZ.jpg",
       "title_backdrop": "https://image.tmdb.org/t/p/original/sBxnr93eFWfM2kbzstgH1poH4gS.jpg"
-    },
-    {
-      "id": 1286656,
-      "title": "我演洛奇",
-      "type": "movie",
-      "genreTitle": "剧情•历史",
-      "rating": 8.2,
-      "release_date": "2026-11-06",
-      "overview": "根据西尔维斯特·史泰龙真实经历改编。一位名不见经传的演员西尔维斯特·史泰龙坚信，自己不仅要编写《洛奇》的剧本，更要亲自出演洛奇·巴尔博亚。面对重重阻挠，他押上一切，坚持争取主角机会。",
-      "poster_url": "https://image.tmdb.org/t/p/original/eJ8jflQBJsThPkrgOfIgenMKlkf.jpg",
-      "title_backdrop": "https://image.tmdb.org/t/p/original/laAO77pP18Z5KqmkmwVbxaJBR9N.jpg"
     },
     {
       "id": 1515392,
@@ -268,28 +257,6 @@
       "title_backdrop": "https://image.tmdb.org/t/p/original/69NNrdxAKBoosGi3g14zIeskxCi.jpg"
     },
     {
-      "id": 1381273,
-      "title": "纸老虎",
-      "type": "movie",
-      "genreTitle": "犯罪•剧情•惊悚",
-      "rating": 7.0,
-      "release_date": "2026-11-13",
-      "overview": "1986年的纽约皇后区，两兄弟联手参与一桩与俄罗斯黑手党有关的灰色交易。原本看似美好的致富契机逐渐演变成噩梦，家庭、尊严与兄弟情谊均面临严峻考验。",
-      "poster_url": "https://image.tmdb.org/t/p/original/t13FqN83IPYGfMAxaRuDt0YiGfn.jpg",
-      "title_backdrop": "https://image.tmdb.org/t/p/original/pmBNI8hL7QFg7pMcvyQhcEZcfS8.jpg"
-    },
-    {
-      "id": 1400940,
-      "title": "泥面人",
-      "type": "movie",
-      "genreTitle": "恐怖•惊悚•科幻",
-      "rating": 7.7,
-      "release_date": "2026-10-19",
-      "overview": "好莱坞新星马特·哈根遭犯罪头目毁容后，为恢复容貌接受先进治疗，却意外陷入疯狂，走上复仇之路。改编自DC漫画旗下角色泥面人及相关漫画。",
-      "poster_url": "https://image.tmdb.org/t/p/original/8AKvV4bJsfUBUZ7cgW41iv3EYaG.jpg",
-      "title_backdrop": "https://image.tmdb.org/t/p/original/1maUuFiGGmCATYaSMJTL4MbDXma.jpg"
-    },
-    {
       "id": 1623160,
       "title": "以他之名",
       "type": "movie",
@@ -299,17 +266,6 @@
       "overview": "一名男子走进警局自首，却很快揭露一场更大的阴谋，将众人卷入一场与离奇谋杀案有关的诡谲游戏。",
       "poster_url": "https://image.tmdb.org/t/p/original/otf6KSuCRVil4ZkQfNuMd0gYnNF.jpg",
       "title_backdrop": "https://image.tmdb.org/t/p/original/umpA9MNlEzJmCC0CwgwHSRUKuCu.jpg"
-    },
-    {
-      "id": 1437511,
-      "title": "如何干一票大的",
-      "type": "movie",
-      "genreTitle": "动作•犯罪•惊悚",
-      "rating": 6.7,
-      "release_date": "2026-11-10",
-      "overview": "别人抢劫东躲西藏，他们直播全网教学，别人抢劫只想暴富，他们只为分给需要的人！当规则不再公平，欲望横流的金钱游戏，谁才是真的掠夺者？",
-      "poster_url": "https://image.tmdb.org/t/p/original/qAoG1zAfc3Phd0u4A6TY2JjikyW.jpg",
-      "title_backdrop": "https://image.tmdb.org/t/p/original/8jcHKlvSYH6g5Jan7mgcsUfIJHz.jpg"
     },
     {
       "id": 969681,
@@ -323,15 +279,15 @@
       "title_backdrop": "https://image.tmdb.org/t/p/original/j7Dm9UGXVIg4IAcWt94M3t1pa1R.jpg"
     },
     {
-      "id": 1559982,
-      "title": "人生来点甜",
+      "id": 1400940,
+      "title": "泥面人",
       "type": "movie",
-      "genreTitle": "剧情",
-      "rating": 6.0,
-      "release_date": "2026-12-16",
-      "overview": "改编自莱诺雷·林赛的真实故事。一名来自芝加哥的女子放手一搏，开设了自己梦想中的烘焙店，而一次命中注定的邂逅让她的勇敢尝试获得了回报。",
-      "poster_url": "https://image.tmdb.org/t/p/original/vMKcxhnR9ZLpJZLADFsFA7D6TP8.jpg",
-      "title_backdrop": "https://image.tmdb.org/t/p/original/gB1k8GBsCqBnHT3lBTVb3nBC8Lt.jpg"
+      "genreTitle": "恐怖•惊悚•科幻",
+      "rating": 7.7,
+      "release_date": "2026-10-19",
+      "overview": "好莱坞新星马特·哈根遭犯罪头目毁容后，为恢复容貌接受先进治疗，却意外陷入疯狂，走上复仇之路。改编自DC漫画旗下角色泥面人及相关漫画。",
+      "poster_url": "https://image.tmdb.org/t/p/original/8AKvV4bJsfUBUZ7cgW41iv3EYaG.jpg",
+      "title_backdrop": "https://image.tmdb.org/t/p/original/1maUuFiGGmCATYaSMJTL4MbDXma.jpg"
     },
     {
       "id": 791523,
@@ -345,26 +301,26 @@
       "title_backdrop": "https://image.tmdb.org/t/p/original/1CENaUiv104BzYJGeDmHJen0oEH.jpg"
     },
     {
-      "id": 256726,
-      "title": "梦响年代",
-      "type": "tv",
-      "genreTitle": "剧情",
-      "rating": 7.8,
-      "release_date": "2026-12-11",
-      "overview": "几个出身平凡的好友抓住机会，闯荡 20 世纪 70 年代韩国光鲜亮丽的演艺圈，凭借一股不服输的韧劲，力争闯出一番名堂。",
-      "poster_url": "https://image.tmdb.org/t/p/original/gkWetqp6No0ADqS8hHN4fTpgZul.jpg",
-      "title_backdrop": "https://image.tmdb.org/t/p/original/guzMhPBQfdAeNrEqG5XnARCdcF2.jpg"
+      "id": 1286656,
+      "title": "我演洛奇",
+      "type": "movie",
+      "genreTitle": "剧情•历史",
+      "rating": 8.2,
+      "release_date": "2026-11-06",
+      "overview": "根据西尔维斯特·史泰龙真实经历改编。一位名不见经传的演员西尔维斯特·史泰龙坚信，自己不仅要编写《洛奇》的剧本，更要亲自出演洛奇·巴尔博亚。面对重重阻挠，他押上一切，坚持争取主角机会。",
+      "poster_url": "https://image.tmdb.org/t/p/original/eJ8jflQBJsThPkrgOfIgenMKlkf.jpg",
+      "title_backdrop": "https://image.tmdb.org/t/p/original/laAO77pP18Z5KqmkmwVbxaJBR9N.jpg"
     },
     {
       "id": 337372,
       "title": "埃什夫·泰克",
       "type": "tv",
-      "genreTitle": "动作冒险•犯罪",
+      "genreTitle": "剧情",
       "rating": 8.9,
       "release_date": "2026-12-15",
       "overview": "2018年，为寻找儿时恋人露雅，埃什夫前往塞浦路斯，并在那里结识卡迪尔。两人将友谊延续至伊斯坦布尔，逐渐卷入当地黑暗的地下犯罪世界。面对势力纷争与复杂的人际关系，埃什夫也由此走上改变命运的道路。",
       "poster_url": "https://image.tmdb.org/t/p/original/A4Hc8XPc6c96OUzCpq5zCSauXTU.jpg",
-      "title_backdrop": "https://image.tmdb.org/t/p/original/3P08tbT8Qhclaj5a2nxOyyNGrkU.jpg"
+      "title_backdrop": "https://image.tmdb.org/t/p/original/5cVCYkEhGyRCO7VuBttPY1q8BVl.jpg"
     },
     {
       "id": 1368337,
@@ -378,48 +334,103 @@
       "title_backdrop": "https://image.tmdb.org/t/p/original/aoQKU6jioGgUr81R8GqWXA7BDt3.jpg"
     },
     {
-      "id": 1461490,
-      "title": "好时",
+      "id": 1437511,
+      "title": "如何干一票大的",
       "type": "movie",
-      "genreTitle": "剧情•历史•爱情",
-      "rating": 8.8,
-      "release_date": "2026-11-25",
-      "overview": "米尔顿·赫尔希历经创业挫折，最终建立起庞大的巧克力帝国。他与妻子凯蒂共同投身慈善事业，并在凯蒂病重后，决定将毕生财富留给美国贫困儿童。",
-      "poster_url": "https://image.tmdb.org/t/p/original/gHDCo9Oaig4fZn4lrY33uQ2Iyl1.jpg",
-      "title_backdrop": "https://image.tmdb.org/t/p/original/s9spNiFREwNLLr0CbXZavwpjrxT.jpg"
+      "genreTitle": "动作•犯罪•惊悚",
+      "rating": 6.7,
+      "release_date": "2026-11-10",
+      "overview": "别人抢劫东躲西藏，他们直播全网教学，别人抢劫只想暴富，他们只为分给需要的人！当规则不再公平，欲望横流的金钱游戏，谁才是真的掠夺者？",
+      "poster_url": "https://image.tmdb.org/t/p/original/qAoG1zAfc3Phd0u4A6TY2JjikyW.jpg",
+      "title_backdrop": "https://image.tmdb.org/t/p/original/8jcHKlvSYH6g5Jan7mgcsUfIJHz.jpg"
     },
     {
-      "id": 656908,
-      "title": "罗摩衍那：王子传奇",
-      "type": "movie",
-      "genreTitle": "动作•冒险•奇幻",
-      "rating": 7.4,
-      "release_date": "2026-11-05",
-      "overview": "魔王罗波那作恶多端，欲用武力一统三界。毗湿奴神化身罗摩降临凡尘，担起守护众生的重任。十四年流放间罗摩降妖除魔，一步步激怒了罗波那。当妻子悉多被掳走，彻底点燃了罗摩心中的战意。改编自印度古代史诗《罗摩衍那》。",
-      "poster_url": "https://image.tmdb.org/t/p/original/2B67vLTkLIACYeq0xfrIOpCAum1.jpg",
-      "title_backdrop": "https://image.tmdb.org/t/p/original/3Shd9zN272r1TJM7g9ZbzFNFpXE.jpg"
+      "id": 259909,
+      "title": "嗜血法医：杀魔复生",
+      "type": "tv",
+      "genreTitle": "犯罪•剧情•悬疑",
+      "rating": 8.5,
+      "release_date": "2025-07-13",
+      "overview": "迈阿密血迹分析师德克斯特·摩根以连环杀手为目标，在隐藏真实身份的同时，继续遵循自己的杀戮准则，并面对儿子哈里森及过往带来的种种纠葛。",
+      "poster_url": "https://image.tmdb.org/t/p/original/7VEnzLC07bIlOtSxnNKrXd5vMWO.jpg",
+      "title_backdrop": "https://image.tmdb.org/t/p/original/9KIliGHB1FcIS39Ucmn1rLLID9C.jpg"
     },
     {
-      "id": 250670,
-      "title": "贵族高中：我们之间的鸿沟",
+      "id": 64840,
+      "title": "信号",
+      "type": "tv",
+      "genreTitle": "犯罪•悬疑•Sci-Fi & Fantasy",
+      "rating": 8.1,
+      "release_date": "2016-01-22",
+      "overview": "一台连接过去与现在的老式无线电，让生活在不同时代的刑警取得联系。他们跨越时空追查陈年悬案，试图揭开真相、改变命运。",
+      "poster_url": "https://image.tmdb.org/t/p/original/ch9wtPm9cQBTrR5jcCoc5OvyRUP.jpg",
+      "title_backdrop": "https://image.tmdb.org/t/p/original/oqfXJ6IJSZTDKT1rYMEBY6lJn4N.jpg"
+    },
+    {
+      "id": 256726,
+      "title": "梦响年代",
       "type": "tv",
       "genreTitle": "剧情",
-      "rating": 8.3,
-      "release_date": "2024-05-09",
-      "overview": "改编自德国作家莫娜·卡斯滕的《拯救你》三部曲。出身普通家庭的奖学金生鲁比·贝尔进入贵族私立学校马克斯顿霍尔就读，一心希望考入牛津大学。一次意外让她撞破豪门继承人詹姆斯·博福特的秘密，两人因此产生交集。尽管身份悬殊，他们却逐渐陷入爱情。",
-      "poster_url": "https://image.tmdb.org/t/p/original/wwbkgshCd8uKslOG5iEyI4gPQMg.jpg",
-      "title_backdrop": "https://image.tmdb.org/t/p/original/88QuglelkcDNED0qS9K6fyDmXlX.jpg"
+      "rating": 7.8,
+      "release_date": "2026-12-11",
+      "overview": "几个出身平凡的好友抓住机会，闯荡 20 世纪 70 年代韩国光鲜亮丽的演艺圈，凭借一股不服输的韧劲，力争闯出一番名堂。",
+      "poster_url": "https://image.tmdb.org/t/p/original/gkWetqp6No0ADqS8hHN4fTpgZul.jpg",
+      "title_backdrop": "https://image.tmdb.org/t/p/original/guzMhPBQfdAeNrEqG5XnARCdcF2.jpg"
     },
     {
-      "id": 1625106,
-      "title": "冻土追击",
+      "id": 1381273,
+      "title": "纸老虎",
       "type": "movie",
-      "genreTitle": "动作•喜剧",
-      "rating": 6.7,
-      "release_date": "2026-12-10",
-      "overview": "致命病毒落入恶徒之手，两位水火不容的警察必须齐心协力，阻止一场针对斯德哥尔摩诺贝尔奖颁奖典礼的袭击。",
-      "poster_url": "https://image.tmdb.org/t/p/original/mNZaZeP0CDPDPxrtfyuoAVzLltb.jpg",
-      "title_backdrop": "https://image.tmdb.org/t/p/original/bVH15dCOu7C0Z6nOWWyUVBIkB6e.jpg"
+      "genreTitle": "犯罪•剧情•惊悚",
+      "rating": 7.0,
+      "release_date": "2026-11-13",
+      "overview": "1986年的纽约皇后区，两兄弟联手参与一桩与俄罗斯黑手党有关的灰色交易。原本看似美好的致富契机逐渐演变成噩梦，家庭、尊严与兄弟情谊均面临严峻考验。",
+      "poster_url": "https://image.tmdb.org/t/p/original/t13FqN83IPYGfMAxaRuDt0YiGfn.jpg",
+      "title_backdrop": "https://image.tmdb.org/t/p/original/pmBNI8hL7QFg7pMcvyQhcEZcfS8.jpg"
+    },
+    {
+      "id": 224377,
+      "title": "哈利·波特",
+      "type": "tv",
+      "genreTitle": "Sci-Fi & Fantasy•动作冒险",
+      "rating": 0.0,
+      "release_date": "2026-12-25",
+      "overview": "少年哈利·波特进入霍格沃茨魔法学校，在魔法世界结识伙伴、学习魔法，并逐渐发现自己的身世与黑魔王伏地魔之间的联系。随着成长，他与朋友们共同面对接连而来的危险与挑战。",
+      "poster_url": "https://image.tmdb.org/t/p/original/dqPKf8Ox9YGaeDIo7M9CKDbpQ1L.jpg",
+      "title_backdrop": "https://image.tmdb.org/t/p/original/8hTTOGRosJy21DWooPNj2bKOllT.jpg"
+    },
+    {
+      "id": 1389765,
+      "title": "蝙蝠侠：骑士陨落 第二部：骑士远征",
+      "type": "movie",
+      "genreTitle": "动画•动作•冒险",
+      "rating": 8.1,
+      "release_date": "2026-12-15",
+      "overview": "布鲁斯·韦恩遭贝恩重创，腰部以下瘫痪，无法继续担任蝙蝠侠。为了守护哥谭市，他任命圣杜马教团成员让-保罗·瓦利接替自己。然而，继承蝙蝠侠之名的瓦利逐渐展现出更加暴力的行事方式，他能否抵御内心的黑暗，并阻止贝恩？改编自DC漫画《骑士陨落》。",
+      "poster_url": "https://image.tmdb.org/t/p/original/pQPhxQ5rwz4v4d4KR76t7InZPXP.jpg",
+      "title_backdrop": "https://image.tmdb.org/t/p/original/wvYpJI2HKX9POEHUFcU5BknwwXm.jpg"
+    },
+    {
+      "id": 1870711,
+      "title": "Avengers: Doomsday World Premiere",
+      "type": "movie",
+      "genreTitle": "纪录",
+      "rating": 6.4,
+      "release_date": "2026-12-14",
+      "overview": "",
+      "poster_url": "https://image.tmdb.org/t/p/original/fayItKZbAVYe5hU0K3nza6RcKHO.jpg",
+      "title_backdrop": "https://image.tmdb.org/t/p/original/31WQ52L1vWmMS7Mg9jlIemmnnZh.jpg"
+    },
+    {
+      "id": 336108,
+      "title": "骗世同盟",
+      "type": "tv",
+      "genreTitle": "剧情•犯罪",
+      "rating": 6.2,
+      "release_date": "2026-12-09",
+      "overview": "身无分文又深陷家庭债务的加布里埃尔受够了这样的日子，于是忍不住想和一帮薅客朋友同流合污，靠网络诈骗过上奢华的生活。",
+      "poster_url": "https://image.tmdb.org/t/p/original/pAl63daEmh67C66aXSQMMGWt93E.jpg",
+      "title_backdrop": "https://image.tmdb.org/t/p/original/kVeUBYZquZUIrWyEZkKuyPqLqtH.jpg"
     },
     {
       "id": 1339713,
@@ -431,17 +442,6 @@
       "overview": "一个渴望爱情的浪漫主义者打破神秘的“许愿柳”，希望赢得心仪之人的芳心。当愿望如愿实现，他却发现，有些欲望背后隐藏着黑暗而可怕的代价。",
       "poster_url": "https://image.tmdb.org/t/p/original/32HbiLe4AWBqsM7WrYEYpL3oHmS.jpg",
       "title_backdrop": "https://image.tmdb.org/t/p/original/dCJ4Igrbnc35QeNKi3FUEt7nAJm.jpg"
-    },
-    {
-      "id": 1137888,
-      "title": "丢失的圣诞礼物",
-      "type": "movie",
-      "genreTitle": "家庭•喜剧•动作",
-      "rating": 6.6,
-      "release_date": "2026-12-02",
-      "overview": "圣诞老人的标志性红色礼物袋遭一名心怀怨恨的精灵盗走，圣诞节岌岌可危。为了追回礼物袋，圣诞老人找来一名身处淘气名单上的窃贼，后者集结一群身怀绝技的罪犯，在精灵和驯鹿的帮助下，策划一场意想不到的劫案。",
-      "poster_url": "https://image.tmdb.org/t/p/original/f3NfaHrYoLlPpMMIoI5DkPdtkhY.jpg",
-      "title_backdrop": "https://image.tmdb.org/t/p/original/ksLdAseYPB2QJqWDP2BljHaf3SZ.jpg"
     }
   ],
   "popular_movies": [
@@ -461,7 +461,7 @@
       "title": "复仇者联盟5",
       "type": "movie",
       "genreTitle": "科幻•动作•冒险",
-      "rating": 7.1,
+      "rating": 6.9,
       "release_date": "2026-12-16",
       "overview": "来自三个截然不同宇宙的传奇英雄们，将被推向一场生死对决，并最终直面一股前所未见、足以撼动万物存亡的终极威胁。改编自漫威漫画旗下《复仇者联盟》系列漫画及相关角色。",
       "poster_url": "https://image.tmdb.org/t/p/original/8vLatLOSrVS5nyljHw6lBWA5aBu.jpg",
@@ -472,7 +472,7 @@
       "title": "沙丘3",
       "type": "movie",
       "genreTitle": "科幻•冒险",
-      "rating": 6.9,
+      "rating": 7.1,
       "release_date": "2026-12-19",
       "overview": "保罗·厄崔迪夺取帝国统治权近二十年后，成为冷酷的皇帝。面对旧盟友回归、新威胁浮现与暗中背叛，保罗深陷一场阴谋，并必须直面权力的代价与所爱之人的命运。改编自弗兰克·赫伯特的科幻小说《沙丘2：沙丘救世主》。",
       "poster_url": "https://image.tmdb.org/t/p/original/KDlLzHTTE7vjplaXT5SfRZahwZ.jpg",
@@ -501,17 +501,6 @@
       "title_backdrop": "https://image.tmdb.org/t/p/original/69NNrdxAKBoosGi3g14zIeskxCi.jpg"
     },
     {
-      "id": 1400940,
-      "title": "泥面人",
-      "type": "movie",
-      "genreTitle": "恐怖•惊悚•科幻",
-      "rating": 7.7,
-      "release_date": "2026-11-27",
-      "overview": "好莱坞新星马特·哈根遭犯罪头目毁容后，为恢复容貌接受先进治疗，却意外陷入疯狂，走上复仇之路。改编自DC漫画旗下角色泥面人及相关漫画。",
-      "poster_url": "https://image.tmdb.org/t/p/original/8AKvV4bJsfUBUZ7cgW41iv3EYaG.jpg",
-      "title_backdrop": "https://image.tmdb.org/t/p/original/1maUuFiGGmCATYaSMJTL4MbDXma.jpg"
-    },
-    {
       "id": 1623160,
       "title": "以他之名",
       "type": "movie",
@@ -521,6 +510,17 @@
       "overview": "一名男子走进警局自首，却很快揭露一场更大的阴谋，将众人卷入一场与离奇谋杀案有关的诡谲游戏。",
       "poster_url": "https://image.tmdb.org/t/p/original/otf6KSuCRVil4ZkQfNuMd0gYnNF.jpg",
       "title_backdrop": "https://image.tmdb.org/t/p/original/umpA9MNlEzJmCC0CwgwHSRUKuCu.jpg"
+    },
+    {
+      "id": 1400940,
+      "title": "泥面人",
+      "type": "movie",
+      "genreTitle": "恐怖•惊悚•科幻",
+      "rating": 7.7,
+      "release_date": "2026-11-27",
+      "overview": "好莱坞新星马特·哈根遭犯罪头目毁容后，为恢复容貌接受先进治疗，却意外陷入疯狂，走上复仇之路。改编自DC漫画旗下角色泥面人及相关漫画。",
+      "poster_url": "https://image.tmdb.org/t/p/original/8AKvV4bJsfUBUZ7cgW41iv3EYaG.jpg",
+      "title_backdrop": "https://image.tmdb.org/t/p/original/1maUuFiGGmCATYaSMJTL4MbDXma.jpg"
     },
     {
       "id": 1300968,
@@ -560,7 +560,7 @@
       "title": "龙临喀布尔",
       "type": "movie",
       "genreTitle": "动作•历史•剧情",
-      "rating": 7.0,
+      "rating": 6.7,
       "release_date": "2025-11-20",
       "overview": "匈牙利国防军特种部队争分夺秒，从濒临崩溃的阿富汗撤离本国公民。在营救数百名受困者的同时，巴林特中尉还必须设法救出昔日恋人埃斯特。一行人展开夜间营救行动，试图将这位在喀布尔服役的勇敢女医生从塔利班手中解救出来。根据2021年匈牙利军方执行的「萨满行动」真实事件改编。",
       "poster_url": "https://image.tmdb.org/t/p/original/rHOTaT34vaxzN7TAzgSWHiqCA5p.jpg",
@@ -582,22 +582,11 @@
       "title": "两个家庭之间",
       "type": "movie",
       "genreTitle": "喜剧",
-      "rating": 6.9,
+      "rating": 6.8,
       "release_date": "2026-12-03",
       "overview": "多年前在一场婚礼的混乱中结识的两家人，如今再度卷入一场鸡飞狗跳的闹剧。前作里假家庭闹剧收场的菲克特与索尔玛兹已成真正一家人，阿达纳的库尔特一家重返伊斯坦布尔，旧怨与新秘密被重新揭开；误会与菲克特神经质的慌乱交织，两家人再次陷入爆笑又温情的纠葛。",
       "poster_url": "https://image.tmdb.org/t/p/original/yxN4HqPSZxXcThktZNHd7zdInuM.jpg",
       "title_backdrop": "https://image.tmdb.org/t/p/original/5WKLqciaXe14emAGZR8WESRQIr7.jpg"
-    },
-    {
-      "id": 791523,
-      "title": "荒野丛林",
-      "type": "movie",
-      "genreTitle": "动画•奇幻•冒险",
-      "rating": 8.3,
-      "release_date": "2026-10-22",
-      "overview": "普鲁和同班同学柯蒂斯误入一片禁忌魔法森林，林中遍布魔法生灵、忠心伙伴与强大劲敌。二人踏上一场凶险万分的营救之旅，要从神秘女子亚历山德拉统领的鸦群手中，救出被掳走的婴儿弟弟麦克。",
-      "poster_url": "https://image.tmdb.org/t/p/original/akNZ99hHnUHy7V25GHykEzpeL4d.jpg",
-      "title_backdrop": "https://image.tmdb.org/t/p/original/1CENaUiv104BzYJGeDmHJen0oEH.jpg"
     },
     {
       "id": 1437511,
@@ -609,6 +598,17 @@
       "overview": "别人抢劫东躲西藏，他们直播全网教学，别人抢劫只想暴富，他们只为分给需要的人！当规则不再公平，欲望横流的金钱游戏，谁才是真的掠夺者？",
       "poster_url": "https://image.tmdb.org/t/p/original/qAoG1zAfc3Phd0u4A6TY2JjikyW.jpg",
       "title_backdrop": "https://image.tmdb.org/t/p/original/8jcHKlvSYH6g5Jan7mgcsUfIJHz.jpg"
+    },
+    {
+      "id": 791523,
+      "title": "荒野丛林",
+      "type": "movie",
+      "genreTitle": "动画•奇幻•冒险",
+      "rating": 8.3,
+      "release_date": "2026-10-22",
+      "overview": "普鲁和同班同学柯蒂斯误入一片禁忌魔法森林，林中遍布魔法生灵、忠心伙伴与强大劲敌。二人踏上一场凶险万分的营救之旅，要从神秘女子亚历山德拉统领的鸦群手中，救出被掳走的婴儿弟弟麦克。",
+      "poster_url": "https://image.tmdb.org/t/p/original/akNZ99hHnUHy7V25GHykEzpeL4d.jpg",
+      "title_backdrop": "https://image.tmdb.org/t/p/original/1CENaUiv104BzYJGeDmHJen0oEH.jpg"
     }
   ]
 }
