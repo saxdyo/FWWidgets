@@ -4,7 +4,7 @@ var WidgetMetadata = {
   description: "TMDB + Trakt",
   author: "sax",
   site: "https://github.com/saxdyo/FWWidgets",
-  version: "3.3.18",
+  version: "3.3.23",
   requiredVersion: "0.0.1",
   detailCacheDuration: 60,
   
@@ -1908,7 +1908,7 @@ async function loadTmdbMediaRanking(params = {}) {
   };
 
   try {
-    const cacheKey = `ranking15_${media_type}_${ranking_mode}_${platform}_${watch_region}_${with_origin_country}_${page}_${language}`;
+    const cacheKey = `ranking16_${media_type}_${ranking_mode}_${platform}_${watch_region}_${with_origin_country}_${page}_${language}`;
     const cached = getCachedData(cacheKey);
     if (cached) return cached;
 
@@ -1961,6 +1961,10 @@ async function loadTmdbMediaRanking(params = {}) {
         ? "16,99,10763,10764,10767" : "16,99,10764,10767";
 
       if (with_origin_country) q.with_origin_country = with_origin_country;
+      // 中国大陆地区不要 GagaOOLala 的数据：查询层先按制作公司
+      // 排除（TMDB 公司 10342），剧集再在合并后按播出平台
+      // （network 3266）逐条核对，见下方详情核对
+      if (with_origin_country === "CN") q.without_companies = "10342";
 
       if (platformValue && platformValue !== "all") {
         const sep = platformValue.indexOf(":");
@@ -2207,6 +2211,28 @@ async function loadTmdbMediaRanking(params = {}) {
       merged.sort(byDate);
     } else {
       merged.sort((a, b) => (b.popularity || 0) - (a.popularity || 0));
+    }
+
+    // 中国大陆地区排除 GagaOOLala 剧集：discover 结果不带播出
+    // 平台信息，只能逐条查详情的 networks（GagaOOLala 为 3266）。
+    // 按排序后顺序分批核对，凑满 60 条即停；详情请求失败时
+    // 保留该条目（不因核对失败误杀正常国产剧）。电影已由
+    // 查询层 without_companies 排除 GagaOOLala 出品，不再逐条查。
+    if (with_origin_country === "CN") {
+      const keptCn = [];
+      for (let i = 0; i < merged.length && keptCn.length < 60; i += 24) {
+        const batch = merged.slice(i, i + 24);
+        const flags = await Promise.all(batch.map(async item => {
+          if (item.media_type !== "tv") return true;
+          try {
+            const d = await Widget.tmdb.get(`/tv/${item.id}`,
+              { params: { language } });
+            return !(d && (d.networks || []).some(n => n.id === 3266));
+          } catch (e) { return true; }
+        }));
+        batch.forEach((item, j) => { if (flags[j]) keptCn.push(item); });
+      }
+      merged = keptCn;
     }
 
     const results = merged.slice(0, 60).map(item => {
