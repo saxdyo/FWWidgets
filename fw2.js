@@ -4,7 +4,7 @@ var WidgetMetadata = {
   description: "TMDB + Trakt",
   author: "sax",
   site: "https://github.com/saxdyo/FWWidgets",
-  version: "3.3.23",
+  version: "3.3.25",
   requiredVersion: "0.0.1",
   detailCacheDuration: 60,
   
@@ -1908,7 +1908,7 @@ async function loadTmdbMediaRanking(params = {}) {
   };
 
   try {
-    const cacheKey = `ranking16_${media_type}_${ranking_mode}_${platform}_${watch_region}_${with_origin_country}_${page}_${language}`;
+    const cacheKey = `ranking21_${media_type}_${ranking_mode}_${platform}_${watch_region}_${with_origin_country}_${page}_${language}`;
     const cached = getCachedData(cacheKey);
     if (cached) return cached;
 
@@ -1961,10 +1961,15 @@ async function loadTmdbMediaRanking(params = {}) {
         ? "16,99,10763,10764,10767" : "16,99,10764,10767";
 
       if (with_origin_country) q.with_origin_country = with_origin_country;
-      // 中国大陆地区不要 GagaOOLala 的数据：查询层先按制作公司
-      // 排除（TMDB 公司 10342），剧集再在合并后按播出平台
-      // （network 3266）逐条核对，见下方详情核对
-      if (with_origin_country === "CN") q.without_companies = "10342";
+      // 中国大陆地区过滤 GagaOOLala、半截观音、哔哩哔哩：查询层
+      // 先按制作公司排除（GagaOOLala 10342、半截观音 Half Grace
+      // 309261、哔哩哔哩 123270），剧集再在合并后按播出平台
+      // 逐条核对（见下方详情核对）。用户明确单选哔哩哔哩平台时
+      // 不过滤哔哩哔哩本身，避免列表被滤空
+      if (with_origin_country === "CN") {
+        q.without_companies = platform === "network:1605"
+          ? "10342,309261" : "10342,309261,123270";
+      }
 
       if (platformValue && platformValue !== "all") {
         const sep = platformValue.indexOf(":");
@@ -2213,12 +2218,19 @@ async function loadTmdbMediaRanking(params = {}) {
       merged.sort((a, b) => (b.popularity || 0) - (a.popularity || 0));
     }
 
-    // 中国大陆地区排除 GagaOOLala 剧集：discover 结果不带播出
-    // 平台信息，只能逐条查详情的 networks（GagaOOLala 为 3266）。
-    // 按排序后顺序分批核对，凑满 60 条即停；详情请求失败时
-    // 保留该条目（不因核对失败误杀正常国产剧）。电影已由
-    // 查询层 without_companies 排除 GagaOOLala 出品，不再逐条查。
+    // 中国大陆地区排除 GagaOOLala / 哔哩哔哩剧集：discover 结果
+    // 不带播出平台信息，只能逐条查详情的 networks（GagaOOLala
+    // 3266；哔哩哔哩主实体 1605，另有重复实体 9442/9591/9851/
+    // 9852/8576 与哔哩哔哩游戏 9626 一并排除）。半截观音只有
+    // 制作公司实体，已由查询层 without_companies 排除。按排序
+    // 后顺序分批核对，凑满 60 条即停；详情请求失败时保留该
+    // 条目（不因核对失败误杀正常国产剧）。电影已由查询层
+    // without_companies 排除三家出品，不再逐条查。用户明确
+    // 单选哔哩哔哩平台时只排除 GagaOOLala。
     if (with_origin_country === "CN") {
+      const excludedNetworks = platform === "network:1605"
+        ? [3266]
+        : [3266, 1605, 9442, 9591, 9851, 9852, 8576, 9626];
       const keptCn = [];
       for (let i = 0; i < merged.length && keptCn.length < 60; i += 24) {
         const batch = merged.slice(i, i + 24);
@@ -2227,7 +2239,8 @@ async function loadTmdbMediaRanking(params = {}) {
           try {
             const d = await Widget.tmdb.get(`/tv/${item.id}`,
               { params: { language } });
-            return !(d && (d.networks || []).some(n => n.id === 3266));
+            return !(d && (d.networks || []).some(
+              n => excludedNetworks.includes(n.id)));
           } catch (e) { return true; }
         }));
         batch.forEach((item, j) => { if (flags[j]) keptCn.push(item); });
