@@ -4,7 +4,7 @@ var WidgetMetadata = {
   description: "TMDB + Trakt",
   author: "sax",
   site: "https://github.com/saxdyo/FWWidgets",
-  version: "3.3.27",
+  version: "3.3.28",
   requiredVersion: "0.0.1",
   detailCacheDuration: 60,
   
@@ -1908,7 +1908,7 @@ async function loadTmdbMediaRanking(params = {}) {
   };
 
   try {
-    const cacheKey = `ranking23_${media_type}_${ranking_mode}_${platform}_${watch_region}_${with_origin_country}_${page}_${language}`;
+    const cacheKey = `ranking24_${media_type}_${ranking_mode}_${platform}_${watch_region}_${with_origin_country}_${page}_${language}`;
     const cached = getCachedData(cacheKey);
     if (cached) return cached;
 
@@ -1924,6 +1924,12 @@ async function loadTmdbMediaRanking(params = {}) {
     const graceDate = new Date(today + "T00:00:00Z");
     graceDate.setUTCDate(graceDate.getUTCDate() - 7);
     const newestGraceStart = graceDate.toISOString().split("T")[0];
+    // 严格分支补查窗口：首播/上映后 30 天内的条目即使票数和热度
+    // 都还没过线，只要海报+背景图齐全，也给一次多语言简介补查
+    // 机会（见下方严格分支注释）。
+    const strictDate = new Date(today + "T00:00:00Z");
+    strictDate.setUTCDate(strictDate.getUTCDate() - 30);
+    const newestStrictStart = strictDate.toISOString().split("T")[0];
     const since = new Date(Date.now() - 180 * 24 * 3600 * 1000)
       .toISOString().split("T")[0];
 
@@ -2168,6 +2174,7 @@ async function loadTmdbMediaRanking(params = {}) {
         (item.overview || (item.vote_count || 0) >= 5);
       const kept = [];
       const needEnCheck = [];
+      const needStrictCheck = [];
       for (const item of merged) {
         if ((item.genre_ids || []).length === 0) continue;
         if (dateOf(item) >= newestGraceStart) {
@@ -2175,7 +2182,51 @@ async function loadTmdbMediaRanking(params = {}) {
           else needEnCheck.push(item);
         } else if (strictPass(item)) {
           kept.push(item);
+        } else if ((item.vote_count || 0) >= 1 || (item.popularity || 0) >= 5 ||
+          (dateOf(item) >= newestStrictStart && item.backdrop_path && item.poster_path)) {
+          // 宽限外只差简介一项：票数/热度已过线，但中文请求下简介为空
+          // （港台剧常只有英文/繁体简介）。与宽限内同样补查多语言简介，
+          // 任一语言有简介即放行；严格分支不做背景图兜底，任何语言
+          // 都无简介的仍挡掉，避免宽限到期日（首播+8天）真实剧集
+          // 因语言问题再次消失。2026-12-16 复核发现只靠「票数≥1或
+          // 热度≥5」不够：《悠长假期》首播次日仍 0 票，且宽限规则
+          // 在设备上未直接放行它，说明其热度也未过 5；宽限到期时
+          // 若票数仍为 0，这一支仍会把它挡掉。故 30 天内海报+背景图
+          // 齐全的条目同样获得补查机会，补查仍要求任一语言真有简介，
+          // 占位条目（无背景图或任何语言无简介）照样挡掉。
+          needStrictCheck.push(item);
         }
+      }
+      if (needStrictCheck.length) {
+        // 请求语言下已有简介的条目直接放行且不占补查名额：能进
+        // 严格补查队列的这类条目只差票数/热度一项，简介本身就是
+        // 真实条目的证据，不必再查其他语言。v3.3.20 只查英/繁/港，
+        // 简介只有简中的剧（如《警是個大佬》）会在宽限到期次日被
+        // 误挡；v3.3.21 让这类条目也占 48 名额，全部地区模式同日
+        // 待补查条目超过 48 部时（如首播日新剧扎堆），排在后面的
+        // 真实剧集会因名额被挤掉。故 v3.3.22 起直接放行不占名额，
+        // 名额只约束真正需要发详情请求的条目，上限与宽限补查
+        // 一致取 96，按日期倒序优先。
+        const strictFetchQueue = [];
+        for (const item of needStrictCheck) {
+          if (item.overview) kept.push(item);
+          else strictFetchQueue.push(item);
+        }
+        strictFetchQueue.sort((a, b) =>
+          dateOf(b).localeCompare(dateOf(a)) ||
+          (b.popularity || 0) - (a.popularity || 0));
+        const strictToCheck = strictFetchQueue.slice(0, 96);
+        const strictChecks = await Promise.all(strictToCheck.map(async item => {
+          for (const lang of ["en-US", "zh-TW", "zh-HK"]) {
+            try {
+              const d = await Widget.tmdb.get(`/${item.media_type}/${item.id}`,
+                { params: { language: lang } });
+              if (d && d.overview) return true;
+            } catch (e) { /* 继续查下一语言 */ }
+          }
+          return false;
+        }));
+        strictToCheck.forEach((item, i) => { if (strictChecks[i]) kept.push(item); });
       }
       if (needEnCheck.length) {
         // 补查优先序：今天及未来的条目（首播日/待播）排最前保证
