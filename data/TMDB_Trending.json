@@ -1,5 +1,5 @@
 {
-  "last_updated": "2026-12-31 08:43:52",
+  "last_updated": "2026-12-31 15:29:11",
   "today_global": [
     {
       "id": 1003596,
@@ -57,17 +57,6 @@
       "title_backdrop": "https://image.tmdb.org/t/p/original/inFspzANRcCuJ8TfWOCif6virVS.jpg"
     },
     {
-      "id": 969681,
-      "title": "蜘蛛侠：崭新之日",
-      "type": "movie",
-      "genreTitle": "科幻•动作•冒险",
-      "rating": 8.4,
-      "release_date": "2026-07-29",
-      "overview": "彼得·帕克以蜘蛛侠的身份全职打击犯罪，但在一个无人记得他的世界里，看着昔日好友各自开启新生活的压力，正引发他无法掌控的变化。而这场蜕变，或许也是阻止威胁城市及他所爱之人的强大隐形反派的唯一希望。改编自漫威漫画旗下角色蜘蛛侠及相关漫画。",
-      "poster_url": "https://image.tmdb.org/t/p/original/9zFVOpQ0QSg0pOHQdFtNj7NDamp.jpg",
-      "title_backdrop": "https://image.tmdb.org/t/p/original/j7Dm9UGXVIg4IAcWt94M3t1pa1R.jpg"
-    },
-    {
       "id": 1368337,
       "title": "奥德赛",
       "type": "movie",
@@ -77,6 +66,17 @@
       "overview": "特洛伊战争结束后，伊萨卡国王奥德修斯率领部下踏上漫长的归乡之旅。一路上，他们历经重重磨难与恐怖威胁，奥德修斯也因自己的抉择而陷入挣扎，开始怀疑自己是否还能、又是否应该回到妻子和儿子身边。改编自古希腊诗人荷马的同名史诗。",
       "poster_url": "https://image.tmdb.org/t/p/original/Aj0Uykxj0vhwVsyrRJka0aM3SP1.jpg",
       "title_backdrop": "https://image.tmdb.org/t/p/original/aoQKU6jioGgUr81R8GqWXA7BDt3.jpg"
+    },
+    {
+      "id": 969681,
+      "title": "蜘蛛侠：崭新之日",
+      "type": "movie",
+      "genreTitle": "科幻•动作•冒险",
+      "rating": 8.4,
+      "release_date": "2026-07-29",
+      "overview": "彼得·帕克以蜘蛛侠的身份全职打击犯罪，但在一个无人记得他的世界里，看着昔日好友各自开启新生活的压力，正引发他无法掌控的变化。而这场蜕变，或许也是阻止威胁城市及他所爱之人的强大隐形反派的唯一希望。改编自漫威漫画旗下角色蜘蛛侠及相关漫画。",
+      "poster_url": "https://image.tmdb.org/t/p/original/9zFVOpQ0QSg0pOHQdFtNj7NDamp.jpg",
+      "title_backdrop": "https://image.tmdb.org/t/p/original/j7Dm9UGXVIg4IAcWt94M3t1pa1R.jpg"
     },
     {
       "id": 1400336,
@@ -105,7 +105,7 @@
       "title": "狼人魔咒",
       "type": "movie",
       "genreTitle": "恐怖",
-      "rating": 7.7,
+      "rating": 7.6,
       "release_date": "2026-12-24",
       "overview": "1305年的英格兰，一名哑巴农民每逢月圆便会诅咒般地变成嗜血狼人。当国王派遣猎狼队清剿狼群，他被迫加入队伍，在竭力隐藏秘密的同时，挣扎于拯救家人与自身灵魂的命运之间。",
       "poster_url": "https://image.tmdb.org/t/p/original/2rnCOUzwymilUMstsBOPsGCL1rR.jpg",
@@ -123,59 +123,15 @@
       "title_backdrop": "https://image.tmdb.org/t/p/original/dCJ4Igrbnc35QeNKi3FUEt7nAJm.jpg"
     },
     {
-      "id": 1457866,
-      "title": "克里夫·布斯的惊险再冒险",
+      "id": 1400940,
+      "title": "泥面人",
       "type": "movie",
-      "genreTitle": "喜剧•犯罪",
-      "rating": 7.2,
-      "release_date": "2026-11-24",
-      "overview": "1977年的洛杉矶，昔日特技演员克里夫·布斯转行成为好莱坞掮客，专门替圈内名流解决棘手麻烦。一通来自经纪人的电话，将他卷入电视明星、昔日球星与神秘黑帮交织的犯罪风波。",
-      "poster_url": "https://image.tmdb.org/t/p/original/9dKbvjMiNHVBCARsyk2r5JEmqCy.jpg",
-      "title_backdrop": "https://image.tmdb.org/t/p/original/9pqKz05V2l2ALgyk6JFa3tbfbCX.jpg"
-    },
-    {
-      "id": 940009,
-      "title": "雷·古恩：黑暗星城",
-      "type": "movie",
-      "genreTitle": "动画•科幻•犯罪",
-      "rating": 7.8,
-      "release_date": "2026-12-02",
-      "overview": "在充满复古未来风格的大都会里，私家侦探雷·古恩被卷入一桩案件，牵涉到外星人、谋杀，以及全方位明星维纳斯·诺娃。",
-      "poster_url": "https://image.tmdb.org/t/p/original/ytFdjG6v1gytDfwIMPGcaDp5jJQ.jpg",
-      "title_backdrop": "https://image.tmdb.org/t/p/original/gffUh2PKbBepST6eh7ZAOKpVOhC.jpg"
-    },
-    {
-      "id": 1562642,
-      "title": "鬼影战士",
-      "type": "movie",
-      "genreTitle": "动作•惊悚•战争",
-      "rating": 7.5,
-      "release_date": "2026-11-04",
-      "overview": "亨利·“菲兹”·菲茨杰拉德独自隐居家乡，过着与世隔绝的生活。当一家实力雄厚的外国企业企图强占当地居民的土地时，他被迫挺身而出。身为前特种部队士兵和先进武器研发人员，他凭借精湛的军事技能展开反击。",
-      "poster_url": "https://image.tmdb.org/t/p/original/joSkX4O55b68q5gDRlHuQGtGVa2.jpg",
-      "title_backdrop": "https://image.tmdb.org/t/p/original/lzPYadH6eWsX8gBCHvtkby1uaOE.jpg"
-    },
-    {
-      "id": 1375441,
-      "title": "黄金时段",
-      "type": "movie",
-      "genreTitle": "惊悚•剧情•犯罪",
-      "rating": 6.6,
-      "release_date": "2026-09-23",
-      "overview": "聚焦电视主持人克里斯·汉森与他推出的一档真人秀节目“猎捕恋童癖”，该节目利用人员在网络上伪装成未成年人，引诱恋童癖进入摄影棚，并将其逮捕。",
-      "poster_url": "https://image.tmdb.org/t/p/original/6rjSYr7NoSWKwzSZbuHogNXgF1O.jpg",
-      "title_backdrop": "https://image.tmdb.org/t/p/original/vEpJQmwO7iMMPrJzH00AQrQVmOs.jpg"
-    },
-    {
-      "id": 791523,
-      "title": "荒野丛林",
-      "type": "movie",
-      "genreTitle": "动画•奇幻•冒险",
-      "rating": 8.2,
-      "release_date": "2026-10-22",
-      "overview": "普鲁和同班同学柯蒂斯误入一片禁忌魔法森林，林中遍布魔法生灵、忠心伙伴与强大劲敌。二人踏上一场凶险万分的营救之旅，要从神秘女子亚历山德拉统领的鸦群手中，救出被掳走的婴儿弟弟麦克。",
-      "poster_url": "https://image.tmdb.org/t/p/original/akNZ99hHnUHy7V25GHykEzpeL4d.jpg",
-      "title_backdrop": "https://image.tmdb.org/t/p/original/1CENaUiv104BzYJGeDmHJen0oEH.jpg"
+      "genreTitle": "恐怖•惊悚•科幻",
+      "rating": 7.7,
+      "release_date": "2026-10-19",
+      "overview": "好莱坞新星马特·哈根遭犯罪头目毁容后，为恢复容貌接受先进治疗，却意外陷入疯狂，走上复仇之路。改编自DC漫画旗下角色泥面人及相关漫画。",
+      "poster_url": "https://image.tmdb.org/t/p/original/8AKvV4bJsfUBUZ7cgW41iv3EYaG.jpg",
+      "title_backdrop": "https://image.tmdb.org/t/p/original/1maUuFiGGmCATYaSMJTL4MbDXma.jpg"
     },
     {
       "id": 1423191,
@@ -189,6 +145,39 @@
       "title_backdrop": "https://image.tmdb.org/t/p/original/36MJIyaF6uCZESoR2IeV4Oix7wl.jpg"
     },
     {
+      "id": 940009,
+      "title": "雷·古恩：黑暗星城",
+      "type": "movie",
+      "genreTitle": "动画•科幻•犯罪",
+      "rating": 7.8,
+      "release_date": "2026-12-02",
+      "overview": "在充满复古未来风格的大都会里，私家侦探雷·古恩被卷入一桩案件，牵涉到外星人、谋杀，以及全方位明星维纳斯·诺娃。",
+      "poster_url": "https://image.tmdb.org/t/p/original/ytFdjG6v1gytDfwIMPGcaDp5jJQ.jpg",
+      "title_backdrop": "https://image.tmdb.org/t/p/original/gffUh2PKbBepST6eh7ZAOKpVOhC.jpg"
+    },
+    {
+      "id": 950028,
+      "title": "激情邀约",
+      "type": "movie",
+      "genreTitle": "喜剧•剧情•爱情",
+      "rating": 7.2,
+      "release_date": "2026-06-25",
+      "overview": "影片改编自西班牙电影《多愁善感》。一对夫妇邀请楼上的邻居到家中做客，一场意想不到的夜晚逐渐揭开彼此深藏的情感与未曾探索的性欲。",
+      "poster_url": "https://image.tmdb.org/t/p/original/3T3FolKgLQtYGcFHUAWRCwCKTsp.jpg",
+      "title_backdrop": "https://image.tmdb.org/t/p/original/6fvX6BdW5804rgQfiVwLK464uem.jpg"
+    },
+    {
+      "id": 791523,
+      "title": "荒野丛林",
+      "type": "movie",
+      "genreTitle": "动画•奇幻•冒险",
+      "rating": 8.2,
+      "release_date": "2026-10-22",
+      "overview": "普鲁和同班同学柯蒂斯误入一片禁忌魔法森林，林中遍布魔法生灵、忠心伙伴与强大劲敌。二人踏上一场凶险万分的营救之旅，要从神秘女子亚历山德拉统领的鸦群手中，救出被掳走的婴儿弟弟麦克。",
+      "poster_url": "https://image.tmdb.org/t/p/original/akNZ99hHnUHy7V25GHykEzpeL4d.jpg",
+      "title_backdrop": "https://image.tmdb.org/t/p/original/1CENaUiv104BzYJGeDmHJen0oEH.jpg"
+    },
+    {
       "id": 1260649,
       "title": "勇敢者游戏3：失控世界",
       "type": "movie",
@@ -200,26 +189,37 @@
       "title_backdrop": "https://image.tmdb.org/t/p/original/AjyHIOGBwekbtmkvIsdXI1KWoMf.jpg"
     },
     {
-      "id": 1585239,
-      "title": "夜店小子",
+      "id": 1562642,
+      "title": "鬼影战士",
       "type": "movie",
-      "genreTitle": "剧情•喜剧",
-      "rating": 7.7,
+      "genreTitle": "动作•惊悚•战争",
+      "rating": 7.6,
       "release_date": "2026-11-04",
-      "overview": "一个事业失败的派对发起人被迫照顾一个他此前根本不知道自己有的儿子，人生面临大转折。",
-      "poster_url": "https://image.tmdb.org/t/p/original/qqyBaNdquQ7dZAngX50uYBtTElG.jpg",
-      "title_backdrop": "https://image.tmdb.org/t/p/original/jBys8UDRdqpakEqTK5WBw8qRAZ.jpg"
+      "overview": "亨利·“菲兹”·菲茨杰拉德独自隐居家乡，过着与世隔绝的生活。当一家实力雄厚的外国企业企图强占当地居民的土地时，他被迫挺身而出。身为前特种部队士兵和先进武器研发人员，他凭借精湛的军事技能展开反击。",
+      "poster_url": "https://image.tmdb.org/t/p/original/joSkX4O55b68q5gDRlHuQGtGVa2.jpg",
+      "title_backdrop": "https://image.tmdb.org/t/p/original/lzPYadH6eWsX8gBCHvtkby1uaOE.jpg"
     },
     {
-      "id": 1400940,
-      "title": "泥面人",
+      "id": 1457866,
+      "title": "克里夫·布斯的惊险再冒险",
       "type": "movie",
-      "genreTitle": "恐怖•惊悚•科幻",
-      "rating": 7.7,
-      "release_date": "2026-10-19",
-      "overview": "好莱坞新星马特·哈根遭犯罪头目毁容后，为恢复容貌接受先进治疗，却意外陷入疯狂，走上复仇之路。改编自DC漫画旗下角色泥面人及相关漫画。",
-      "poster_url": "https://image.tmdb.org/t/p/original/8AKvV4bJsfUBUZ7cgW41iv3EYaG.jpg",
-      "title_backdrop": "https://image.tmdb.org/t/p/original/1maUuFiGGmCATYaSMJTL4MbDXma.jpg"
+      "genreTitle": "喜剧•犯罪",
+      "rating": 7.2,
+      "release_date": "2026-11-24",
+      "overview": "1977年的洛杉矶，昔日特技演员克里夫·布斯转行成为好莱坞掮客，专门替圈内名流解决棘手麻烦。一通来自经纪人的电话，将他卷入电视明星、昔日球星与神秘黑帮交织的犯罪风波。",
+      "poster_url": "https://image.tmdb.org/t/p/original/9dKbvjMiNHVBCARsyk2r5JEmqCy.jpg",
+      "title_backdrop": "https://image.tmdb.org/t/p/original/9pqKz05V2l2ALgyk6JFa3tbfbCX.jpg"
+    },
+    {
+      "id": 1286656,
+      "title": "我演洛奇",
+      "type": "movie",
+      "genreTitle": "剧情•历史",
+      "rating": 8.2,
+      "release_date": "2026-11-06",
+      "overview": "根据西尔维斯特·史泰龙真实经历改编。一位名不见经传的演员西尔维斯特·史泰龙坚信，自己不仅要编写《洛奇》的剧本，更要亲自出演洛奇·巴尔博亚。面对重重阻挠，他押上一切，坚持争取主角机会。",
+      "poster_url": "https://image.tmdb.org/t/p/original/2gI230xmcsTaVWnvLAnwWhgUItq.jpg",
+      "title_backdrop": "https://image.tmdb.org/t/p/original/erG1gKA6qLcO6vsw1lcSBZDoJh6.jpg"
     }
   ],
   "week_global_all": [
@@ -279,6 +279,28 @@
       "title_backdrop": "https://image.tmdb.org/t/p/original/tIz4eB73z1yAGK1YK4wNvu4hn4d.jpg"
     },
     {
+      "id": 969681,
+      "title": "蜘蛛侠：崭新之日",
+      "type": "movie",
+      "genreTitle": "科幻•动作•冒险",
+      "rating": 8.4,
+      "release_date": "2026-07-29",
+      "overview": "彼得·帕克以蜘蛛侠的身份全职打击犯罪，但在一个无人记得他的世界里，看着昔日好友各自开启新生活的压力，正引发他无法掌控的变化。而这场蜕变，或许也是阻止威胁城市及他所爱之人的强大隐形反派的唯一希望。改编自漫威漫画旗下角色蜘蛛侠及相关漫画。",
+      "poster_url": "https://image.tmdb.org/t/p/original/9zFVOpQ0QSg0pOHQdFtNj7NDamp.jpg",
+      "title_backdrop": "https://image.tmdb.org/t/p/original/j7Dm9UGXVIg4IAcWt94M3t1pa1R.jpg"
+    },
+    {
+      "id": 1368337,
+      "title": "奥德赛",
+      "type": "movie",
+      "genreTitle": "冒险•动作•奇幻",
+      "rating": 8.0,
+      "release_date": "2026-07-15",
+      "overview": "特洛伊战争结束后，伊萨卡国王奥德修斯率领部下踏上漫长的归乡之旅。一路上，他们历经重重磨难与恐怖威胁，奥德修斯也因自己的抉择而陷入挣扎，开始怀疑自己是否还能、又是否应该回到妻子和儿子身边。改编自古希腊诗人荷马的同名史诗。",
+      "poster_url": "https://image.tmdb.org/t/p/original/Aj0Uykxj0vhwVsyrRJka0aM3SP1.jpg",
+      "title_backdrop": "https://image.tmdb.org/t/p/original/aoQKU6jioGgUr81R8GqWXA7BDt3.jpg"
+    },
+    {
       "id": 1567605,
       "title": "寒夜怪谈",
       "type": "movie",
@@ -301,59 +323,26 @@
       "title_backdrop": "https://image.tmdb.org/t/p/original/9pqKz05V2l2ALgyk6JFa3tbfbCX.jpg"
     },
     {
-      "id": 969681,
-      "title": "蜘蛛侠：崭新之日",
-      "type": "movie",
-      "genreTitle": "科幻•动作•冒险",
-      "rating": 8.4,
-      "release_date": "2026-07-29",
-      "overview": "彼得·帕克以蜘蛛侠的身份全职打击犯罪，但在一个无人记得他的世界里，看着昔日好友各自开启新生活的压力，正引发他无法掌控的变化。而这场蜕变，或许也是阻止威胁城市及他所爱之人的强大隐形反派的唯一希望。改编自漫威漫画旗下角色蜘蛛侠及相关漫画。",
-      "poster_url": "https://image.tmdb.org/t/p/original/9zFVOpQ0QSg0pOHQdFtNj7NDamp.jpg",
-      "title_backdrop": "https://image.tmdb.org/t/p/original/j7Dm9UGXVIg4IAcWt94M3t1pa1R.jpg"
-    },
-    {
       "id": 1562642,
       "title": "鬼影战士",
       "type": "movie",
       "genreTitle": "动作•惊悚•战争",
-      "rating": 7.5,
+      "rating": 7.6,
       "release_date": "2026-11-04",
       "overview": "亨利·“菲兹”·菲茨杰拉德独自隐居家乡，过着与世隔绝的生活。当一家实力雄厚的外国企业企图强占当地居民的土地时，他被迫挺身而出。身为前特种部队士兵和先进武器研发人员，他凭借精湛的军事技能展开反击。",
       "poster_url": "https://image.tmdb.org/t/p/original/joSkX4O55b68q5gDRlHuQGtGVa2.jpg",
       "title_backdrop": "https://image.tmdb.org/t/p/original/lzPYadH6eWsX8gBCHvtkby1uaOE.jpg"
     },
     {
-      "id": 1368337,
-      "title": "奥德赛",
-      "type": "movie",
-      "genreTitle": "冒险•动作•奇幻",
-      "rating": 8.0,
-      "release_date": "2026-07-15",
-      "overview": "特洛伊战争结束后，伊萨卡国王奥德修斯率领部下踏上漫长的归乡之旅。一路上，他们历经重重磨难与恐怖威胁，奥德修斯也因自己的抉择而陷入挣扎，开始怀疑自己是否还能、又是否应该回到妻子和儿子身边。改编自古希腊诗人荷马的同名史诗。",
-      "poster_url": "https://image.tmdb.org/t/p/original/Aj0Uykxj0vhwVsyrRJka0aM3SP1.jpg",
-      "title_backdrop": "https://image.tmdb.org/t/p/original/aoQKU6jioGgUr81R8GqWXA7BDt3.jpg"
-    },
-    {
       "id": 1421903,
       "title": "狼人魔咒",
       "type": "movie",
       "genreTitle": "恐怖",
-      "rating": 7.7,
+      "rating": 7.6,
       "release_date": "2026-12-24",
       "overview": "1305年的英格兰，一名哑巴农民每逢月圆便会诅咒般地变成嗜血狼人。当国王派遣猎狼队清剿狼群，他被迫加入队伍，在竭力隐藏秘密的同时，挣扎于拯救家人与自身灵魂的命运之间。",
       "poster_url": "https://image.tmdb.org/t/p/original/2rnCOUzwymilUMstsBOPsGCL1rR.jpg",
       "title_backdrop": "https://image.tmdb.org/t/p/original/rzi3kkrkZZrLEo3JS0Y54cSzRMe.jpg"
-    },
-    {
-      "id": 1579433,
-      "title": "跨界任务2",
-      "type": "movie",
-      "genreTitle": "动作•喜剧",
-      "rating": 6.9,
-      "release_date": "2026-12-25",
-      "overview": "生活看似恢复平静，谁料曾是特工的家庭主夫姜武与身为刑警的爱妻美善又接到一项秘密任务：找回失落的朝鲜王室宝藏。",
-      "poster_url": "https://image.tmdb.org/t/p/original/peOB5VutUpyxp8PynTQZ2rd1i3w.jpg",
-      "title_backdrop": "https://image.tmdb.org/t/p/original/9heAttTgKtrvf35ZXdjtCWPmRTc.jpg"
     },
     {
       "id": 940009,
@@ -367,37 +356,26 @@
       "title_backdrop": "https://image.tmdb.org/t/p/original/gffUh2PKbBepST6eh7ZAOKpVOhC.jpg"
     },
     {
-      "id": 1422041,
-      "title": "黑球",
+      "id": 1400336,
+      "title": "拜见岳父大人4",
       "type": "movie",
-      "genreTitle": "剧情•战争",
-      "rating": 7.8,
-      "release_date": "2026-09-25",
-      "overview": "灵感源自阿尔韦托·科内赫罗的戏剧《黑石》，以及费德里科·加西亚·洛尔迦未完成的戏剧《黑球》。1932年、1937年、2017年的西班牙，三个男人，三个时代。他们的命运与性、欲望、痛苦和传承紧密相连。",
-      "poster_url": "https://image.tmdb.org/t/p/original/lHKAegGSb6LAoS21Wtr9fSjWhQK.jpg",
-      "title_backdrop": "https://image.tmdb.org/t/p/original/wM4LLukeBIfhjn7LcVP6VIced4p.jpg"
+      "genreTitle": "喜剧•爱情",
+      "rating": 6.8,
+      "release_date": "2026-11-21",
+      "overview": "格雷格得知儿子亨利准备向女友奥利维亚求婚后，焦虑不已。全家都接纳了奥利维亚，连岳父杰克也对她青睐有加。心存怀疑的格雷格试图揭穿她的真面目，一场混乱的周末引发新的家庭纷争。",
+      "poster_url": "https://image.tmdb.org/t/p/original/1hUfXjYYhJE0WOoj9weOUEcr2il.jpg",
+      "title_backdrop": "https://image.tmdb.org/t/p/original/xq1zW5Z4PLp6HbvPrGESzzFjgZS.jpg"
     },
     {
-      "id": 1391239,
-      "title": "首演",
+      "id": 1260649,
+      "title": "勇敢者游戏3：失控世界",
       "type": "movie",
-      "genreTitle": "音乐•喜剧•剧情",
-      "rating": 7.3,
-      "release_date": "2026-12-10",
-      "overview": "一个性格内向害羞的女子意外被选中出演一部社区原创音乐剧，该剧的导演神秘莫测、固执己见，而她走向了极端，完全迷失在了这个角色里。",
-      "poster_url": "https://image.tmdb.org/t/p/original/jyjdBt7wak4rukZK0K9cDfZM0BQ.jpg",
-      "title_backdrop": "https://image.tmdb.org/t/p/original/7ETlboUrucd3xifCvI6FE5EZyjh.jpg"
-    },
-    {
-      "id": 337372,
-      "title": "埃什夫·泰克",
-      "type": "tv",
-      "genreTitle": "剧情",
-      "rating": 9.0,
-      "release_date": "2026-12-15",
-      "overview": "2018年，为寻找儿时恋人露雅，埃什夫前往塞浦路斯，并在那里结识卡迪尔。两人将友谊延续至伊斯坦布尔，逐渐卷入当地黑暗的地下犯罪世界。面对势力纷争与复杂的人际关系，埃什夫也由此走上改变命运的道路。",
-      "poster_url": "https://image.tmdb.org/t/p/original/A4Hc8XPc6c96OUzCpq5zCSauXTU.jpg",
-      "title_backdrop": "https://image.tmdb.org/t/p/original/3P08tbT8Qhclaj5a2nxOyyNGrkU.jpg"
+      "genreTitle": "冒险•喜剧•奇幻",
+      "rating": 6.9,
+      "release_date": "2026-12-23",
+      "overview": "游戏程序崩盘破次元入侵，经典角色闯入现实，结果因卡在“试玩模式”疯狂出bug。大型野兽加各路NPC组团进城 “撒野团建”，都市秒变真人冒险副本！为拯救虚实两个世界的命运，斯宾塞率领小队重返游戏，这一次，他们将直面前所未有的致命危机。",
+      "poster_url": "https://image.tmdb.org/t/p/original/50vd3yjoLEr9bI7ATAgdNzLD8sa.jpg",
+      "title_backdrop": "https://image.tmdb.org/t/p/original/AjyHIOGBwekbtmkvIsdXI1KWoMf.jpg"
     },
     {
       "id": 1145110,
@@ -411,17 +389,6 @@
       "title_backdrop": "https://image.tmdb.org/t/p/original/tInyP783MTHruydmJMSo7mfag1U.jpg"
     },
     {
-      "id": 1389765,
-      "title": "蝙蝠侠：骑士陨落 第二部：骑士远征",
-      "type": "movie",
-      "genreTitle": "动画•动作•冒险",
-      "rating": 7.9,
-      "release_date": "2026-12-15",
-      "overview": "布鲁斯·韦恩遭贝恩重创，腰部以下瘫痪，无法继续担任蝙蝠侠。为了守护哥谭市，他任命圣杜马教团成员让-保罗·瓦利接替自己。然而，继承蝙蝠侠之名的瓦利逐渐展现出更加暴力的行事方式，他能否抵御内心的黑暗，并阻止贝恩？改编自DC漫画《骑士陨落》。",
-      "poster_url": "https://image.tmdb.org/t/p/original/pQPhxQ5rwz4v4d4KR76t7InZPXP.jpg",
-      "title_backdrop": "https://image.tmdb.org/t/p/original/wvYpJI2HKX9POEHUFcU5BknwwXm.jpg"
-    },
-    {
       "id": 1585239,
       "title": "夜店小子",
       "type": "movie",
@@ -433,15 +400,48 @@
       "title_backdrop": "https://image.tmdb.org/t/p/original/jBys8UDRdqpakEqTK5WBw8qRAZ.jpg"
     },
     {
-      "id": 124364,
-      "title": "梦魇绝镇",
-      "type": "tv",
-      "genreTitle": "悬疑•剧情•Sci-Fi & Fantasy",
-      "rating": 8.5,
-      "release_date": "2022-02-20",
-      "overview": "一群陌生人误入一座无法逃离的小镇，白天寻找出路，夜晚则必须躲避森林中出现的怪物。博伊德带领居民求生，同时调查小镇的诡异规则、失踪者与隐藏在背后的神秘力量。",
-      "poster_url": "https://image.tmdb.org/t/p/original/y8ZYIY6YCNZMIkqjqNFIZlo9xt8.jpg",
-      "title_backdrop": "https://image.tmdb.org/t/p/original/8uHdD1a0lwNqIYy2uu7YXfaYhXL.jpg"
+      "id": 1579433,
+      "title": "跨界任务2",
+      "type": "movie",
+      "genreTitle": "动作•喜剧",
+      "rating": 6.9,
+      "release_date": "2026-12-25",
+      "overview": "生活看似恢复平静，谁料曾是特工的家庭主夫姜武与身为刑警的爱妻美善又接到一项秘密任务：找回失落的朝鲜王室宝藏。",
+      "poster_url": "https://image.tmdb.org/t/p/original/peOB5VutUpyxp8PynTQZ2rd1i3w.jpg",
+      "title_backdrop": "https://image.tmdb.org/t/p/original/9heAttTgKtrvf35ZXdjtCWPmRTc.jpg"
+    },
+    {
+      "id": 1339713,
+      "title": "痴迷",
+      "type": "movie",
+      "genreTitle": "恐怖•惊悚",
+      "rating": 8.1,
+      "release_date": "2026-05-13",
+      "overview": "一个渴望爱情的浪漫主义者打破神秘的“许愿柳”，希望赢得心仪之人的芳心。当愿望如愿实现，他却发现，有些欲望背后隐藏着黑暗而可怕的代价。",
+      "poster_url": "https://image.tmdb.org/t/p/original/32HbiLe4AWBqsM7WrYEYpL3oHmS.jpg",
+      "title_backdrop": "https://image.tmdb.org/t/p/original/dCJ4Igrbnc35QeNKi3FUEt7nAJm.jpg"
+    },
+    {
+      "id": 1423191,
+      "title": "生化危机：爆发夜",
+      "type": "movie",
+      "genreTitle": "恐怖•科幻•冒险",
+      "rating": 7.5,
+      "release_date": "2026-09-16",
+      "overview": "奉命奔赴浣熊市的医疗速递员布莱恩，意外深陷全城失控的病毒浩劫。浣熊市彻底沦陷，异变怪物横行肆虐、嗜血猎捕，身陷末日绝境的他，能否在这场惊魂噩梦中突围求生，搏出一线生机？",
+      "poster_url": "https://image.tmdb.org/t/p/original/qMvRqzzDVfQpLi5ZoKwttTQdaJe.jpg",
+      "title_backdrop": "https://image.tmdb.org/t/p/original/36MJIyaF6uCZESoR2IeV4Oix7wl.jpg"
+    },
+    {
+      "id": 791523,
+      "title": "荒野丛林",
+      "type": "movie",
+      "genreTitle": "动画•奇幻•冒险",
+      "rating": 8.2,
+      "release_date": "2026-10-22",
+      "overview": "普鲁和同班同学柯蒂斯误入一片禁忌魔法森林，林中遍布魔法生灵、忠心伙伴与强大劲敌。二人踏上一场凶险万分的营救之旅，要从神秘女子亚历山德拉统领的鸦群手中，救出被掳走的婴儿弟弟麦克。",
+      "poster_url": "https://image.tmdb.org/t/p/original/akNZ99hHnUHy7V25GHykEzpeL4d.jpg",
+      "title_backdrop": "https://image.tmdb.org/t/p/original/1CENaUiv104BzYJGeDmHJen0oEH.jpg"
     }
   ],
   "popular_movies": [
